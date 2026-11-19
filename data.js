@@ -644,6 +644,31 @@ const publishedTheses = [
       updatedAt: "2026-08-28",
     },
   },
+  {
+    ticker: "1882.HK",
+    company: "Haitian International Holdings",
+    sector: "Industrials",
+    geo: "Asia",
+    datePublished: "2026-11-19",
+    image: "images/1882.webp",
+    summary:
+      "Global leader in injection molding machinery trading at a low industrial multiple. Strong margins, substantial financial assets and international expansion, with questions around cash conversion and capital allocation.",
+    url: "https://colubeatid.substack.com/p/haitian-international-holdings-1882hk?r=392fuc",
+    tags: ["Deep Value", "Industrial Machinery", "China"],
+    isPaid: false,
+    status: "active",
+    updates: [],
+    earningsIntegrated: false,
+    closedReason: null,
+    position: {
+      visible: true,
+      status: "holding",
+      currency: "HKD",
+      averagePrice: 17.52, // ← add only when you want to disclose it
+      updatedAt: "2026-11-19",
+      referencePrice: 17.52,
+    },
+  },
 ];
 
 const earningsAwaiting = [];
@@ -1906,6 +1931,32 @@ const companyPages = {
           "Lorem ipsum dolor sit amet, consectetur adipiscing",
           "Lorem ipsum sed do eiusmod tempor incididunt",
           "Lorem ipsum ut labore et dolore magna aliqua",
+        ],
+      },
+    ],
+  },
+  "1882.HK": {
+    // ✎ about: 50–80 words
+    about:
+      "Haitian International is one of the world's largest manufacturers of plastic injection molding machines. It has built a large customer base and distribution network, with strong margins compared to Chinese competitors. What caught my attention was the valuation: a profitable industrial business backed by substantial financial assets, yet trading at a low implied multiple. I like the business, although weaker international demand, rising receivables and how the Zhang family manages the accumulated capital are worth a closer look.",
+
+    chapters: [
+      {
+        // 01 · Original thesis (publication pending)
+        ref: "haitian-international-holdings-1882hk",
+
+        // ✎ title: a short headline with an opinion
+        title:
+          "Haitian International: A Profitable Machinery Business at an Unusual Valuation",
+
+        // ✎ lead: 25–40 words
+        lead: "Haitian has built a strong position in injection molding machinery, but the market assigns a low implied value to its industrial business. Is this an opportunity, or are investors right to discount its financial assets?",
+
+        // ✎ inside: 3 short lines
+        inside: [
+          "How Haitian built its position in injection molding machinery, and why its scale, margins and distribution network matter against competitors.",
+          "International expansion, weaker overseas demand and what rising receivables tell us about the quality of its earnings.",
+          "Separating the industrial business from its financial assets to estimate what Haitian could be worth by 2030, including the risks to that valuation.",
         ],
       },
     ],

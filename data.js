@@ -1938,25 +1938,25 @@ const companyPages = {
   "1882.HK": {
     // ✎ about: 50–80 words
     about:
-      "Haitian International is one of the world's largest manufacturers of plastic injection molding machines. It has built a large customer base and distribution network, with strong margins compared to Chinese competitors. What caught my attention was the valuation: a profitable industrial business backed by substantial financial assets, yet trading at a low implied multiple. I like the business, although weaker international demand, rising receivables and how the Zhang family manages the accumulated capital are worth a closer look.",
+      "Haitian International is the world's largest manufacturer of plastic injection molding machines, selling almost 57,000 machines in 2025. I like how the company has managed to earn over 20% on its industrial capital despite strong competition. Overseas sales have slowed, but I think delayed investments explain much of the decline. With around half its market cap in net cash and investments, I find the valuation particularly interesting at this point in the cycle.",
 
     chapters: [
       {
-        // 01 · Original thesis (publication pending)
+        // 01 · Original thesis
         ref: "haitian-international-holdings-1882hk",
 
-        // ✎ title: a short headline with an opinion
+        // ✎ title
         title:
-          "Haitian International: A Profitable Machinery Business at an Unusual Valuation",
+          "20%+ Industrial ROIC and Half the Market Cap in Cash and Investments",
 
         // ✎ lead: 25–40 words
-        lead: "Haitian has built a strong position in injection molding machinery, but the market assigns a low implied value to its industrial business. Is this an opportunity, or are investors right to discount its financial assets?",
+        lead: "Haitian is going through a weaker period for overseas sales while investing heavily in new factories. I think the market is asking very little of a business that has historically earned good returns on capital.",
 
         // ✎ inside: 3 short lines
         inside: [
-          "How Haitian built its position in injection molding machinery, and why its scale, margins and distribution network matter against competitors.",
-          "International expansion, weaker overseas demand and what rising receivables tell us about the quality of its earnings.",
-          "Separating the industrial business from its financial assets to estimate what Haitian could be worth by 2030, including the risks to that valuation.",
+          "How Haitian competes with other machinery manufacturers and why it manages to operate with lower costs.",
+          "What I've found about its growing receivables and how much new business its overseas factories might bring in.",
+          "What we're paying for the manufacturing business and how the Zhang family's capital allocation could affect shareholder returns.",
         ],
       },
     ],

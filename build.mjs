@@ -37,12 +37,7 @@ const outDir = path.join(root, "companies");
 fs.mkdirSync(outDir, { recursive: true });
 for (const f of fs.readdirSync(outDir)) if (f.endsWith(".html")) fs.unlinkSync(path.join(outDir, f));
 
-const urls = [
-  { loc: SITE_URL + "/", lastmod: null },
-  { loc: SITE_URL + "/about", lastmod: null },
-  { loc: SITE_URL + "/notebook", lastmod: null },
-  { loc: SITE_URL + "/skin-in-the-game", lastmod: null },
-];
+const urls = [{ loc: SITE_URL + "/", lastmod: null }, { loc: SITE_URL + "/about", lastmod: null }];
 
 for (const t of publishedTheses) {
   const m = companyMeta(t);
@@ -90,7 +85,12 @@ for (const t of publishedTheses) {
   <meta name="twitter:description" content="${esc(m.description)}" />
   ${img ? `<meta name="twitter:image" content="${esc(img)}" />` : ""}
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
-  <script>window.__TICKER = ${JSON.stringify(t.ticker)};</script>`;
+  <script>window.__TICKER = ${JSON.stringify(t.ticker)};</script>
+  <!-- the plain-text version below is for search engines and visitors without JavaScript.
+       With JavaScript it stays hidden while the page builds, so it never flashes on screen;
+       if the page hasn't replaced it after 4 seconds, it shows as a fallback -->
+  <style>.js .seo-fallback{visibility:hidden}</style>
+  <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.remove("js")},4000);</script>`;
 
   // Readable text for crawlers and no-JS visitors; the app replaces it on load.
   const about = (companyPages[t.ticker] || {}).about;
@@ -125,4 +125,4 @@ ${urls.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod
 </urlset>
 `;
 fs.writeFileSync(path.join(root, "sitemap.xml"), sitemap);
-console.log(`Built ${urls.length - 4} company pages + sitemap.xml`);
+console.log(`Built ${urls.length - 2} company pages + sitemap.xml`);

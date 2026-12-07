@@ -170,8 +170,8 @@ const publishedTheses = [
       visible: true,
       status: "sold",
       currency: "USD",
-      averagePrice: 98.25,
-      soldPrice: 118,
+      averagePrice: 99,
+      soldPrice: 111.63,
       soldDate: null, // ✎ day you sold, e.g. "2026-05-20" (adds the SOLD mark to the timeline)
       interestedBelow: 100, // still shown: the price where I'd look again
       updatedAt: "2026-08-28",

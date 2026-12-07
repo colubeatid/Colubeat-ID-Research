@@ -24,16 +24,24 @@ const NEW_DAYS = 14;
                   interestedBelow?: 42   // watching only, OPTIONAL.
                   referencePrice?: 39.16      // OPTIONAL, manually refreshed. NOT live.
                   referencePriceDate?: "2026-08-28" // date of that reference price
+                  note?: "Sold for tax reasons…" // OPTIONAL: one line shown under the position,
+                       for moves that need a word of context but not a whole article
                   updatedAt: "2026-08-28" // REQUIRED whenever visible is true
                 }
    To refresh the displayed performance you only ever edit referencePrice
    and referencePriceDate — the percentage is always derived, never stored.
    Prices are stored as numbers; the UI formats them by currency.
-   Never add portfolio weight, size, shares or P&L here.
+   Never add portfolio weight, size, shares or P&L here. The size ranges live only in
+   the Skin in the game snapshots below.
    ─────────────────────────────────────────────────────────────── */
 
 /* Optional per-company `cardDescription`: short homepage-only research angle.
    Falls back to `summary` when absent. The research page always uses `summary`. */
+/* Optional per-company `ownerView`: one or two sentences, in my words, on what interests me
+   about the business as a shareholder and where the deciding point of the thesis is.
+   Not a summary of what the company does. Shown on the Skin in the game page; until it's
+   written, the page falls back to cardDescription. Example (format only):
+     ownerView: "What I own is X. The thesis stands or falls on Y.", */
 const publishedTheses = [
   {
     ticker: "AMRZ",
@@ -133,11 +141,13 @@ const publishedTheses = [
     closedReason: null,
     position: {
       visible: true,
-      status: "holding",
+      status: "sold",
       currency: "USD",
       averagePrice: 21.1, // ← add only when you want to disclose it
-      updatedAt: "2026-08-28",
-      referencePrice: 20.9,
+      soldPrice: null, // ✎ the price you sold at
+      soldDate: null, // ✎ "2026-MM-DD"
+      note: "Sold for tax reasons, not because the thesis changed. I expect to buy back.", // ✎
+      updatedAt: "2026-12-07",
     },
   },
   {
@@ -372,14 +382,14 @@ const publishedTheses = [
     closedReason: null,
     position: {
       visible: true,
-      status: "holding",
+      status: "sold",
       currency: "EUR",
-      averagePrice: 43.83, // ← add only when you want to disclose it
-      updatedAt: "2026-08-28",
-      averagePrice: 42.67,
-      soldPrice: 40.58,
-      soldDate: null, // ✎ day you sold, e.g. "2026-05-20"
+      averagePrice: 43.83, // ✎ there were two average prices here (43.83 and 42.67): keep the right one
+      soldPrice: 40.58, // ✎ confirm: is this the price of this latest sale?
+      soldDate: null, // ✎ "2026-MM-DD"
       interestedBelow: 36,
+      note: "Sold for tax reasons, not because the thesis changed. I expect to buy back.", // ✎
+      updatedAt: "2026-12-07",
     },
   },
   {
@@ -617,11 +627,13 @@ const publishedTheses = [
     closedReason: null,
     position: {
       visible: true,
-      status: "holding",
+      status: "sold",
       currency: "USD",
       averagePrice: 24.54, // ← add only when you want to disclose it
-      updatedAt: "2026-10-28",
-      referencePrice: 18.9,
+      soldPrice: null, // ✎ the price you sold at
+      soldDate: null, // ✎ "2026-MM-DD"
+      note: "Sold for tax reasons, not because the thesis changed. I expect to buy back.", // ✎
+      updatedAt: "2026-12-07",
     },
   },
   {
@@ -894,6 +906,107 @@ const notebookQuotes = [
   {
     text: "Mistakes fade away; winners can forever blossom.",
     author: "Warren Buffett",
+  },
+];
+
+/* ═══ SKIN IN THE GAME (skin-in-the-game.html) ═══
+   Which of the companies I write about I own: one snapshot each quarter, newest first.
+   Only companies with a thesis on Colubeat are shown; anything else listed here is ignored.
+   Add a new block at the top every quarter; older ones stay and can be picked on the page.
+     asOf             → the snapshot date, "YYYY-MM-DD"
+     shareOfPortfolio → optional: how much of my whole portfolio these companies add up to,
+                        in words, e.g. "about a third". Leave null to hide it
+     holdings         → ticker + tier: "biggest", "solid" or "small" ("?" = not decided yet:
+                        only you see it, in your local preview)
+                        Each card shows the company's ownerView (written once, in publishedTheses,
+                        so it carries over every quarter). Tags appear on their own: "New" for a
+                        buy in this snapshot's moves, "Trimmed" when the position has trims.
+     moves            → what I did between snapshots: action "bought", "added", "trimmed" or
+                        "sold", with date, price and an optional note. A "bought" and a "sold"
+                        of the same company in one snapshot show as one "in and out" bar. */
+const portfolioTiers = {
+  // ranges are a share of my whole portfolio. Keep them the same every quarter so they compare
+  // ✎ the notes describe size, never how much I like a business: change them freely
+  biggest: {
+    label: "Biggest positions",
+    range: "over 10% each",
+    note: "Where most of the money is today. That says as much about price and risk as about the business.",
+  },
+  solid: {
+    label: "Solid positions",
+    range: "5–10% each",
+    note: "Meaningful positions, each sized for its price and its risks.",
+  },
+  small: {
+    label: "Smaller positions",
+    range: "under 5% each",
+    note: "New ideas, trims after a strong run, or good businesses I keep small because of price or risk.",
+  },
+};
+
+const portfolio = [
+  {
+    asOf: "2026-12-07", // ✎ first snapshot: today. From now on, the last day of each quarter
+    shareOfPortfolio: null, // ✎ e.g. "about a third", or leave null
+    holdings: [
+      { ticker: "ERF", tier: "solid" },
+      { ticker: "AMRZ", tier: "solid" },
+      { ticker: "1882.HK", tier: "small" },
+      { ticker: "POOL", tier: "solid" },
+      { ticker: "TIC", tier: "small" },
+      { ticker: "ALX", tier: "small" },
+    ],
+    moves: [
+      // ✎ add the dates (and prices if you want them shown)
+      {
+        ticker: "1882.HK",
+        action: "bought",
+        date: "2026-11-18",
+        price: 17.7,
+      },
+      {
+        ticker: "RYN",
+        action: "sold",
+        date: "2026-11-13",
+        price: 21.5,
+        note: "I still like Rayonier at $21.50, but I don't expect the share price to go much higher in the near term. Another opportunity came up where I'd rather have my money invested for now. I expect to have another chance to buy Rayonier at a similar price.",
+      },
+      {
+        ticker: "BZU",
+        action: "sold",
+        date: "2026-10-30",
+        price: 40.6,
+        note: "For tax reasons. I expect to buy back.",
+      },
+      {
+        ticker: "FRPH",
+        action: "sold",
+        date: "2026-11-20",
+        price: 17.75,
+        note: "For tax reasons. I expect to buy back.",
+      },
+      {
+        ticker: "TIC",
+        action: "trimmed",
+        date: "2026-08-20",
+        price: 10.35,
+        note: "Just a matter of position sizing. My view of the business hasn't changed.",
+      },
+      {
+        ticker: "ALX",
+        action: "sold",
+        date: "2026-08-19",
+        price: 274,
+        note: "The shares were getting close to the valuation I published in my original thesis. After a good run, I thought there was a better chance of getting another opportunity to buy at a lower price than of seeing much more upside from $274. So I decided to sell and keep following the company.",
+      },
+      {
+        ticker: "ALX",
+        action: "bought",
+        date: "2026-11-22",
+        price: 232.7,
+        note: "3 months later, I got the chance to buy Alexander's again at a more attractive price. I've started with a smaller position than I had before, and I'll probably add to it if the shares keep falling. I've also spent a good amount of time revisiting the thesis since I sold.",
+      },
+    ],
   },
 ];
 

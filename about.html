@@ -989,30 +989,21 @@
     }
 
     /* ══ RESPONSIVE ══ */
-    /* the nav fits five links only on very wide screens: drop the longest ones as space runs out
-       (they stay in the homepage tabs and in the footer) */
-    @media (max-width: 1640px) {
-      .nav-links .nl-long {
-        display: none
-      }
-    }
-
-    /* the content column stops at 1200px, but five links need more room:
-       on wide screens the nav bar spreads wider than the page so they all fit */
-    @media (min-width: 1641px) {
-      .nav .wrap {
-        max-width: 1600px
-      }
-    }
-
-    @media (max-width: 1000px) {
+    /* five links: as the screen narrows, About, then Insights, then Notebook move to the footer only */
+    @media (max-width: 1360px) {
       .nav-links .nl-about {
         display: none
       }
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 1180px) {
       .nav-links .nl-ins {
+        display: none
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links .nl-nb {
         display: none
       }
     }
@@ -1020,6 +1011,18 @@
     .nav-links {
       min-width: 0;
       overflow: hidden
+    }
+
+    .nav-links a {
+      padding-left: 9px;
+      padding-right: 9px
+    }
+
+    /* the nav bar may run a little wider than the 1200px page, so five links fit */
+    @media (min-width: 1361px) {
+      .nav .wrap {
+        max-width: 1340px
+      }
     }
 
     @media (max-width: 980px) {
@@ -1200,8 +1203,8 @@
       <nav class="nav-links" aria-label="Sections">
         <a href="index.html#archive">Companies</a>
         <a href="index.html#archive" class="nl-ins">Insights</a>
-        <a href="index.html#archive" class="nl-long">Accounting Required</a>
-        <a href="notebook.html">Notebook</a>
+        <a href="skin-in-the-game.html">Skin in the game</a>
+        <a href="notebook.html" class="nl-nb">Notebook</a>
         <a href="about.html" aria-current="page" class="nl-about">About</a>
       </nav>
       <a class="brand" href="index.html" aria-label="Colubeat Investment Desk — home">
@@ -1369,6 +1372,7 @@
           <h3>Read</h3>
           <a href="https://colubeatid.substack.com/" target="_blank" rel="noopener">Substack</a>
           <a href="index.html#archive">Companies</a>
+          <a href="skin-in-the-game.html">Skin in the game</a>
           <a href="notebook.html">Notebook</a>
           <a href="about.html">About</a>
         </div>

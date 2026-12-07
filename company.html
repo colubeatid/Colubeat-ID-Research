@@ -2310,8 +2310,9 @@
         rows += `<span>Interested below</span><b>${below || "Not set"}</b>`;
       }
       if (p.updatedAt) rows += `<span>Updated</span><b>${fmt(p.updatedAt)}</b>`;
+      if (p.note) rows += `<p style="grid-column:1/-1;margin-top:6px;font-size:12px;line-height:1.45;color:var(--text-2)">${esc(p.note)}</p>`;
       const label = posLabel(p.status);
-      return `<aside class="fc pos-card in" aria-label="My position"><span class="eyebrow" style="color:var(--muted);font-size:10px">My position</span><span class="fc-v" style="font-size:26px;color:${posColor(p.status) === "var(--green)" ? "var(--text)" : "var(--text)"}">${posMark(p.status)} ${label.charAt(0) + label.slice(1).toLowerCase().replace("_", " ")}</span><div class="pos-grid">${rows}</div></aside>`;
+      return `<aside class="fc pos-card in" aria-label="My position"><span class="eyebrow" style="color:var(--muted);font-size:10px">My position</span><span class="fc-v" style="font-size:26px;color:${posColor(p.status) === "var(--green)" ? "var(--text)" : "var(--text)"}">${posMark(p.status)} ${label.charAt(0) + label.slice(1).toLowerCase().replace("_", " ")}</span><div class="pos-grid">${rows}</div>${typeof portfolio !== "undefined" && portfolio.length ? `<a href="skin-in-the-game.html" style="display:inline-block;margin-top:12px;font-size:12px;border-bottom:1px solid var(--ember)">All the companies I own</a>` : ""}</aside>`;
     }
 
     function copyBlock(c, i, n, t, first) {
@@ -2591,7 +2592,7 @@
           <div class="foot">
             <div><a class="brand" href="index.html"><img src="brand/icon-light.svg" alt="" width="24" height="24"><span>Colubeat</span></a>
               <p>Independent research on companies where you need to understand the assets to understand the numbers. Educational purposes only; nothing here is investment advice.</p></div>
-            <div><h3>Colubeat</h3><a class="fl" href="index.html">All companies</a><a class="fl" href="notebook.html">Notebook</a><a class="fl" href="about.html">About Colubeat</a><a class="fl" href="${SUB}" target="_blank" rel="noopener">Subscribe</a></div>
+            <div><h3>Colubeat</h3><a class="fl" href="index.html">All companies</a><a class="fl" href="skin-in-the-game.html">Skin in the game</a><a class="fl" href="notebook.html">Notebook</a><a class="fl" href="about.html">About Colubeat</a><a class="fl" href="${SUB}" target="_blank" rel="noopener">Subscribe</a></div>
             <div><h3>Also in ${esc(t.sector)}</h3>${peers.map((p) => `<a class="fl" href="${companyUrl(p)}" data-analytics="company_peer_click" data-analytics-props="${aj({ from: t.ticker, to: p.ticker })}">${p.ticker} · ${esc(p.company)}</a>`).join("")}</div>
           </div>
           <p class="copy">© 2026 Colubeat Investment Desk</p>

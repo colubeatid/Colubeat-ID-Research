@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My portfolio — what I own, every quarter | Colubeat</title>
+  <meta name="description"
+    content="Every company in my real portfolio, sorted by size and updated every quarter, with the moves in between.">
+  <link rel="canonical" href="https://www.colubeat.com/portfolio">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Colubeat Investment Desk">
+  <meta property="og:url" content="https://www.colubeat.com/portfolio">
+  <meta property="og:title" content="My portfolio | Colubeat">
+  <meta property="og:description" content="Every company in my real portfolio, updated every quarter.">
+  <meta property="og:image" content="https://www.colubeat.com/images/home-hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@colubeatid">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;1,300&family=Mona+Sans:wght@300..700&family=Caveat:wght@500&display=swap"
+    rel="stylesheet">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <style>
+    :root {
+      /* same "Kiln at night" palette as the rest of the site */
+      --bg-0: #0d0907;
+      --bg: #140f0c;
+      --bg-2: #1b1410;
+      --surface: #221913;
+      --surface-2: #2c211a;
+      --text: #f1e8db;
+      --text-2: #cdbfae;
+      --muted: #9a8a7b;
+      --line: rgba(241, 232, 219, .10);
+      --line-strong: rgba(241, 232, 219, .2);
+      --ember: #e0b05c;
+      --ember-deep: #9c6d26;
+      --ember-glow: rgba(224, 176, 92, .22);
+      --sans: 'Mona Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --serif: 'Crimson Pro', 'Libre Caslon Text', Georgia, serif;
+      --script: 'Caveat', cursive;
+      --max: 1200px;
+      --gutter: clamp(20px, 4vw, 34px);
+      --r: 3px;
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: var(--sans);
+      font-size: 18px;
+      line-height: 1.6;
+      letter-spacing: .02em;
+      background:
+        radial-gradient(70% 40% at 12% 0%, rgba(224, 176, 92, .07), transparent 70%),
+        radial-gradient(60% 35% at 100% 45%, rgba(120, 90, 160, .06), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      background-image: var(--grain);
+      opacity: .07;
+      mix-blend-mode: overlay
+    }
+
+    ::selection {
+      background: var(--ember);
+      color: var(--bg-0)
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    img {
+      display: block;
+      max-width: 100%
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ember);
+      outline-offset: 3px
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter)
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-2)
+    }
+
+    /* ══ NAV (same as the homepage) ══ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(16, 11, 9, .72);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2)
+    }
+
+    .nav::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line-strong) 20%, rgba(224, 176, 92, .45) 50%, var(--line-strong) 80%, transparent)
+    }
+
+    .nav .wrap {
+      height: 60px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 19px 12px 18px;
+      white-space: nowrap;
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      border-bottom-color: var(--ember)
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-self: center
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px
+    }
+
+    .brand span {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--ember)
+    }
+
+    .cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 16px 14px 24px;
+      border-radius: var(--r);
+      background: linear-gradient(135deg, #f3d48e, var(--ember) 45%, var(--ember-deep));
+      color: var(--bg-0);
+      overflow: hidden;
+      box-shadow: 0 14px 40px -12px var(--ember-glow), inset 0 1px 0 rgba(255, 255, 255, .35);
+      transition: box-shadow .25s, transform .25s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 50px -10px rgba(224, 176, 92, .5), inset 0 1px 0 rgba(255, 255, 255, .35)
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%);
+      transform: translateX(-120%);
+      pointer-events: none
+    }
+
+    .cta.glint::after {
+      animation: glint 4s ease-in-out 2.5s infinite
+    }
+
+    @keyframes glint {
+
+      0%,
+      78% {
+        transform: translateX(-120%)
+      }
+
+      92%,
+      100% {
+        transform: translateX(120%)
+      }
+    }
+
+    .cta-main {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .cta-arrow {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(13, 9, 7, .16);
+      font-size: 16px;
+      transition: transform .25s
+    }
+
+    .cta:hover .cta-arrow {
+      transform: translateX(3px)
+    }
+
+    .cta.sm {
+      gap: 12px;
+      padding: 8px 8px 8px 18px
+    }
+
+    .cta.sm .cta-main {
+      font-size: 12px
+    }
+
+    .cta.sm .cta-arrow {
+      width: 28px;
+      height: 28px;
+      font-size: 14px
+    }
+
+    .nav .cta {
+      justify-self: end
+    }
+
+    /* reading progress: how much of the page is left */
+    .progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 100%;
+      background: var(--ember);
+      transform-origin: left;
+      transform: scaleX(0);
+      z-index: 1
+    }
+
+    /* ══ HERO ══ */
+    .top {
+      padding-top: 92px;
+      padding-bottom: 40px
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 56px;
+      align-items: end
+    }
+
+    .hand {
+      display: inline-block;
+      font-family: var(--script);
+      font-size: clamp(32px, 3vw, 42px);
+      line-height: 1;
+      color: var(--ember);
+      transform: rotate(-3deg);
+      transform-origin: left;
+      margin-bottom: 24px
+    }
+
+    .top h1 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(40px, 5vw, 68px);
+      line-height: 1.02;
+      max-width: 16ch
+    }
+
+    .top-sub {
+      font-size: 18px;
+      color: var(--text-2);
+      max-width: 36em;
+      margin-top: 24px
+    }
+
+    .tally {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 26px 44px;
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line)
+    }
+
+    .tally div {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .tally b {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 36px;
+      line-height: 1.05;
+      color: var(--text)
+    }
+
+    /* the date, inked on like a rubber stamp */
+    .stamp {
+      text-align: center;
+      padding: 16px 22px 14px;
+      border: 2px solid rgba(224, 176, 92, .75);
+      outline: 1px solid rgba(224, 176, 92, .35);
+      outline-offset: 4px;
+      border-radius: 4px;
+      transform: rotate(-5deg);
+      color: var(--ember);
+      margin-bottom: 30px
+    }
+
+    .stamp small {
+      display: block;
+      font-size: 12px;
+      letter-spacing: .06em
+    }
+
+    .stamp strong {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 34px;
+      line-height: 1.1;
+      margin: 4px 0 2px
+    }
+
+    .snaps {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap
+    }
+
+    .snaps button {
+      font: inherit;
+      font-size: 12px;
+      color: var(--text-2);
+      background: none;
+      cursor: pointer;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--r)
+    }
+
+    .snaps button[aria-pressed="true"] {
+      border-color: var(--ember);
+      color: var(--text);
+      background: rgba(224, 176, 92, .1)
+    }
+
+    /* ══ THE STACK: three layers, thickest at the top ══ */
+    .stack {
+      margin-top: 40px
+    }
+
+    .layer {
+      position: relative;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 40px;
+      padding: 44px 0 44px 34px;
+      border-top: 1px solid var(--line)
+    }
+
+    /* one continuous core down the left: thick, then thinner, then a thread */
+    .layer::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: var(--core);
+      background: var(--ember);
+      opacity: var(--core-o)
+    }
+
+    .layer.biggest {
+      --core: 10px;
+      --core-o: 1
+    }
+
+    .layer.solid {
+      --core: 5px;
+      --core-o: .7
+    }
+
+    .layer.small {
+      --core: 2px;
+      --core-o: .5
+    }
+
+    .layer.unsorted {
+      --core: 1px;
+      --core-o: .4;
+      border: 1px dashed rgba(224, 176, 92, .5)
+    }
+
+    .layer-name {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(28px, 2.6vw, 36px);
+      line-height: 1.05
+    }
+
+    .layer-note {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 10px;
+      max-width: 18em
+    }
+
+    .layer-n {
+      font-size: 13px;
+      color: var(--text-2);
+      margin-top: 16px
+    }
+
+    .tiles {
+      display: grid;
+      gap: 18px;
+      align-content: start
+    }
+
+    .biggest .tiles {
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr))
+    }
+
+    .solid .tiles {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))
+    }
+
+    .small .tiles,
+    .unsorted .tiles {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px
+    }
+
+    .tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--r);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(241, 232, 219, .08)
+    }
+
+    .tile-img {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--surface-2)
+    }
+
+    .small .tile-img,
+    .unsorted .tile-img {
+      aspect-ratio: 3 / 2
+    }
+
+    .tile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.85) brightness(.85);
+      transition: filter .4s, transform 1s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    a.tile:hover .tile-img img {
+      filter: none;
+      transform: scale(1.04)
+    }
+
+    .tile-txt {
+      padding: 14px 16px 16px
+    }
+
+    .small .tile-txt,
+    .unsorted .tile-txt {
+      padding: 10px 12px 12px
+    }
+
+    .tk {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--text-2)
+    }
+
+    .nm {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 24px;
+      line-height: 1.1;
+      margin-top: 4px
+    }
+
+    .solid .nm {
+      font-size: 20px
+    }
+
+    .small .nm,
+    .unsorted .nm {
+      font-size: 16px
+    }
+
+    .why {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .solid .why {
+      -webkit-line-clamp: 2
+    }
+
+    .small .why,
+    .unsorted .why {
+      display: none
+    }
+
+    /* not covered: no picture, the ticker carved large in its place */
+    .tile.plain .tile-img {
+      display: grid;
+      place-items: center;
+      background:
+        repeating-linear-gradient(135deg, rgba(241, 232, 219, .025) 0 2px, transparent 2px 10px),
+        var(--bg-2)
+    }
+
+    .tile.plain .tile-img b {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(30px, 3vw, 46px);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(241, 232, 219, .45)
+    }
+
+    .small .tile.plain .tile-img b,
+    .unsorted .tile.plain .tile-img b {
+      font-size: 26px
+    }
+
+    .nc {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 2px 7px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(13, 9, 7, .5)
+    }
+
+    .why-plain {
+      margin-top: 30px;
+      max-width: 40em;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 20px;
+      line-height: 1.4;
+      color: var(--text-2);
+      padding-left: 22px;
+      border-left: 2px solid rgba(224, 176, 92, .6)
+    }
+
+    /* ══ MOVES: the quarter as a line ══ */
+    .moves {
+      padding-top: 130px
+    }
+
+    .moves h2,
+    .after h2 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(32px, 3.4vw, 46px);
+      line-height: 1.05
+    }
+
+    .moves-sub {
+      color: var(--text-2);
+      margin-top: 14px;
+      max-width: 36em
+    }
+
+    .q {
+      position: relative;
+      height: 300px;
+      margin-top: 40px
+    }
+
+    .q-axis {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 150px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--line-strong), rgba(224, 176, 92, .7))
+    }
+
+    .q-tick {
+      position: absolute;
+      top: 150px;
+      height: 8px;
+      width: 1px;
+      background: var(--line-strong)
+    }
+
+    .q-tick span {
+      position: absolute;
+      top: 14px;
+      left: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap
+    }
+
+    .ev {
+      position: absolute;
+      top: 150px;
+      transform: translateX(-50%);
+      width: 0
+    }
+
+    .ev .mark {
+      position: absolute;
+      left: -8px;
+      top: -8px;
+      width: 16px;
+      height: 16px
+    }
+
+    .ev .lab {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      white-space: nowrap
+    }
+
+    /* labels sit on four lanes, two above the line and two below, so neighbours never collide */
+    .ev.up .lab {
+      bottom: 18px
+    }
+
+    .ev.up2 .lab {
+      bottom: 74px
+    }
+
+    .ev.down .lab {
+      top: 40px
+    }
+
+    .ev.down2 .lab {
+      top: 96px
+    }
+
+    .ev .lab::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 1px;
+      background: var(--line-strong)
+    }
+
+    .ev.up2 .lab::before {
+      top: 100%;
+      height: 56px
+    }
+
+    .ev.down2 .lab::before {
+      bottom: 100%;
+      height: 56px
+    }
+
+    .lab a,
+    .lab strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .04em
+    }
+
+    .lab a {
+      border-bottom: 1px solid rgba(224, 176, 92, .5)
+    }
+
+    .lab small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px
+    }
+
+    /* shapes, so the kind of move never depends on colour alone */
+    .m-bought {
+      background: var(--ember);
+      transform: rotate(45deg) scale(.8)
+    }
+
+    .m-added {
+      border-radius: 50%;
+      background: var(--ember)
+    }
+
+    .m-trimmed {
+      border-radius: 50%;
+      border: 2px dashed var(--text-2);
+      background: var(--bg)
+    }
+
+    .m-sold {
+      border-radius: 50%;
+      border: 2px solid var(--text-2);
+      background: var(--bg)
+    }
+
+    .m-sold::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      top: 5px;
+      height: 2px;
+      background: var(--text-2);
+      transform: rotate(-45deg)
+    }
+
+    /* bought and sold inside the same quarter: one bar from the buy to the sale */
+    .io {
+      position: absolute;
+      top: 144px;
+      height: 13px;
+      border-radius: 7px;
+      background: repeating-linear-gradient(90deg, rgba(224, 176, 92, .55) 0 6px, rgba(224, 176, 92, .25) 6px 10px);
+      border: 1px solid rgba(224, 176, 92, .8)
+    }
+
+    .io .ev {
+      top: 6px
+    }
+
+    .io em {
+      display: block;
+      font-style: normal;
+      font-family: var(--script);
+      font-size: 20px;
+      color: var(--ember);
+      line-height: 1
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 14px
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .legend i {
+      position: relative;
+      display: inline-block;
+      width: 12px;
+      height: 12px
+    }
+
+    .legend i.m-sold::after {
+      top: 3px
+    }
+
+    .move-list {
+      list-style: none;
+      margin-top: 36px;
+      border-top: 1px solid var(--line)
+    }
+
+    .move-list li {
+      display: grid;
+      grid-template-columns: 26px 120px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px
+    }
+
+    .move-list li i {
+      position: relative;
+      width: 12px;
+      height: 12px;
+      align-self: center
+    }
+
+    .move-list li i.m-sold::after {
+      top: 3px
+    }
+
+    .move-list .what {
+      color: var(--text-2)
+    }
+
+    .move-list .what a {
+      color: var(--text);
+      border-bottom: 1px solid rgba(224, 176, 92, .5)
+    }
+
+    .move-list time,
+    .move-list .px {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .move-list .nt {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px
+    }
+
+    .none {
+      color: var(--muted);
+      margin-top: 30px
+    }
+
+    /* ══ BETWEEN SNAPSHOTS ══ */
+    .after {
+      padding-top: 130px
+    }
+
+    .after-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+      margin-top: 36px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .after-grid>div {
+      padding: 34px 40px 34px 0
+    }
+
+    .after-grid>div+div {
+      padding-left: 40px;
+      border-left: 1px solid var(--line)
+    }
+
+    .after-grid h3 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 24px;
+      line-height: 1.1;
+      margin-bottom: 10px
+    }
+
+    .after-grid p {
+      font-size: 15px;
+      color: var(--text-2)
+    }
+
+    .disclaimer {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 30px;
+      max-width: 50em
+    }
+
+    /* ══ END ══ */
+    .end {
+      margin-top: 130px;
+      padding: 90px 0;
+      text-align: center;
+      background: radial-gradient(50% 80% at 50% 0%, rgba(224, 176, 92, .12), transparent 70%), var(--bg-2);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .end-h {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(32px, 3.4vw, 46px);
+      line-height: 1.05
+    }
+
+    .end p {
+      color: var(--text-2);
+      margin-top: 16px
+    }
+
+    .end .cta {
+      margin-top: 32px
+    }
+
+    /* local preview only: what is still missing before you publish */
+    .todo {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 70;
+      max-width: 380px;
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--bg-0);
+      background: #f3d48e;
+      border-radius: var(--r);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, .7)
+    }
+
+    .todo b {
+      display: block;
+      margin-bottom: 6px
+    }
+
+    .todo ul {
+      padding-left: 16px
+    }
+
+    footer {
+      background: radial-gradient(60% 120% at 50% 0%, rgba(224, 176, 92, .08), transparent 60%), var(--bg-0);
+      padding: 68px 0 40px
+    }
+
+    .foot {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 45px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .foot .brand {
+      justify-self: start;
+      margin-bottom: 20px
+    }
+
+    .foot p {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: .75;
+      max-width: 440px
+    }
+
+    .foot h3 {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 18px
+    }
+
+    .foot a {
+      display: block;
+      font-size: 14px;
+      opacity: .75;
+      margin-bottom: 10px
+    }
+
+    .foot a:hover {
+      opacity: 1;
+      color: var(--ember)
+    }
+
+    .foot .brand {
+      opacity: 1
+    }
+
+    .copy {
+      font-size: 12px;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      opacity: .6;
+      padding-top: 24px
+    }
+
+    /* ══ RESPONSIVE ══ */
+    /* five links: as the screen narrows, About, then Insights, then Notebook move to the footer only */
+    @media (max-width: 1240px) {
+      .nav-links .nl-about {
+        display: none
+      }
+    }
+
+    @media (max-width: 1060px) {
+      .nav-links .nl-ins {
+        display: none
+      }
+    }
+
+    .nav-links {
+      min-width: 0;
+      overflow: hidden
+    }
+
+    .nav-links a {
+      padding-left: 10px;
+      padding-right: 10px
+    }
+
+    @media (max-width: 900px) {
+      .nav-links .nl-nb {
+        display: none
+      }
+
+      .top-grid {
+        grid-template-columns: 1fr
+      }
+
+      .stamp {
+        display: inline-block;
+        margin: 0 0 0 6px
+      }
+
+      .snaps {
+        justify-content: flex-start;
+        margin-top: 16px
+      }
+
+      .layer {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-left: 26px
+      }
+
+      .after-grid {
+        grid-template-columns: 1fr
+      }
+
+      .after-grid>div,
+      .after-grid>div+div {
+        padding: 28px 0;
+        border-left: 0
+      }
+
+      .after-grid>div+div {
+        border-top: 1px solid var(--line)
+      }
+
+      /* the quarter line turns into a plain list on narrow screens */
+      .q,
+      .legend {
+        display: none
+      }
+    }
+
+    @media (min-width: 901px) {
+      .move-list.dated {
+        display: none
+      }
+    }
+
+    @media (max-width: 900px) {
+      .move-list.undated {
+        display: none
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        font-size: 17px
+      }
+
+      .nav .wrap {
+        grid-template-columns: auto 1fr;
+        gap: 12px
+      }
+
+      .nav-links {
+        display: none
+      }
+
+      .brand {
+        justify-self: start
+      }
+
+      .nav .cta {
+        padding: 6px 6px 6px 14px
+      }
+
+      .biggest .tiles,
+      .solid .tiles {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .biggest .tiles {
+        grid-template-columns: 1fr
+      }
+
+      .small .tiles,
+      .unsorted .tiles {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .move-list li {
+        grid-template-columns: 22px minmax(0, 1fr);
+        gap: 4px 12px
+      }
+
+      .move-list li>* {
+        grid-column: 2
+      }
+
+      .move-list li>i {
+        grid-column: 1;
+        grid-row: 1 / span 3
+      }
+
+      .foot {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .foot>div:first-child {
+        grid-column: 1 / -1
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <nav class="nav-links" aria-label="Sections">
+        <a href="index.html#archive">Companies</a>
+        <a href="index.html#archive" class="nl-ins">Insights</a>
+        <a href="portfolio.html" aria-current="page">Portfolio</a>
+        <a href="notebook.html" class="nl-nb">Notebook</a>
+        <a href="about.html" class="nl-about">About</a>
+      </nav>
+      <a class="brand" href="index.html" aria-label="Colubeat Investment Desk — home">
+        <img src="brand/icon-light.svg" alt="" width="30" height="30"><span>Colubeat</span>
+      </a>
+      <a class="cta sm glint" href="https://colubeatid.substack.com/subscribe" target="_blank" rel="noopener"
+        data-analytics="portfolio_nav_subscribe_click">
+        <span class="cta-main">Subscribe</span><span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- ✎ The texts on this page are a first draft in your voice: change them freely.
+         The holdings, the layers and the moves all live in data.js (portfolio, portfolioTiers). -->
+    <section class="top wrap" aria-labelledby="pf-title">
+      <div class="top-grid">
+        <div>
+          <span class="hand">What I own</span>
+          <h1 id="pf-title">My real portfolio, one snapshot every quarter.</h1>
+          <p class="top-sub">Every company I hold, sorted by how much of the portfolio it takes up. No exact
+            weights, no amounts: just what's big, what's solid and what's still small.</p>
+          <div class="tally" id="tally"></div>
+        </div>
+        <div>
+          <div class="stamp" id="stamp"></div>
+          <div class="snaps" id="snaps" role="group" aria-label="Choose a snapshot"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap stack" id="stack" aria-label="Holdings by size"></section>
+
+    <div class="wrap">
+      <p class="why-plain" id="whyPlain">Some of what I own I haven't written about. Large, well-known companies are
+        covered everywhere already, so I spend my time where I think I can add something.</p>
+    </div>
+
+    <section class="wrap moves" aria-labelledby="moves-title">
+      <h2 id="moves-title">What changed during the quarter</h2>
+      <p class="moves-sub" id="movesSub">Some companies come and go between snapshots: rotation, sizing, cash
+        needs. They never show up in the picture above, so they're all here.</p>
+      <div class="q" id="quarter" aria-hidden="true"></div>
+      <div class="legend" id="legend"></div>
+      <ol class="move-list dated" id="movesAll"></ol>
+      <ol class="move-list undated" id="movesUndated"></ol>
+    </section>
+
+    <section class="wrap after" aria-labelledby="after-title">
+      <h2 id="after-title">Between snapshots</h2>
+      <div class="after-grid">
+        <div>
+          <h3>Each company page is always up to date</h3>
+          <p>When I buy, trim or sell, the company's own page shows it straight away, with the date and the price.
+            This page catches up at the end of the quarter.</p>
+        </div>
+        <div>
+          <h3>Why layers and not percentages</h3>
+          <p>Weights move every day with the share price. The layers say what matters (which ideas carry the
+            portfolio and which are still small) without pretending to a precision that's out of date by Monday.</p>
+        </div>
+      </div>
+      <p class="disclaimer">This is my own portfolio, shared for transparency. It is not a recommendation to buy or
+        sell anything, and it can change at any time after the snapshot date.</p>
+    </section>
+
+    <section class="end" aria-labelledby="end-title">
+      <div class="wrap">
+        <h2 class="end-h" id="end-title">Every move goes out by email.</h2>
+        <p>With the thesis behind it, and the update when things change.</p>
+        <a class="cta" href="https://colubeatid.substack.com/subscribe" target="_blank" rel="noopener"
+          data-analytics="portfolio_end_subscribe_click">
+          <span class="cta-main">Subscribe</span><span class="cta-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a class="brand" href="index.html"><img src="brand/icon-light.svg" alt="" width="30"
+              height="30"><span>Colubeat</span></a>
+          <p>Colubeat Investment Desk provides independent equity research for educational purposes only. Nothing
+            published constitutes investment advice. Always do your own due diligence.</p>
+        </div>
+        <div>
+          <h3>Read</h3>
+          <a href="index.html#archive">Companies</a>
+          <a href="index.html#archive">Accounting Required</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="notebook.html">Notebook</a>
+          <a href="about.html">About</a>
+        </div>
+        <div>
+          <h3>Follow</h3>
+          <a href="https://colubeatid.substack.com/" target="_blank" rel="noopener">Substack</a>
+          <a href="https://x.com/colubeatid" target="_blank" rel="noopener">X / Twitter</a>
+          <a href="https://colubeatid.substack.com/subscribe" target="_blank" rel="noopener">Newsletter</a>
+        </div>
+      </div>
+      <p class="copy">© 2026 Colubeat Investment Desk. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const SNAPS = (typeof portfolio !== "undefined" ? portfolio : []).filter((s) => s.asOf).sort((a, b) => new Date(b.asOf) - new Date(a.asOf));
+    const TIERS = typeof portfolioTiers !== "undefined" ? portfolioTiers : {};
+    const ORDER = ["biggest", "solid", "small"];
+    const byTicker = (tk) => publishedTheses.find((t) => t.ticker === tk);
+    const short = (s) => String(s || "").replace(/,? (Inc\.?|Corp\.?|Corporation|Ltd\.?|plc|SpA|Incorporated|Holdings? Limited|International Holding Limited)$/i, "");
+    const day = (d) => new Date(d + "T12:00:00");
+    const qLabel = (d) => { const x = day(d); return `Q${Math.floor(x.getMonth() / 3) + 1} ${x.getFullYear()}`; };
+    const VERB = { bought: "Bought", added: "Added to", trimmed: "Trimmed", sold: "Sold" };
+
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest("[data-analytics]");
+      if (!el) return;
+      try {
+        if (typeof window.gtag === "function") window.gtag("event", el.dataset.analytics, {});
+        else if (typeof window.plausible === "function") window.plausible(el.dataset.analytics);
+      } catch (err) { }
+    });
+
+    function holdingsOf(s) {
+      return (s.holdings || []).map((h) => {
+        const t = byTicker(h.ticker);
+        return { ...h, t, name: h.name || (t && short(t.company)) || h.ticker };
+      });
+    }
+
+    function tile(h) {
+      const inner = (img) => `
+        <span class="tile-img">${img}</span>
+        <span class="tile-txt"><span class="tk">${esc(h.ticker)}</span><span class="nm">${esc(h.name)}</span>
+        ${h.note || (h.t && (h.t.cardDescription || h.t.summary)) ? `<span class="why">${esc(h.note || h.t.cardDescription || h.t.summary)}</span>` : ""}</span>`;
+      if (h.t) return `<a class="tile" href="${companyUrl(h.t)}" data-analytics="portfolio_company_click">${inner(h.t.image ? `<img ${imgAttrs(h.t.image, "(max-width: 760px) 100vw, 340px", 800)} alt="" loading="lazy" decoding="async" data-rm>` : "")}</a>`;
+      return `<div class="tile plain">${inner(`<b aria-hidden="true">${esc(h.ticker)}</b><span class="nc">Not covered</span>`)}</div>`;
+    }
+
+    function render(s) {
+      const all = holdingsOf(s);
+      const sorted = all.filter((h) => ORDER.includes(h.tier));
+      const unsorted = all.filter((h) => !ORDER.includes(h.tier));
+      const shown = ON_VERCEL ? sorted : all;
+      const covered = shown.filter((h) => h.t).length;
+
+      document.getElementById("stamp").innerHTML = `<small>Snapshot</small><strong>${fmt(s.asOf)}</strong><small>${qLabel(s.asOf)}</small>`;
+      document.getElementById("tally").innerHTML = [
+        [shown.length, "companies I own"],
+        [covered, "written about here"],
+        [shown.length - covered, "not covered"],
+      ].map(([v, l]) => `<div><b>${v}</b>${l}</div>`).join("");
+      document.getElementById("whyPlain").hidden = shown.length === covered;
+
+      const layer = (key, list, info) => list.length ? `
+        <div class="layer ${key}">
+          <div><h2 class="layer-name">${esc(info.label)}</h2>${info.note ? `<p class="layer-note">${esc(info.note)}</p>` : ""}
+            <p class="layer-n">${list.length} compan${list.length === 1 ? "y" : "ies"}</p></div>
+          <div class="tiles">${list.map(tile).join("")}</div>
+        </div>` : "";
+      document.getElementById("stack").innerHTML = shown.length
+        ? ORDER.map((k) => layer(k, sorted.filter((h) => h.tier === k), TIERS[k] || { label: k })).join("")
+        + (ON_VERCEL ? "" : layer("unsorted", unsorted, { label: "Not sorted yet", note: "Only you see this, in your local preview. Give each one a tier in data.js." }))
+        : `<p class="none">The first snapshot is on its way.</p>`;
+
+      renderMoves(s);
+      todo(s, unsorted);
+    }
+
+    function renderMoves(s) {
+      const moves = (s.moves || []).map((m) => ({ ...m, t: byTicker(m.ticker) }));
+      const end = day(s.asOf), start = new Date(end.getFullYear(), Math.floor(end.getMonth() / 3) * 3, 1);
+      const dated = moves.filter((m) => m.date).sort((a, b) => day(a.date) - day(b.date));
+      const undated = moves.filter((m) => !m.date);
+      const who = (m) => m.t ? `<a href="${companyUrl(m.t)}">${esc(m.ticker)}</a>` : `<strong>${esc(m.ticker)}</strong>`;
+      const px = (m) => m.price != null ? money(m.price, m.currency || (m.t && m.t.position && m.t.position.currency) || "USD") : "";
+      const pos = (d) => Math.max(0, Math.min(100, (day(d) - start) / (end - start) * 100));
+
+      // a buy and a sale of the same company inside the quarter become one "in and out" bar
+      const io = [], single = [];
+      dated.forEach((m) => {
+        if (m.action === "bought") {
+          const out = dated.find((x) => x.ticker === m.ticker && x.action === "sold" && day(x.date) >= day(m.date));
+          if (out) { io.push([m, out]); return; }
+        }
+        if (m.action === "sold" && io.some(([, o]) => o === m)) return;
+        single.push(m);
+      });
+      const q = document.getElementById("quarter");
+      const months = [0, 1, 2].map((i) => new Date(start.getFullYear(), start.getMonth() + i, 1));
+      // give every label a lane so that labels close in time never overlap
+      const items = [...io.map(([a, b]) => ({ io: [a, b], x: (pos(a.date) + pos(b.date)) / 2 })), ...single.map((m) => ({ m, x: pos(m.date) }))].sort((a, b) => a.x - b.x);
+      const lanes = ["up", "down", "up2", "down2"], lastX = {};
+      items.forEach((it) => { it.lane = lanes.find((l) => lastX[l] == null || it.x - lastX[l] > 17) || lanes[items.indexOf(it) % 4]; lastX[it.lane] = it.x; });
+      q.innerHTML = `<div class="q-axis"></div>` +
+        months.map((d) => `<div class="q-tick" style="left:${pos(d.toISOString().slice(0, 10))}%"><span>${d.toLocaleDateString("en-US", { month: "long" })}</span></div>`).join("") +
+        `<div class="q-tick" style="left:100%"><span style="left:auto;right:6px">${fmt(s.asOf)}</span></div>` +
+        items.map((it) => it.io
+          ? `<div class="io" style="left:${pos(it.io[0].date)}%;width:${Math.max(1.5, pos(it.io[1].date) - pos(it.io[0].date))}%"><div class="ev ${it.lane}" style="left:50%"><div class="lab"><em>in and out</em>${who(it.io[0])}<small>${fmt(it.io[0].date)} to ${fmt(it.io[1].date)}</small></div></div></div>`
+          : `<div class="ev ${it.lane}" style="left:${it.x}%"><i class="mark m-${esc(it.m.action)}"></i><div class="lab">${who(it.m)}<small>${VERB[it.m.action] || esc(it.m.action)} · ${fmt(it.m.date)}${px(it.m) ? ` · ${px(it.m)}` : ""}</small></div></div>`).join("");
+      q.hidden = !dated.length;
+      document.getElementById("legend").innerHTML = dated.length
+        ? ["bought", "added", "trimmed", "sold"].map((k) => `<span><i class="m-${k}"></i>${VERB[k]}</span>`).join("") : "";
+
+      const row = (m) => `<li><i class="m-${esc(m.action)}" aria-hidden="true"></i><span>${m.date ? `<time datetime="${esc(m.date)}">${fmt(m.date)}</time>` : ""}</span>
+        <span class="what">${VERB[m.action] || esc(m.action)} ${who(m)}${m.note ? `<span class="nt">${esc(m.note)}</span>` : ""}</span><span class="px">${px(m)}</span></li>`;
+      document.getElementById("movesAll").innerHTML = [...dated, ...undated].map(row).join("");
+      document.getElementById("movesUndated").innerHTML = undated.map(row).join("");
+      if (!moves.length) document.getElementById("movesSub").textContent = "Nothing changed during this quarter.";
+    }
+
+    // local preview only: a sticky note with what to fill in before publishing
+    function todo(s, unsorted) {
+      document.querySelectorAll(".todo").forEach((n) => n.remove());
+      if (ON_VERCEL) return;
+      const items = [];
+      if (unsorted.length) items.push(`Give a tier to: ${unsorted.map((h) => h.ticker).join(", ")}`);
+      (s.holdings || []).filter((h) => !byTicker(h.ticker) && !h.name).forEach((h) => items.push(`Add a name for ${h.ticker} (not covered)`));
+      const nd = (s.moves || []).filter((m) => !m.date);
+      if (nd.length) items.push(`Add the date of: ${nd.map((m) => `${m.ticker} ${m.action}`).join(", ")}`);
+      if (!items.length) return;
+      document.body.insertAdjacentHTML("beforeend", `<div class="todo" role="note"><b>Before you publish (only you see this)</b><ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`);
+    }
+
+    // snapshot picker: appears once there are two or more quarters
+    let cur = 0;
+    function snaps() {
+      document.getElementById("snaps").innerHTML = SNAPS.length > 1
+        ? SNAPS.map((s, i) => `<button aria-pressed="${i === cur}" data-snap="${i}">${qLabel(s.asOf)}</button>`).join("") : "";
+    }
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-snap]");
+      if (b) { cur = +b.dataset.snap; snaps(); render(SNAPS[cur]); }
+    });
+    if (SNAPS.length) { snaps(); render(SNAPS[0]); }
+    else document.getElementById("stack").innerHTML = `<p class="none">The first snapshot is on its way.</p>`;
+
+    const bar = document.getElementById("progress");
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+
+</html>

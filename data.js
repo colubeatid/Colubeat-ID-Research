@@ -376,7 +376,10 @@ const publishedTheses = [
       currency: "EUR",
       averagePrice: 43.83, // ← add only when you want to disclose it
       updatedAt: "2026-08-28",
-      referencePrice: 41,
+      averagePrice: 42.67,
+      soldPrice: 40.58,
+      soldDate: null, // ✎ day you sold, e.g. "2026-05-20"
+      interestedBelow: 36,
     },
   },
   {
@@ -709,6 +712,16 @@ const watchlist = [
 ];
 
 const insights = [
+  {
+    title: "How fast can TIC really grow?",
+    tag: "TIC insight",
+    date: "2026-12-05",
+    excerpt:
+      "How Acuren and NV5 can grow within their existing businesses and become more valuable under TIC's ownership.",
+    url: "https://colubeatid.substack.com/p/how-fast-can-tic-really-grow?r=392fuc",
+    image: "images/tic/TICgrow.webp",
+    relatedTicker: "TIC",
+  },
   {
     title: "I Mapped the Materials Around 25 Texas Data Centers",
     tag: "Cement sector",

@@ -946,23 +946,23 @@ const portfolioTiers = {
 
 const portfolio = [
   {
-    asOf: "2026-12-07", // ✎ first snapshot: today. From now on, the last day of each quarter
+    asOf: "2026-12-07",
     shareOfPortfolio: null, // ✎ e.g. "about a third", or leave null
     holdings: [
       { ticker: "ERF", tier: "solid" },
       { ticker: "AMRZ", tier: "solid" },
-      { ticker: "1882.HK", tier: "small" },
       { ticker: "POOL", tier: "solid" },
+      { ticker: "1882.HK", tier: "small" },
       { ticker: "TIC", tier: "small" },
       { ticker: "ALX", tier: "small" },
     ],
     moves: [
-      // ✎ add the dates (and prices if you want them shown)
       {
-        ticker: "1882.HK",
-        action: "bought",
-        date: "2026-11-18",
-        price: 17.7,
+        ticker: "BZU",
+        action: "sold",
+        date: "2026-10-30",
+        price: 40.6,
+        note: "For tax reasons. I expect to buy back.",
       },
       {
         ticker: "RYN",
@@ -972,11 +972,10 @@ const portfolio = [
         note: "I still like Rayonier at $21.50, but I don't expect the share price to go much higher in the near term. Another opportunity came up where I'd rather have my money invested for now. I expect to have another chance to buy Rayonier at a similar price.",
       },
       {
-        ticker: "BZU",
-        action: "sold",
-        date: "2026-10-30",
-        price: 40.6,
-        note: "For tax reasons. I expect to buy back.",
+        ticker: "1882.HK",
+        action: "bought",
+        date: "2026-11-18",
+        price: 17.7,
       },
       {
         ticker: "FRPH",
@@ -986,12 +985,32 @@ const portfolio = [
         note: "For tax reasons. I expect to buy back.",
       },
       {
-        ticker: "TIC",
-        action: "trimmed",
-        date: "2026-08-20",
-        price: 10.35,
-        note: "Just a matter of position sizing. My view of the business hasn't changed.",
+        ticker: "ALX",
+        action: "bought",
+        date: "2026-11-22",
+        price: 232.7,
+        note: "3 months later, I got the chance to buy Alexander's again at a more attractive price. I've started with a smaller position than I had before, and I'll probably add to it if the shares keep falling. I've also spent a good amount of time revisiting the thesis since I sold.",
       },
+    ],
+  },
+
+  // ── Q3 2026: the quarter before ──
+  {
+    asOf: "2026-09-30",
+    shareOfPortfolio: null,
+    holdings: [
+      // ✎ the companies you held on Sep 30 and their size that day.
+      //    Change each "?" to "biggest", "solid" or "small", and remove any you didn't hold
+      { ticker: "ERF", tier: "solid" },
+      { ticker: "AMRZ", tier: "solid" },
+      { ticker: "POOL", tier: "solid" },
+      { ticker: "TIC", tier: "solid" },
+      { ticker: "RYN", tier: "small" },
+      { ticker: "BZU", tier: "solid" },
+      { ticker: "FRPH", tier: "solid" },
+    ],
+    moves: [
+      { ticker: "BNZL", action: "sold", date: "2026-07-29", price: 27.9 }, // ✎ confirm it belongs here
       {
         ticker: "ALX",
         action: "sold",
@@ -1000,11 +1019,11 @@ const portfolio = [
         note: "The shares were getting close to the valuation I published in my original thesis. After a good run, I thought there was a better chance of getting another opportunity to buy at a lower price than of seeing much more upside from $274. So I decided to sell and keep following the company.",
       },
       {
-        ticker: "ALX",
-        action: "bought",
-        date: "2026-11-22",
-        price: 232.7,
-        note: "3 months later, I got the chance to buy Alexander's again at a more attractive price. I've started with a smaller position than I had before, and I'll probably add to it if the shares keep falling. I've also spent a good amount of time revisiting the thesis since I sold.",
+        ticker: "TIC",
+        action: "trimmed",
+        date: "2026-08-20",
+        price: 10.35,
+        note: "Just a matter of position sizing. My view of the business hasn't changed.",
       },
     ],
   },

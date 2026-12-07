@@ -961,8 +961,8 @@ const portfolio = [
         ticker: "BZU",
         action: "sold",
         date: "2026-10-30",
-        price: 40.6,
-        note: "For tax reasons. I expect to buy back.",
+        price: 40.66,
+        note: "After looking at GCC and Amrize's results, I still had some doubts about US margins and didn't see much upside for Buzzi in the short term. I was down around 5%, so I decided to sell and use the loss to offset some of this year's gains. I may buy back later.",
       },
       {
         ticker: "RYN",

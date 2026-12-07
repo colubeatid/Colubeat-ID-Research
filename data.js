@@ -953,7 +953,6 @@ const portfolio = [
       // ✎ the companies you held on Sep 30 and their size that day.
       //    Change each "?" to "biggest", "solid" or "small", and remove any you didn't hold
       { ticker: "ERF", tier: "solid" },
-      { ticker: "AMRZ", tier: "solid" },
       { ticker: "POOL", tier: "solid" },
       { ticker: "TIC", tier: "solid" },
       { ticker: "RYN", tier: "small" },

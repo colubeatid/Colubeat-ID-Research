@@ -221,7 +221,7 @@ const publishedTheses = [
       visible: true,
       status: "sold",
       currency: "USD",
-      averagePrice: 55.67,
+      averagePrice: 53.4,
       soldPrice: 88,
       soldDate: null, // ✎ day you sold, e.g. "2026-05-20"
       interestedBelow: 55, // still shown: the price where I'd look again

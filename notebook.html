@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Notebook — how I research and think about investing | Colubeat</title>
+  <meta name="description"
+    content="Notes from Colubeat on how I research, the questions I keep asking, and what I'm still figuring out as an investor.">
+  <link rel="canonical" href="https://www.colubeat.com/notebook">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Colubeat Investment Desk">
+  <meta property="og:url" content="https://www.colubeat.com/notebook">
+  <meta property="og:title" content="The Notebook | Colubeat">
+  <meta property="og:description"
+    content="Notes on how I research, the questions I keep asking, and what I'm still figuring out.">
+  <meta property="og:image" content="https://www.colubeat.com/images/home-hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@colubeatid">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;1,300&family=Mona+Sans:wght@300..700&family=Caveat:wght@500&display=swap"
+    rel="stylesheet">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <style>
+    :root {
+      /* same "Kiln at night" palette as the rest of the site */
+      --bg-0: #0d0907;
+      --bg: #140f0c;
+      --bg-2: #1b1410;
+      --surface: #221913;
+      --surface-2: #2c211a;
+      --text: #f1e8db;
+      --text-2: #cdbfae;
+      --muted: #9a8a7b;
+      --line: rgba(241, 232, 219, .10);
+      --line-strong: rgba(241, 232, 219, .2);
+      --ember: #e0b05c;
+      --ember-deep: #9c6d26;
+      --ember-glow: rgba(224, 176, 92, .22);
+      --sans: 'Mona Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --serif: 'Crimson Pro', 'Libre Caslon Text', Georgia, serif;
+      --script: 'Caveat', cursive;
+      --max: 1200px;
+      --gutter: clamp(20px, 4vw, 34px);
+      --r: 3px;
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: var(--sans);
+      font-size: 18px;
+      line-height: 1.6;
+      letter-spacing: .02em;
+      background:
+        radial-gradient(70% 40% at 12% 0%, rgba(224, 176, 92, .07), transparent 70%),
+        radial-gradient(60% 35% at 100% 45%, rgba(120, 90, 160, .06), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      background-image: var(--grain);
+      opacity: .07;
+      mix-blend-mode: overlay
+    }
+
+    ::selection {
+      background: var(--ember);
+      color: var(--bg-0)
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    img {
+      display: block;
+      max-width: 100%
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ember);
+      outline-offset: 3px
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter)
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-2)
+    }
+
+    /* ══ NAV (same as the homepage) ══ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(16, 11, 9, .72);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2)
+    }
+
+    .nav::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line-strong) 20%, rgba(224, 176, 92, .45) 50%, var(--line-strong) 80%, transparent)
+    }
+
+    .nav .wrap {
+      height: 60px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 19px 12px 18px;
+      white-space: nowrap;
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      border-bottom-color: var(--ember)
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-self: center
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px
+    }
+
+    .brand span {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--ember)
+    }
+
+    .cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 16px 14px 24px;
+      border-radius: var(--r);
+      background: linear-gradient(135deg, #f3d48e, var(--ember) 45%, var(--ember-deep));
+      color: var(--bg-0);
+      overflow: hidden;
+      box-shadow: 0 14px 40px -12px var(--ember-glow), inset 0 1px 0 rgba(255, 255, 255, .35);
+      transition: box-shadow .25s, transform .25s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 50px -10px rgba(224, 176, 92, .5), inset 0 1px 0 rgba(255, 255, 255, .35)
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%);
+      transform: translateX(-120%);
+      pointer-events: none
+    }
+
+    .cta.glint::after {
+      animation: glint 4s ease-in-out 2.5s infinite
+    }
+
+    @keyframes glint {
+
+      0%,
+      78% {
+        transform: translateX(-120%)
+      }
+
+      92%,
+      100% {
+        transform: translateX(120%)
+      }
+    }
+
+    .cta-main {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .cta-arrow {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(13, 9, 7, .16);
+      font-size: 16px;
+      transition: transform .25s
+    }
+
+    .cta:hover .cta-arrow {
+      transform: translateX(3px)
+    }
+
+    .cta.sm {
+      gap: 12px;
+      padding: 8px 8px 8px 18px
+    }
+
+    .cta.sm .cta-main {
+      font-size: 12px
+    }
+
+    .cta.sm .cta-arrow {
+      width: 28px;
+      height: 28px;
+      font-size: 14px
+    }
+
+    .nav .cta {
+      justify-self: end
+    }
+
+    /* reading progress: how much of the page is left */
+    .progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 100%;
+      background: var(--ember);
+      transform-origin: left;
+      transform: scaleX(0);
+      z-index: 1
+    }
+
+    /* ══ THE PAGE: dark ruled paper with a gold margin line ══ */
+    .page {
+      position: relative;
+      padding: 96px 0 72px;
+      background:
+        repeating-linear-gradient(180deg, transparent 0 37px, rgba(241, 232, 219, .045) 37px 38px);
+      -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent);
+      mask-image: linear-gradient(180deg, #000 88%, transparent)
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 0;
+      min-height: 52vh;
+      align-items: start
+    }
+
+    .margin {
+      position: relative;
+      height: 100%;
+      padding: 14px 30px 0 0
+    }
+
+    /* the margin rule, like the red line in a school notebook, in gold */
+    .margin::after {
+      content: "";
+      position: absolute;
+      top: -96px;
+      bottom: -72px;
+      right: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(224, 176, 92, .55) 12%, rgba(224, 176, 92, .55) 88%, transparent)
+    }
+
+    .page-main {
+      padding-left: 56px;
+      max-width: 860px
+    }
+
+    .hand {
+      display: inline-block;
+      font-family: var(--script);
+      font-size: clamp(32px, 3vw, 42px);
+      line-height: 1;
+      color: var(--ember);
+      transform: rotate(-3deg);
+      transform-origin: left;
+      margin-bottom: 26px
+    }
+
+    .page h1 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(38px, 4.6vw, 64px);
+      line-height: 1.04;
+      letter-spacing: .005em;
+      max-width: 17ch
+    }
+
+    .page-sub {
+      font-size: 18px;
+      color: var(--text-2);
+      max-width: 34em;
+      margin-top: 26px
+    }
+
+    .count {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 30px
+    }
+
+    /* margin quotes: quiet, small, never shouting */
+    .mq {
+      transition: opacity .7s ease
+    }
+
+    .mq.fade {
+      opacity: 0
+    }
+
+    .mq blockquote,
+    .band-q blockquote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text-2)
+    }
+
+    .mq blockquote {
+      font-size: 17px;
+      line-height: 1.4
+    }
+
+    .mq blockquote::before {
+      content: "“";
+      display: block;
+      font-size: 54px;
+      line-height: .6;
+      color: rgba(224, 176, 92, .5);
+      margin-bottom: 6px
+    }
+
+    .mq figcaption,
+    .band-q figcaption {
+      font-size: 12px;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin-top: 12px
+    }
+
+    .mq figcaption span,
+    .band-q figcaption span {
+      opacity: .75
+    }
+
+    /* ══ THE LATEST NOTE: a cutting taped into the notebook ══ */
+    .lead-note {
+      margin-top: 8px
+    }
+
+    .lead-link {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 64px;
+      align-items: center
+    }
+
+    .cutting {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: var(--surface);
+      border-radius: 2px;
+      transform: rotate(-1.4deg);
+      box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .95), 0 0 0 8px #e9dfcf;
+      transition: transform .6s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .lead-link:hover .cutting {
+      transform: rotate(0deg) scale(1.01)
+    }
+
+    .cutting img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .tape {
+      position: absolute;
+      width: 92px;
+      height: 26px;
+      background: rgba(233, 214, 170, .55);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .25)
+    }
+
+    .tape.t1 {
+      top: -16px;
+      left: 18px;
+      transform: rotate(-8deg)
+    }
+
+    .tape.t2 {
+      bottom: -14px;
+      right: 22px;
+      transform: rotate(6deg)
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .lead-title {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(36px, 4vw, 56px);
+      line-height: 1.02;
+      margin-top: 16px
+    }
+
+    .lead-sub {
+      font-size: 18px;
+      color: var(--text-2);
+      margin-top: 16px;
+      max-width: 30em
+    }
+
+    .pull {
+      font-family: var(--script);
+      font-size: clamp(26px, 2.4vw, 32px);
+      line-height: 1.15;
+      color: var(--ember);
+      transform: rotate(-1.5deg);
+      margin: 30px 0 0;
+      max-width: 20em
+    }
+
+    .read {
+      display: inline-flex;
+      gap: 10px;
+      margin-top: 30px;
+      font-size: 14px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--ember)
+    }
+
+    .read b {
+      font-weight: 400;
+      color: var(--ember);
+      transition: transform .25s
+    }
+
+    .lead-link:hover .read b {
+      transform: translateX(4px)
+    }
+
+    .empty {
+      color: var(--muted)
+    }
+
+    /* ══ EVERY NOTE: lines on the page ══ */
+    .shelf {
+      padding-top: 130px
+    }
+
+    .shelf.solo {
+      padding-top: 70px
+    }
+
+    .shelf.solo .shelf-h {
+      display: none
+    }
+
+    .shelf.solo .notes .next {
+      padding-left: 0
+    }
+
+    .shelf-h {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(30px, 3vw, 40px);
+      line-height: 1.05
+    }
+
+    .themes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 22px
+    }
+
+    .chip {
+      font: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: none;
+      cursor: pointer;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      transition: background .2s, border-color .2s
+    }
+
+    .chip:hover {
+      background: var(--surface)
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--ember);
+      border-color: var(--ember);
+      color: var(--bg-0)
+    }
+
+    .notes {
+      list-style: none;
+      margin-top: 30px;
+      border-top: 1px solid var(--line-strong)
+    }
+
+    .notes li {
+      border-bottom: 1px solid var(--line)
+    }
+
+    .notes a {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) 130px;
+      gap: 30px;
+      align-items: baseline;
+      padding: 26px 0;
+      transition: background .25s
+    }
+
+    .notes a:hover {
+      background: linear-gradient(90deg, rgba(224, 176, 92, .07), transparent 70%)
+    }
+
+    .notes time {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .n-title {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 28px;
+      line-height: 1.1
+    }
+
+    .n-sub {
+      display: block;
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 6px
+    }
+
+    .n-meta {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right
+    }
+
+    .notes .next {
+      padding: 26px 0 26px 180px;
+      font-family: var(--script);
+      font-size: 26px;
+      color: var(--muted)
+    }
+
+    .notes .next a {
+      display: inline;
+      padding: 0;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--text);
+      border-bottom: 1px solid var(--ember);
+      margin-left: 12px;
+      white-space: nowrap
+    }
+
+    .notes .next a:hover {
+      background: none
+    }
+
+    /* ══ A QUIET QUOTE ══ */
+    .band-q {
+      max-width: 38em;
+      margin: 150px auto 0;
+      text-align: center
+    }
+
+    .band-q blockquote {
+      font-size: clamp(22px, 2.2vw, 28px);
+      line-height: 1.35
+    }
+
+    /* ══ END ══ */
+    .end {
+      margin-top: 130px;
+      padding: 90px 0;
+      text-align: center;
+      background:
+        radial-gradient(50% 80% at 50% 0%, rgba(224, 176, 92, .12), transparent 70%),
+        var(--bg-2);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .end-h {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(32px, 3.4vw, 46px);
+      line-height: 1.05
+    }
+
+    .end p {
+      color: var(--text-2);
+      margin-top: 16px
+    }
+
+    .end-acts {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 34px
+    }
+
+    .end-acts .plain {
+      font-size: 14px;
+      border-bottom: 1px solid var(--ember);
+      padding-bottom: 2px
+    }
+
+    footer {
+      background: radial-gradient(60% 120% at 50% 0%, rgba(224, 176, 92, .08), transparent 60%), var(--bg-0);
+      padding: 68px 0 40px
+    }
+
+    .foot {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 45px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .foot .brand {
+      justify-self: start;
+      margin-bottom: 20px
+    }
+
+    .foot p {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: .75;
+      max-width: 440px
+    }
+
+    .foot h3 {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 18px
+    }
+
+    .foot a {
+      display: block;
+      font-size: 14px;
+      opacity: .75;
+      margin-bottom: 10px
+    }
+
+    .foot a:hover {
+      opacity: 1;
+      color: var(--ember)
+    }
+
+    .foot .brand {
+      opacity: 1
+    }
+
+    .copy {
+      font-size: 12px;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      opacity: .6;
+      padding-top: 24px
+    }
+
+    /* ══ RESPONSIVE ══ */
+    /* the nav fits five links only on very wide screens: drop the longest ones as space runs out
+       (they stay in the homepage tabs and in the footer) */
+    @media (max-width: 1640px) {
+      .nav-links .nl-long {
+        display: none
+      }
+    }
+
+    /* the content column stops at 1200px, but five links need more room:
+       on wide screens the nav bar spreads wider than the page so they all fit */
+    @media (min-width: 1641px) {
+      .nav .wrap {
+        max-width: 1600px
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .nav-links .nl-about {
+        display: none
+      }
+    }
+
+    @media (max-width: 880px) {
+      .nav-links .nl-ins {
+        display: none
+      }
+    }
+
+    .nav-links {
+      min-width: 0;
+      overflow: hidden
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        padding-top: 64px
+      }
+
+      /* on narrow screens the margin becomes a thin rule on the left of the page */
+      .page-grid {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        border-left: 1px solid rgba(224, 176, 92, .5);
+        padding-left: 22px
+      }
+
+      .margin {
+        order: 2;
+        padding: 36px 0 0;
+        max-width: 26em
+      }
+
+      .margin::after {
+        display: none
+      }
+
+      .page-main {
+        padding-left: 0
+      }
+
+      .lead-link {
+        grid-template-columns: 1fr;
+        gap: 44px
+      }
+
+      .cutting {
+        margin: 0 10px;
+        transform: rotate(-1deg);
+        box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .95), 0 0 0 6px #e9dfcf
+      }
+
+      .notes a {
+        grid-template-columns: 1fr;
+        gap: 6px
+      }
+
+      .n-meta {
+        text-align: left
+      }
+
+      .notes .next {
+        padding-left: 0
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        font-size: 17px
+      }
+
+      .nav .wrap {
+        grid-template-columns: auto 1fr;
+        gap: 12px
+      }
+
+      .nav-links {
+        display: none
+      }
+
+      .brand {
+        justify-self: start
+      }
+
+      .nav .cta {
+        padding: 6px 6px 6px 14px
+      }
+
+      .shelf {
+        padding-top: 100px
+      }
+
+      .foot {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .foot>div:first-child {
+        grid-column: 1 / -1
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <nav class="nav-links" aria-label="Sections">
+        <a href="index.html#archive">Companies</a>
+        <a href="index.html#archive" class="nl-ins">Insights</a>
+        <a href="index.html#archive" class="nl-long">Accounting Required</a>
+        <a href="notebook.html" aria-current="page">Notebook</a>
+        <a href="about.html" class="nl-about">About</a>
+      </nav>
+      <a class="brand" href="index.html" aria-label="Colubeat Investment Desk — home">
+        <img src="brand/icon-light.svg" alt="" width="30" height="30"><span>Colubeat</span>
+      </a>
+      <a class="cta sm glint" href="https://colubeatid.substack.com/subscribe" target="_blank" rel="noopener"
+        data-analytics="notebook_nav_subscribe_click">
+        <span class="cta-main">Subscribe</span><span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- ── HERO: a ruled notebook page, with a quote in the margin ──
+         ✎ The intro is a first draft in your voice: rewrite it freely.
+         The notes and the margin quotes live in data.js (notebook, notebookQuotes). -->
+    <section class="page" aria-labelledby="nb-title">
+      <div class="wrap page-grid">
+        <aside class="margin" aria-label="A line I keep coming back to">
+          <figure class="mq" id="marginQuote"></figure>
+        </aside>
+        <div class="page-main">
+          <span class="hand">The Notebook</span>
+          <h1 id="nb-title">Notes on how I research, what I worry about and what I'm still figuring out.</h1>
+          <p class="page-sub">Not theses, not earnings. The thinking behind them: how I look for information, where it
+            leads me astray, and the questions I keep asking after I've made up my mind.</p>
+          <p class="count" id="count"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── THE LATEST NOTE ── -->
+    <section class="wrap" aria-label="Latest note">
+      <article class="lead-note" id="leadNote"></article>
+    </section>
+
+    <!-- ── EVERY NOTE ── -->
+    <section class="wrap shelf" aria-labelledby="all-title">
+      <h2 class="shelf-h" id="all-title">Every note</h2>
+      <div class="themes" id="themes" role="group" aria-label="Filter by theme"></div>
+      <ol class="notes" id="notes"></ol>
+    </section>
+
+    <!-- ── A QUIET QUOTE BEFORE THE END ── -->
+    <section class="wrap" aria-label="A line from someone wiser">
+      <figure class="band-q" id="bandQuote"></figure>
+    </section>
+
+    <section class="end" aria-labelledby="end-title">
+      <div class="wrap">
+        <h2 class="end-h" id="end-title">New notes go out by email.</h2>
+        <p>Together with every thesis, update and change of mind. Free to start.</p>
+        <div class="end-acts">
+          <a class="cta" href="https://colubeatid.substack.com/subscribe" target="_blank" rel="noopener"
+            data-analytics="notebook_end_subscribe_click">
+            <span class="cta-main">Subscribe</span><span class="cta-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="plain" href="about.html">Who writes Colubeat</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a class="brand" href="index.html"><img src="brand/icon-light.svg" alt="" width="30"
+              height="30"><span>Colubeat</span></a>
+          <p>Colubeat Investment Desk provides independent equity research for educational purposes only. Nothing
+            published constitutes investment advice. Always do your own due diligence.</p>
+        </div>
+        <div>
+          <h3>Read</h3>
+          <a href="https://colubeatid.substack.com/" target="_blank" rel="noopener">Substack</a>
+          <a href="index.html#archive">Companies</a>
+          <a href="notebook.html">Notebook</a>
+          <a href="about.html">About</a>
+        </div>
+        <div>
+          <h3>Follow</h3>
+          <a href="https://x.com/colubeatid" target="_blank" rel="noopener">X / Twitter</a>
+          <a href="https://colubeatid.substack.com/subscribe" target="_blank" rel="noopener">Newsletter</a>
+        </div>
+      </div>
+      <p class="copy">© 2026 Colubeat Investment Desk. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const NOTES = (typeof notebook !== "undefined" ? notebook : [])
+      .filter((n) => n.date && new Date(n.date) <= new Date())
+      .sort((a, b) => new Date(b.date) - new Date(a.date));
+    const QUOTES = (typeof notebookQuotes !== "undefined" ? notebookQuotes : []).filter((q) => q.text);
+    const ext = 'target="_blank" rel="noopener"';
+    const mins = (n) => n.readMinutes ? `${n.readMinutes} min read` : "";
+
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest("[data-analytics]");
+      if (!el) return;
+      try {
+        if (typeof window.gtag === "function") window.gtag("event", el.dataset.analytics, {});
+        else if (typeof window.plausible === "function") window.plausible(el.dataset.analytics);
+      } catch (err) { }
+    });
+
+    document.getElementById("count").textContent = NOTES.length
+      ? `${NOTES.length} note${NOTES.length === 1 ? "" : "s"} so far, newest first.` : "";
+
+    /* the latest note, pinned to the page like a cutting */
+    const L = NOTES[0];
+    const lead = document.getElementById("leadNote");
+    if (!L) lead.innerHTML = `<p class="empty">The first note is still in the drafts.</p>`;
+    else lead.innerHTML = `
+      <a class="lead-link" href="${esc(L.url)}" ${ext} data-analytics="notebook_lead_click">
+        <span class="cutting">${L.image ? `<img ${imgAttrs(L.image, "(max-width: 900px) 100vw, 560px", 1600)} alt="" decoding="async" data-rm>` : ""}<i class="tape t1" aria-hidden="true"></i><i class="tape t2" aria-hidden="true"></i></span>
+        <span class="lead-txt">
+          <span class="meta"><time datetime="${esc(L.date)}">${fmt(L.date)}</time>${mins(L) ? `<span>${mins(L)}</span>` : ""}${L.theme ? `<span>${esc(L.theme)}</span>` : ""}</span>
+          <h2 class="lead-title">${esc(L.title)}</h2>
+          ${L.subtitle ? `<p class="lead-sub">${esc(L.subtitle)}</p>` : ""}
+          ${L.pull ? `<blockquote class="pull">${esc(L.pull)}</blockquote>` : ""}
+          <span class="read">Read the note on Substack <b aria-hidden="true">→</b></span>
+        </span>
+      </a>`;
+
+    /* every note, as lines in the notebook; theme chips appear once there are two themes */
+    const themes = [...new Set(NOTES.map((n) => n.theme).filter(Boolean))];
+    let theme = "All";
+    function renderNotes() {
+      const list = NOTES.filter((n) => theme === "All" || n.theme === theme);
+      document.getElementById("themes").innerHTML = themes.length > 1
+        ? ["All", ...themes].map((t) => `<button class="chip" data-theme="${esc(t)}" aria-pressed="${t === theme}">${esc(t)}</button>`).join("") : "";
+      // with a single note the latest note above already shows it, so the list only says what's next
+      const shelf = document.querySelector(".shelf");
+      shelf.classList.toggle("solo", NOTES.length < 2);
+      document.getElementById("notes").innerHTML = (NOTES.length < 2 ? [] : list).map((n) => `
+        <li><a href="${esc(n.url)}" ${ext} data-analytics="notebook_note_click">
+          <time datetime="${esc(n.date)}">${fmt(n.date)}</time>
+          <span class="n-txt"><span class="n-title">${esc(n.title)}</span>${n.subtitle ? `<span class="n-sub">${esc(n.subtitle)}</span>` : ""}</span>
+          <span class="n-meta">${[n.theme, mins(n)].filter(Boolean).map(esc).join("<br>")}</span>
+        </a></li>`).join("") +
+        (NOTES.length < 3 ? `<li class="next"><span>The next note is still in the drafts.</span> <a href="https://colubeatid.substack.com/subscribe" ${ext} data-analytics="notebook_next_subscribe_click">Get it by email</a></li>` : "");
+    }
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-theme]");
+      if (b) { theme = b.dataset.theme; renderNotes(); }
+    });
+    renderNotes();
+
+    /* quotes: a different one on each visit; the margin one changes slowly while you read */
+    const qHTML = (q) => `<blockquote>${esc(q.text)}</blockquote><figcaption>${esc(q.author)}${q.source ? `<span>, ${esc(q.source)}</span>` : ""}</figcaption>`;
+    if (QUOTES.length) {
+      let k = Math.floor(Math.random() * QUOTES.length);
+      const mq = document.getElementById("marginQuote"), bq = document.getElementById("bandQuote");
+      mq.innerHTML = qHTML(QUOTES[k]);
+      bq.innerHTML = qHTML(QUOTES[(k + 1) % QUOTES.length]);
+      if (QUOTES.length > 2 && !REDUCED) setInterval(() => {
+        mq.classList.add("fade");
+        setTimeout(() => {
+          k = (k + 1) % QUOTES.length;
+          if ((k + 1) % QUOTES.length === QUOTES.indexOf(QUOTES.find((q) => bq.textContent.startsWith(q.text)))) k = (k + 1) % QUOTES.length;
+          mq.innerHTML = qHTML(QUOTES[k]);
+          mq.classList.remove("fade");
+        }, 700);
+      }, 16000);
+    }
+
+    /* reading progress in the nav */
+    const bar = document.getElementById("progress");
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+
+</html>

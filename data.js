@@ -837,6 +837,66 @@ const insights = [
   },
 ];
 
+/* ═══ THE NOTEBOOK (notebook.html) ═══
+   Personal notes: how I research, what I worry about, what I'm still figuring out.
+   Add a new note at the top of the list. The page sorts by date anyway.
+     title       → the article title
+     subtitle    → one line under it (optional)
+     date        → "YYYY-MM-DD"; a future date stays hidden until that day
+     url         → the Substack link
+     image       → the cover. A local file (images/notebook/...) loads faster than a Substack link
+     readMinutes → reading time (optional)
+     theme       → a short word, e.g. "Research", "AI", "Valuation". Filter buttons appear once
+                   there are two different themes
+     pull        → one line from the note, shown in handwriting on the latest note (optional) */
+const notebook = [
+  {
+    title: "There's Always Another Question",
+    subtitle:
+      "Some thoughts on research, AI and forming my own opinions as an investor.",
+    date: "2026-11-30",
+    url: "https://colubeatid.substack.com/p/theres-always-another-question",
+    // ✎ save the cover as images/notebook/another-question.webp and point here to it
+    image:
+      "https://substackcdn.com/image/fetch/$s_!Wp6n!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb845918f-02f8-4f0e-83da-bce32c52ff56_3432x1794.png",
+    readMinutes: 4,
+    theme: "Research",
+    pull: "Researching stocks with AI is starting to feel a bit like Googling a headache at midnight.",
+  },
+];
+
+/* Quotes for the Notebook page: one sits quietly in the margin and changes slowly,
+   another appears near the end. Add, remove or edit them freely.
+     text   → the quote, without quotation marks
+     author → who said it
+     source → where (optional) */
+const notebookQuotes = [
+  {
+    text: "Price is what you pay; value is what you get.",
+    author: "Warren Buffett",
+    source: "2008 shareholder letter",
+  },
+  {
+    text: "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.",
+    author: "Warren Buffett",
+    source: "1989 shareholder letter",
+  },
+  { text: "Invert, always invert.", author: "Charlie Munger" },
+  {
+    text: "I never allow myself to have an opinion on anything that I don't know the other side's argument better than they do.",
+    author: "Charlie Munger",
+  },
+  {
+    text: "The investor's chief problem, and even his worst enemy, is likely to be himself.",
+    author: "Benjamin Graham",
+    source: "The Intelligent Investor",
+  },
+  {
+    text: "Mistakes fade away; winners can forever blossom.",
+    author: "Warren Buffett",
+  },
+];
+
 const behindTheNumber = [
   {
     title: "Accounting Required #05 - Channel Inventory",

@@ -945,6 +945,74 @@ const portfolioTiers = {
 };
 
 const portfolio = [
+  // ── Qw 2026: the quarter before ──
+  {
+    asOf: "2026-06-30",
+    shareOfPortfolio: null,
+    holdings: [
+      // ✎ the companies you held on Sep 30 and their size that day.
+      //    Change each "?" to "biggest", "solid" or "small", and remove any you didn't hold
+      { ticker: "ERF", tier: "solid" },
+      { ticker: "AMRZ", tier: "solid" },
+      { ticker: "POOL", tier: "solid" },
+      { ticker: "TIC", tier: "solid" },
+      { ticker: "RYN", tier: "small" },
+      { ticker: "BZU", tier: "solid" },
+      { ticker: "FRPH", tier: "solid" },
+    ],
+    moves: [
+      { ticker: "USLM", action: "bought", date: "2026-07-07", price: 99 }, // ✎ day you bought
+      {
+        ticker: "USLM",
+        action: "sold",
+        date: "2026-07-26",
+        price: 111.63,
+        note: "In my original thesis, I said I'd start buying below $100, which I did at $99. It was a very small position, though, and when I needed the money for another investment, I ended up selling at $111.63. I still like the business and would probably buy again below $100, but I haven't had that opportunity yet.",
+      }, // ✎ day you sold
+      { ticker: "HAE", action: "bought", date: "2026-05-06", price: 53.4 }, // ✎ day you bought
+      {
+        ticker: "HAE",
+        action: "sold",
+        date: "2026-08-08",
+        price: 88,
+        note: "The shares had gone up so much in such a short time that I decided to sell at $88, even though there was still good upside to my 2030 base case. In hindsight, I should have been more patient with my own thesis. With the shares now at $128, this is one I clearly sold too early.",
+      }, // ✎ day you sold
+    ],
+  },
+  // ── Q3 2026: the quarter before ──
+  {
+    asOf: "2026-09-30",
+    shareOfPortfolio: null,
+    holdings: [
+      // ✎ the companies you held on Sep 30 and their size that day.
+      //    Change each "?" to "biggest", "solid" or "small", and remove any you didn't hold
+      { ticker: "ERF", tier: "solid" },
+      { ticker: "AMRZ", tier: "solid" },
+      { ticker: "POOL", tier: "solid" },
+      { ticker: "TIC", tier: "solid" },
+      { ticker: "RYN", tier: "small" },
+      { ticker: "BZU", tier: "solid" },
+      { ticker: "FRPH", tier: "solid" },
+    ],
+    moves: [
+      { ticker: "BNZL", action: "sold", date: "2026-07-29", price: 27.9 }, // ✎ confirm it belongs here
+      {
+        ticker: "ALX",
+        action: "sold",
+        date: "2026-08-19",
+        price: 274,
+        note: "The shares were getting close to the valuation I published in my original thesis. After a good run, I thought there was a better chance of getting another opportunity to buy at a lower price than of seeing much more upside from $274. So I decided to sell and keep following the company.",
+      },
+      {
+        ticker: "TIC",
+        action: "trimmed",
+        date: "2026-08-20",
+        price: 10.35,
+        note: "Just a matter of position sizing. My view of the business hasn't changed.",
+      },
+    ],
+  },
+  // ── Q4 2026: the quarter before ──
   {
     asOf: "2026-12-07",
     shareOfPortfolio: null, // ✎ e.g. "about a third", or leave null
@@ -990,40 +1058,6 @@ const portfolio = [
         date: "2026-11-22",
         price: 232.7,
         note: "3 months later, I got the chance to buy Alexander's again at a more attractive price. I've started with a smaller position than I had before, and I'll probably add to it if the shares keep falling. I've also spent a good amount of time revisiting the thesis since I sold.",
-      },
-    ],
-  },
-
-  // ── Q3 2026: the quarter before ──
-  {
-    asOf: "2026-09-30",
-    shareOfPortfolio: null,
-    holdings: [
-      // ✎ the companies you held on Sep 30 and their size that day.
-      //    Change each "?" to "biggest", "solid" or "small", and remove any you didn't hold
-      { ticker: "ERF", tier: "solid" },
-      { ticker: "AMRZ", tier: "solid" },
-      { ticker: "POOL", tier: "solid" },
-      { ticker: "TIC", tier: "solid" },
-      { ticker: "RYN", tier: "small" },
-      { ticker: "BZU", tier: "solid" },
-      { ticker: "FRPH", tier: "solid" },
-    ],
-    moves: [
-      { ticker: "BNZL", action: "sold", date: "2026-07-29", price: 27.9 }, // ✎ confirm it belongs here
-      {
-        ticker: "ALX",
-        action: "sold",
-        date: "2026-08-19",
-        price: 274,
-        note: "The shares were getting close to the valuation I published in my original thesis. After a good run, I thought there was a better chance of getting another opportunity to buy at a lower price than of seeing much more upside from $274. So I decided to sell and keep following the company.",
-      },
-      {
-        ticker: "TIC",
-        action: "trimmed",
-        date: "2026-08-20",
-        price: 10.35,
-        note: "Just a matter of position sizing. My view of the business hasn't changed.",
       },
     ],
   },

@@ -13,8 +13,7 @@
   <meta property="og:site_name" content="Colubeat Investment Desk">
   <meta property="og:url" content="https://www.colubeat.com/skin-in-the-game">
   <meta property="og:title" content="Skin in the game | Colubeat">
-  <meta property="og:description"
-    content="Which of the companies I write about I actually own, updated every quarter.">
+  <meta property="og:description" content="Which of the companies I write about I actually own, updated every quarter.">
   <meta property="og:image" content="https://www.colubeat.com/images/home-hero.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@colubeatid">
@@ -402,19 +401,82 @@
       background: rgba(224, 176, 92, .1)
     }
 
-    .not-rank {
-      max-width: 44em;
-      margin-top: 10px;
+    /* the promise: larger than body text, in the serif, right under the title */
+    .promise {
+      max-width: 30em;
+      margin-top: 26px;
       font-family: var(--serif);
       font-weight: 300;
-      font-size: clamp(20px, 1.9vw, 24px);
-      line-height: 1.4;
+      font-size: clamp(21px, 2vw, 26px);
+      line-height: 1.38;
+      color: var(--text)
+    }
+
+    .stamp-note {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: center;
+      margin: -14px 0 16px
+    }
+
+    /* the reading key: a framed note just before the layers */
+    .key {
+      position: relative;
+      margin-top: 10px;
+      padding: 30px 34px 28px;
+      border: 1px solid rgba(224, 176, 92, .45);
+      border-radius: var(--r);
+      background: linear-gradient(180deg, rgba(224, 176, 92, .07), rgba(224, 176, 92, .02))
+    }
+
+    .key-h {
+      font-family: var(--script);
+      font-weight: 500;
+      font-size: clamp(32px, 3vw, 42px);
+      line-height: 1;
+      color: var(--ember);
+      transform: rotate(-2deg);
+      transform-origin: left
+    }
+
+    .key-p {
+      max-width: 38em;
+      margin-top: 14px;
       color: var(--text-2)
     }
 
-    .not-rank b {
-      font-weight: 400;
+    .key-why {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 22px;
+      border-top: 1px solid var(--line)
+    }
+
+    .key-why li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px 0 0;
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.2;
       color: var(--text)
+    }
+
+    .key-why li+li {
+      padding-left: 20px;
+      border-left: 1px solid var(--line)
+    }
+
+    .key-why i {
+      flex-shrink: 0;
+      width: 10px;
+      height: 10px;
+      background: var(--ember);
+      transform: rotate(45deg)
     }
 
     /* small tags on a card: why it sits where it does */
@@ -1154,6 +1216,25 @@
         margin-top: 16px
       }
 
+      .stamp-note {
+        text-align: left;
+        margin: 14px 0 0
+      }
+
+      .key {
+        padding: 24px 22px 22px
+      }
+
+      .key-why {
+        grid-template-columns: 1fr
+      }
+
+      .key-why li,
+      .key-why li+li {
+        padding: 14px 0 0;
+        border-left: 0
+      }
+
       .layer {
         grid-template-columns: 1fr;
         gap: 24px;
@@ -1283,22 +1364,32 @@
         <div>
           <span class="hand">Skin in the game</span>
           <h1 id="pf-title">Where my money is among the companies I write about.</h1>
-          <p class="top-sub">Every company here has a thesis on Colubeat, and I own it with my own money. Sorted by how
-            much of my portfolio each one takes up: ranges, not exact weights, and no amounts.</p>
+          <!-- the promise of the page: the first thing to read after the title -->
+          <p class="promise">When I write about a business and say I'd be interested in buying at a certain price, I
+            mean it. This is where you can follow what I actually do with my money, and how my decisions change over
+            time.</p>
           <div class="tally" id="tally"></div>
         </div>
         <div>
           <div class="stamp" id="stamp"></div>
+          <p class="stamp-note">Ranges, not exact weights.<br>No amounts.</p>
           <div class="snaps" id="snaps" role="group" aria-label="Choose a snapshot"></div>
         </div>
       </div>
     </section>
 
+    <!-- how to read the layers below: placed right before them, in its own box -->
     <div class="wrap">
-      <!-- ✎ your words, translated: change freely -->
-      <p class="not-rank"><b>Size isn't a ranking.</b> How big a position is doesn't say how much I like the business. I
-        can know a company well, think highly of it and still keep it small: because of the price, because of a risk I
-        don't want too much of, or because I see better opportunities elsewhere.</p>
+      <aside class="key" aria-labelledby="key-title">
+        <h2 class="key-h" id="key-title">Size isn't a ranking.</h2>
+        <p class="key-p">How big a position is doesn't say how much I like the business. I can know a company well,
+          think highly of it and still keep it small, because of:</p>
+        <ul class="key-why">
+          <li><i aria-hidden="true"></i>The price</li>
+          <li><i aria-hidden="true"></i>A risk I don't want too much of</li>
+          <li><i aria-hidden="true"></i>Better opportunities elsewhere</li>
+        </ul>
+      </aside>
     </div>
 
     <section class="wrap stack" id="stack" aria-label="Holdings by size"></section>
@@ -1448,7 +1539,7 @@
         </div>` : "";
       document.getElementById("stack").innerHTML = shown.length
         ? ORDER.map((k) => layer(k, sorted.filter((h) => h.tier === k), TIERS[k] || { label: k })).join("")
-          + (ON_VERCEL ? "" : layer("unsorted", unsorted, { label: "Not sorted yet", note: "Only you see this, in your local preview. Give each one a tier in data.js." }))
+        + (ON_VERCEL ? "" : layer("unsorted", unsorted, { label: "Not sorted yet", note: "Only you see this, in your local preview. Give each one a tier in data.js." }))
         : `<p class="none">The first snapshot is on its way.</p>`;
 
       renderMoves(s);

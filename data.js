@@ -384,7 +384,7 @@ const publishedTheses = [
       visible: true,
       status: "sold",
       currency: "EUR",
-      averagePrice: 43.83, // ✎ there were two average prices here (43.83 and 42.67): keep the right one
+      averagePrice: 42.83, // ✎ there were two average prices here (43.83 and 42.67): keep the right one
       soldPrice: 40.58, // ✎ confirm: is this the price of this latest sale?
       soldDate: null, // ✎ "2026-MM-DD"
       interestedBelow: 36,

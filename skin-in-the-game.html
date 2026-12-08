@@ -1467,6 +1467,7 @@
   </footer>
 
   <script src="data.js"></script>
+  <script src="menu.js" defer></script>
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const SNAPS = (typeof portfolio !== "undefined" ? portfolio : []).filter((s) => s.asOf).sort((a, b) => new Date(b.asOf) - new Date(a.asOf));

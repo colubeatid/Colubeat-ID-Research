@@ -1752,6 +1752,7 @@
   </footer>
 
   <script src="data.js"></script>
+  <script src="menu.js" defer></script>
   <script>
     const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -1989,6 +1990,17 @@
       `<p class="feed-intro" style="margin:40px 0 0">Also on Colubeat: <a href="#archive" data-tab-link="btn" style="color:var(--text);border-bottom:1px solid var(--ember)">Accounting Required</a>, a series that explains one number from the financial statements at a time.</p>`);
     renderFeed("panel-btn", behindTheNumber, { event: "home_btn_click", issue: true, square: true, intro: "An educational series. Each issue picks one number from the financial statements and uses a real company to show what it actually means." });
     revealNow();
+
+    /* links from other pages and from the menu: index.html#insights opens that tab of the archive */
+    const HASH_TABS = { "#companies": "published", "#insights": "insights", "#accounting": "btn" };
+    function openFromHash() {
+      const tab = HASH_TABS[location.hash];
+      if (!tab) return;
+      switchTab(tab);
+      document.getElementById("archive").scrollIntoView();
+    }
+    addEventListener("hashchange", openFromHash);
+    openFromHash();
   </script>
 </body>
 

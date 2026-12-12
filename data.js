@@ -737,6 +737,17 @@ const watchlist = [
      featured  → true puts it first on the Insights page (only one at a time) */
 const insights = [
   {
+    title: "The $486 Barrel of Bourbon",
+    tag: "Inside the Business",
+    date: "2026-12-11",
+    excerpt:
+      "What Kentucky Owl's bankruptcy tells us about the economics of ageing whiskey and the cost of holding 27,467 barrels of bourbon.",
+    url: "https://colubeatid.substack.com/p/the-486-barrel-of-bourbon",
+    image: "images/insights/kentucky-owl.webp",
+    relatedTicker: null,
+    heroVariant: "cinematic",
+  },
+  {
     title: "How fast can TIC really grow?",
     tag: "TIC insight",
     date: "2026-12-05",
@@ -2213,9 +2224,9 @@ const companyPages = {
   },
 };
 
-/* ═══ HOMEPAGE HERO ═══
-   Full-bleed picture (or short muted video) behind the homepage headline.
-   Warm, golden-hour, no text or logos. Swap freely. */
+/* ═══ HOMEPAGE HERO PICTURE ═══
+   No longer shown on the homepage (since the December 2026 redesign the hero shows the
+   newest piece instead: see homeLead further down). Kept for reference only. */
 const homeHero = {
   image: "images/home-hero.webp",
   video: null, // e.g. "video/home.mp4" (5–8 s loop, muted, < 3 MB)
@@ -2326,37 +2337,153 @@ const relatesTo = (item, ticker) =>
     .includes(ticker);
 
 /* ── EDITORIAL CATEGORIES (prepared for the Insights redesign; not shown yet) ── */
-const INSIGHT_CATEGORIES = { company: "Company Insights", business: "Business Stories" };
+const INSIGHT_CATEGORIES = {
+  company: "Company Insights",
+  business: "Business Stories",
+};
 // the category given in data.js, or null when it hasn't been decided: nothing is guessed
-const insightCategory = (i) => (INSIGHT_CATEGORIES[i.category] ? i.category : null);
+const insightCategory = (i) =>
+  INSIGHT_CATEGORIES[i.category] ? i.category : null;
 // every ticker an insight names, in the catalogue or not
-const relatedTickers = (i) => String(i.relatedTicker || "").split(",").map((s) => s.trim()).filter(Boolean);
+const relatedTickers = (i) =>
+  String(i.relatedTicker || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
 
 /* ── ONE CATALOGUE OF PUBLICATIONS ──
    Every published piece in a single shape, built from the lists above, so the homepage hero,
    latest research, Insights, company pages and the archive can all read from one place later
-   instead of each repeating the same data. Not used by the pages yet.
+   instead of each repeating the same data. The homepage reads from it (homeResearch below).
      id        → stable: the Substack slug (…/p/<slug>)
      kind      → "thesis", "update", "insight", "accounting", "notebook"
      date      → the article's own publication date (not a company's last activity)
      companies → tickers it relates to (may be empty)
      featured  → only when chosen by hand in data.js */
-const publicationId = (url) => (String(url || "").match(/\/p\/([^/?#]+)/) || [])[1] || String(url || "");
+const publicationId = (url) =>
+  (String(url || "").match(/\/p\/([^/?#]+)/) || [])[1] || String(url || "");
 function allPublications() {
   const out = [];
-  const add = (kind, x) => out.push({
-    id: publicationId(x.url), kind, title: x.title, description: x.description || "", date: x.date,
-    category: x.category || null, companies: x.companies || [], sector: x.sector || null,
-    image: x.image || null, url: x.url, access: x.access || null, featured: !!x.featured,
-  });
+  const add = (kind, x) =>
+    out.push({
+      id: publicationId(x.url),
+      kind,
+      title: x.title,
+      description: x.description || "",
+      date: x.date,
+      category: x.category || null,
+      companies: x.companies || [],
+      sector: x.sector || null,
+      image: x.image || null,
+      url: x.url,
+      access: x.access || null,
+      featured: !!x.featured,
+      tag: x.tag || null,
+      heroVariant: x.heroVariant || null,
+      imageFit: x.imageFit || null,
+      imageAlt: x.imageAlt || null,
+      hidden: !!(x.draft || x.hidden),
+    });
   publishedTheses.forEach((t) => {
-    add("thesis", { title: t.title || t.company, description: t.summary, date: t.datePublished, companies: [t.ticker], image: t.image, url: t.url, access: t.access });
-    (t.updates || []).forEach((u) => add("update", { title: u.label, description: u.excerpt, date: u.date, companies: [t.ticker], image: u.image, url: u.url, access: u.access }));
+    add("thesis", {
+      title: t.title || t.company,
+      description: t.summary,
+      date: t.datePublished,
+      companies: [t.ticker],
+      image: t.image,
+      url: t.url,
+      access: t.access,
+    });
+    (t.updates || []).forEach((u) =>
+      add("update", {
+        title: u.label,
+        description: u.excerpt,
+        date: u.date,
+        companies: [t.ticker],
+        image: u.image,
+        url: u.url,
+        access: u.access,
+        heroVariant: u.heroVariant,
+      }),
+    );
   });
-  if (typeof insights !== "undefined") insights.forEach((i) => add("insight", { ...i, description: i.excerpt, companies: relatedTickers(i), category: insightCategory(i) }));
-  if (typeof behindTheNumber !== "undefined") behindTheNumber.forEach((b) => add("accounting", { ...b, description: b.excerpt }));
-  if (typeof notebook !== "undefined") notebook.forEach((n) => add("notebook", { ...n, description: n.subtitle }));
-  return out.filter((p) => p.url && p.date).sort((a, b) => new Date(b.date) - new Date(a.date));
+  if (typeof insights !== "undefined")
+    insights.forEach((i) =>
+      add("insight", {
+        ...i,
+        description: i.excerpt,
+        companies: relatedTickers(i),
+        category: insightCategory(i),
+      }),
+    );
+  if (typeof behindTheNumber !== "undefined")
+    behindTheNumber.forEach((b) =>
+      add("accounting", { ...b, description: b.excerpt }),
+    );
+  if (typeof notebook !== "undefined")
+    notebook.forEach((n) => add("notebook", { ...n, description: n.subtitle }));
+  return out
+    .filter((p) => p.url && p.date)
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
+/* ═══ HOMEPAGE: LEAD PIECE + LATEST RESEARCH ═══
+   Both read from allPublications() above: nothing is typed twice.
+   By default the hero shows the newest published piece, labelled "Latest publication",
+   and Latest Research shows the next three.
+
+   pin   → to lead with an older piece instead, write its Substack slug here, e.g.
+           "how-fast-can-tic-really-grow" (the part after /p/ in its link).
+           The hero then says "Featured research", never "Latest publication".
+           Leave it "" to go back to the newest piece.
+   kinds → which kinds of publication can appear on the homepage.
+
+   Optional fields on any piece (insights, notebook, accounting…):
+     imageFit: "contain" → the cover is a chart, table or has text: shown whole, never cropped
+     imageAlt: "…"       → describe the cover when it carries information (a chart, a map)
+     heroVariant: "cinematic" → when this piece leads the homepage and its cover is a photograph:
+                           the picture becomes part of the hero and fades into the page.
+                           ("editorial" is the earlier photographic version, kept for comparison.)
+                           Leave it out for charts, maps and covers with text: they are shown whole,
+                           as a mounted plate, never cropped
+     draft: true         → kept out of the homepage until you remove it */
+const homeLead = {
+  pin: "",
+  kinds: ["thesis", "update", "insight", "accounting", "notebook"],
+};
+// published, public and complete: has a title, a link, a date that isn't in the future
+function homePublications() {
+  const now = new Date();
+  const cfg = typeof homeLead !== "undefined" ? homeLead : {};
+  const kinds = cfg.kinds || [
+    "thesis",
+    "update",
+    "insight",
+    "accounting",
+    "notebook",
+  ];
+  return allPublications().filter(
+    (p) =>
+      kinds.includes(p.kind) &&
+      !p.hidden &&
+      p.title &&
+      p.url &&
+      p.date &&
+      new Date(p.date) <= now &&
+      p.access !== "private",
+  );
+}
+function homeResearch(n = 3) {
+  const list = homePublications();
+  const pin = (typeof homeLead !== "undefined" && homeLead.pin) || "";
+  const pinned = pin ? list.find((p) => p.id === pin) : null;
+  const lead = pinned || list[0] || null;
+  return {
+    lead,
+    // only the true newest piece may be called "latest"
+    isLatest: !!lead && lead.id === (list[0] && list[0].id),
+    rest: list.filter((p) => !lead || p.id !== lead.id).slice(0, n),
+  };
 }
 
 /* ── RESEARCH DEPTH ──

@@ -15,10 +15,10 @@ const ctx = { console, URLSearchParams };
 vm.createContext(ctx);
 vm.runInContext(
   read("data.js") +
-    "\n;globalThis.__d = { publishedTheses, companyMeta, slugOf, SITE_URL, insights: typeof insights !== 'undefined' ? insights : [], relatesTo, companyPages: typeof companyPages !== 'undefined' ? companyPages : {}, behindTheNumber: typeof behindTheNumber !== 'undefined' ? behindTheNumber : [], notebook: typeof notebook !== 'undefined' ? notebook : [], portfolio: typeof portfolio !== 'undefined' ? portfolio : [], portfolioTiers: typeof portfolioTiers !== 'undefined' ? portfolioTiers : {} };",
+    "\n;globalThis.__d = { publishedTheses, companyMeta, slugOf, SITE_URL, insights: typeof insights !== 'undefined' ? insights : [], relatesTo, companyPages: typeof companyPages !== 'undefined' ? companyPages : {}, behindTheNumber: typeof behindTheNumber !== 'undefined' ? behindTheNumber : [], notebook: typeof notebook !== 'undefined' ? notebook : [], portfolio: typeof portfolio !== 'undefined' ? portfolio : [], portfolioTiers: typeof portfolioTiers !== 'undefined' ? portfolioTiers : {}, homeResearch: typeof homeResearch !== 'undefined' ? homeResearch : null };",
   ctx
 );
-const { publishedTheses, companyMeta, slugOf, SITE_URL, insights, relatesTo, companyPages, behindTheNumber, notebook, portfolio, portfolioTiers } = ctx.__d;
+const { publishedTheses, companyMeta, slugOf, SITE_URL, insights, relatesTo, companyPages, behindTheNumber, notebook, portfolio, portfolioTiers, homeResearch } = ctx.__d;
 
 // Every published piece about one company, oldest first (future-dated items skipped).
 const publications = (t) => {
@@ -166,7 +166,14 @@ const ins = [...insights].filter((i) => published(i.date)).sort((a, b) => new Da
 const acc = [...behindTheNumber].filter((b) => published(b.date)).sort((a, b) => new Date(b.date) - new Date(a.date));
 const notes = [...notebook].filter((n) => published(n.date)).sort((a, b) => new Date(b.date) - new Date(a.date));
 
+// the same pieces the homepage shows first (homeResearch in data.js)
+const home = typeof homeResearch === "function" ? homeResearch(3) : { lead: null, rest: [] };
+const homeList = [home.lead, ...home.rest].filter(Boolean);
+
 prerender("index.html", `
+    <p>Understanding the business behind the numbers.</p>
+    ${homeList.length ? `<h2>Latest research</h2>
+    <ul>${homeList.map((p) => `<li><a href="${esc(p.url)}">${esc(p.title)}</a> (${fmtD(p.date)}). ${esc(p.description || "")}</li>`).join("")}</ul>` : ""}
     <h2>Companies I research</h2>
     <ul>${theses.map((t) => `<li><a href="${coUrl(t)}">${esc(t.company)} (${esc(t.ticker)})</a>: ${esc(t.sector)}, ${esc(t.geo)}, coverage ${esc(t.status)}. ${esc(t.cardDescription || t.summary)}</li>`).join("")}</ul>
     <h2>Insights</h2>
@@ -209,7 +216,7 @@ const llms = `# Colubeat Investment Desk
 
 ## Pages
 
-- [Home](${SITE_URL}/): the latest research, three places to start, and the full archive
+- [Home](${SITE_URL}/): the newest piece, the latest research, three places to start, and the full archive
 - [Companies](${SITE_URL}/companies): every company with a thesis on Colubeat, with status, sector and region
 - [Insights](${SITE_URL}/insights): research into businesses and the economics behind them
 - [Skin in the game](${SITE_URL}/skin-in-the-game): which of the companies covered I own, by size range, updated every quarter

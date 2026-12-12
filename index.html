@@ -1190,6 +1190,462 @@
       }
     }
 
+    /* ══ DISCOVER COLUBEAT: three hand-picked pieces, tall pictures ══
+       Different from Latest Research on purpose: portrait frames, the role of each piece
+       above its title, no dates (this is a selection, not a feed). */
+    .disc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px clamp(28px, 3.2vw, 48px);
+      align-items: start
+    }
+
+    .disc-item {
+      position: relative;
+      display: flex;
+      flex-direction: column
+    }
+
+    .disc-media {
+      display: block;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 2px;
+      background: var(--surface)
+    }
+
+    .disc-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease, filter .3s ease
+    }
+
+    .disc-media.fit img {
+      object-fit: contain
+    }
+
+    .disc-item:hover .disc-media:not(.fit) img {
+      transform: scale(1.03)
+    }
+
+    .disc-item:hover .disc-media img {
+      filter: brightness(1.06)
+    }
+
+    .disc-role {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ember)
+    }
+
+    .disc-title {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(24px, 2.2vw, 29px);
+      line-height: 1.08;
+      letter-spacing: .015em;
+      margin-top: 10px;
+      transition: color .3s ease
+    }
+
+    .disc-title a::after,
+    .cf-name a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1
+    }
+
+    .disc-title a:focus-visible,
+    .cf-name a:focus-visible {
+      outline: none
+    }
+
+    .disc-item:has(a:focus-visible),
+    .cf-item:has(a:focus-visible) {
+      outline: 2px solid var(--ember);
+      outline-offset: 6px
+    }
+
+    .disc-item:hover .disc-title,
+    .cf-item:hover .cf-name {
+      color: var(--ember)
+    }
+
+    .disc-subject {
+      margin-top: 8px;
+      font-size: 15px;
+      color: var(--muted)
+    }
+
+    .disc-item .more {
+      margin-top: 16px
+    }
+
+    /* ══ COMPANIES I FOLLOW: a short sample, the library is on companies.html ══ */
+    /* home rhythm: the sections after Latest Research sit closer together than the default .sec */
+    .disc,
+    .cf,
+    .acc {
+      padding: 72px 0 8px
+    }
+
+    .disc .sec-head,
+    .cf .sec-head,
+    .acc .sec-head {
+      margin-bottom: 34px
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap
+    }
+
+    /* "Browse all" beside Latest Research: honest about where each kind of piece lives */
+    .lr-browse {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase
+    }
+
+    .lr-browse span {
+      color: var(--muted)
+    }
+
+    .lr-browse a {
+      color: var(--text);
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color .25s, border-color .25s
+    }
+
+    .lr-browse a:hover {
+      color: var(--ember);
+      border-bottom-color: var(--ember)
+    }
+
+    .cf .sec-head .more:hover {
+      color: var(--ember)
+    }
+
+    .cf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px clamp(28px, 3.2vw, 48px)
+    }
+
+    .cf-item {
+      position: relative
+    }
+
+    .cf-media {
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 2px;
+      background: var(--surface)
+    }
+
+    .cf-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease, filter .3s ease
+    }
+
+    .cf-item:hover .cf-media img {
+      transform: scale(1.03);
+      filter: brightness(1.06)
+    }
+
+    .cf-tk {
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      color: var(--muted)
+    }
+
+    .cf-name {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(22px, 1.9vw, 25px);
+      line-height: 1.1;
+      margin-top: 4px;
+      transition: color .3s ease
+    }
+
+    .cf-last {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-2)
+    }
+
+    /* ══ ACCOUNTING REQUIRED: one cover, then the index of the series ══ */
+    .acc .sec-aside {
+      max-width: 34em
+    }
+
+    .acc-body {
+      display: grid;
+      grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start
+    }
+
+    .acc-cover {
+      display: block;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 2px;
+      background: var(--surface)
+    }
+
+    .acc-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter .3s ease
+    }
+
+    .acc-cover:hover img {
+      filter: brightness(1.05)
+    }
+
+    .acc-index {
+      list-style: none;
+      border-top: 1px solid var(--line-strong)
+    }
+
+    .acc-issue {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px 1fr 24px;
+      gap: 0 18px;
+      align-items: baseline;
+      padding: 18px 0 17px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .acc-no {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: .02em;
+      color: var(--muted);
+      font-variant-numeric: lining-nums tabular-nums
+    }
+
+    .acc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .acc-meta span:not(:last-child)::after {
+      content: "·";
+      margin: 0 8px
+    }
+
+    .acc-meta .k {
+      color: var(--ember)
+    }
+
+    .acc-title {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(21px, 1.8vw, 24px);
+      line-height: 1.15;
+      letter-spacing: .015em;
+      margin-top: 4px;
+      transition: color .3s ease
+    }
+
+    .acc-title a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1
+    }
+
+    .acc-title a:focus-visible {
+      outline: none
+    }
+
+    .acc-issue:has(a:focus-visible) {
+      outline: 2px solid var(--ember);
+      outline-offset: 2px
+    }
+
+    .acc-ex {
+      margin-top: 8px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-2);
+      max-width: 52ch
+    }
+
+    .acc-go {
+      color: var(--muted);
+      transition: transform .3s ease, color .3s ease
+    }
+
+    .acc-issue:hover .acc-title,
+    .acc-issue:hover .acc-go {
+      color: var(--ember)
+    }
+
+    .acc-issue:hover .acc-go {
+      transform: translateX(3px)
+    }
+
+    /* the newest issue: a little larger, its number in gold */
+    .acc-issue.is-latest {
+      padding: 22px 0 24px
+    }
+
+    .acc-issue.is-latest .acc-no {
+      color: var(--ember);
+      font-size: 40px
+    }
+
+    .acc-issue.is-latest .acc-title {
+      font-size: clamp(26px, 2.4vw, 32px)
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .acc-issue:hover .acc-go {
+        transform: none
+      }
+    }
+
+    @media (max-width: 980px) {
+      .disc-grid {
+        gap: 36px 24px
+      }
+
+      .cf-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .cf-grid>.cf-item:nth-child(3) {
+        display: none
+      }
+    }
+
+    @media (max-width: 760px) {
+
+      .disc-grid,
+      .cf-grid {
+        grid-template-columns: 1fr;
+        gap: 40px
+      }
+
+      /* phones: square frames three times over is too much scrolling */
+      .disc-media {
+        aspect-ratio: 16 / 10
+      }
+
+      .disc,
+      .cf,
+      .acc {
+        padding-top: 56px
+      }
+
+      /* the cover sits above the index, as a modest band */
+      .acc-body {
+        grid-template-columns: 1fr;
+        gap: 24px
+      }
+
+      .acc-cover {
+        aspect-ratio: 16 / 9
+      }
+
+      .acc-cover img {
+        object-position: 50% 30%
+      }
+
+      .acc-issue {
+        grid-template-columns: 44px 1fr 18px;
+        gap: 0 12px
+      }
+
+      .acc-no {
+        font-size: 24px
+      }
+
+      .acc-issue.is-latest .acc-no {
+        font-size: 30px
+      }
+
+      .acc-issue.is-latest .acc-title {
+        font-size: 25px
+      }
+
+      .cf-grid>.cf-item:nth-child(3) {
+        display: block
+      }
+
+      /* the sample becomes a compact list: small picture, name beside it */
+      .cf-item {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        column-gap: 16px;
+        align-items: start
+      }
+
+      .cf-media {
+        grid-row: 1 / span 3;
+        aspect-ratio: 4 / 3
+      }
+
+      .cf-tk {
+        margin-top: 0
+      }
+
+      .cf-name {
+        font-size: 21px
+      }
+
+      .cf-last {
+        font-size: 13px;
+        margin-top: 4px
+      }
+
+      .cf-grid {
+        gap: 22px
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .disc-item:hover .disc-media img,
+      .cf-item:hover .cf-media img {
+        transform: none
+      }
+    }
+
     /* ══ SECTIONS ══ */
     .sec {
       padding: 90px 0 68px
@@ -2060,47 +2516,66 @@
     </div>
 
     <!-- ── LATEST RESEARCH: the next pieces after the lead ── -->
-    <section class="lr" aria-labelledby="lr-title">
+    <!-- old links to index.html#archive (the former "All research" block) land here: the newest pieces,
+         and a way into every kind of publication that archive held -->
+    <section class="lr" id="archive" aria-labelledby="lr-title">
       <div class="wrap">
         <div class="sec-head">
           <h2 class="h-sec" id="lr-title">Latest research</h2>
-          <a class="more" href="#archive" data-analytics="home_view_all_research_click">View all research <i
-              aria-hidden="true">→</i></a>
+          <nav class="lr-browse" aria-label="Browse all research">
+            <span>Browse all</span>
+            <a href="companies.html" data-analytics="home_browse_click" data-analytics-props='{"to":"companies"}'>Companies</a>
+            <a href="insights.html" data-analytics="home_browse_click" data-analytics-props='{"to":"insights"}'>Insights</a>
+            <a href="notebook.html" data-analytics="home_browse_click" data-analytics-props='{"to":"notebook"}'>Notebook</a>
+            <a href="#accounting" data-analytics="home_browse_click" data-analytics-props='{"to":"accounting"}'>Accounting Required</a>
+          </nav>
         </div>
         <div class="lr-grid" id="latestResearch"></div>
       </div>
     </section>
 
-    <!-- ── START HERE ── -->
-    <section class="sec" id="start" aria-labelledby="start-title">
+    <!-- ── DISCOVER COLUBEAT: a hand-picked selection (data.js `startHere`) ── -->
+    <section class="sec disc" id="start" aria-labelledby="start-title">
       <div class="wrap">
-        <div class="sec-head rv">
+        <div class="sec-head">
           <div>
             <p class="eyebrow">Start here</p>
-            <h2 class="h-sec" id="start-title">Three ways in</h2>
+            <h2 class="h-sec" id="start-title">Discover Colubeat</h2>
           </div>
-          <p class="sec-aside">Three pieces that show what Colubeat does. Pick the one that makes you curious.</p>
+          <!-- ✎ provisional -->
+          <p class="sec-aside">A few pieces that give you an idea of how I look at businesses.</p>
         </div>
-        <div class="start" id="startHere"></div>
+        <div class="disc-grid" id="startHere"></div>
       </div>
     </section>
 
-    <!-- ── ARCHIVE ── -->
-    <section class="sec" id="archive" aria-labelledby="archive-title" style="padding-top:22px">
+    <!-- ── COMPANIES I FOLLOW: the three with the most recent research ── -->
+    <section class="sec cf" aria-labelledby="cf-title">
       <div class="wrap">
-        <div class="sec-head rv" style="border:0;margin-bottom:10px">
+        <div class="sec-head">
           <div>
-            <p class="eyebrow">The archive</p>
-            <h2 class="h-sec" id="archive-title">All research</h2>
+            <p class="eyebrow">Research coverage</p>
+            <h2 class="h-sec" id="cf-title">Companies I follow</h2>
           </div>
+          <a class="more" href="companies.html" data-analytics="home_all_companies_click">Explore all companies <i
+              aria-hidden="true">→</i></a>
         </div>
-        <div class="tabs" role="tablist" id="tabs"></div>
-        <div class="panel" id="panel-published" role="tabpanel" aria-labelledby="tab-published">
-          <div class="filters" id="filters"></div>
-          <div id="published"></div>
+        <div class="cf-grid" id="companiesHome"></div>
+      </div>
+    </section>
+
+    <!-- ── ACCOUNTING REQUIRED: the series lives here (index.html#accounting) ── -->
+    <section class="sec acc" id="accounting" aria-labelledby="acc-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">A series</p>
+            <h2 class="h-sec" id="acc-title">Accounting Required</h2>
+          </div>
+          <p class="sec-aside">An educational series. Each issue picks one number from the financial statements and uses a
+            real company to show what it actually means.</p>
         </div>
-        <div class="panel" id="panel-insights" role="tabpanel" aria-labelledby="tab-insights" hidden></div>
-        <div class="panel" id="panel-btn" role="tabpanel" aria-labelledby="tab-btn" hidden></div>
+        <div class="acc-body" id="accBody"></div>
       </div>
     </section>
 
@@ -2156,7 +2631,7 @@
           <a href="https://colubeatid.substack.com/" target="_blank" rel="noopener">Substack</a>
           <a href="companies.html">Companies</a>
           <a href="insights.html">Insights</a>
-          <a href="#archive" data-tab-link="btn">Accounting Required</a>
+          <a href="#accounting">Accounting Required</a>
           <a href="skin-in-the-game.html">Skin in the game</a>
           <a href="notebook.html">Notebook</a>
           <a href="about.html">About</a>
@@ -2179,7 +2654,6 @@
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const aj = (o) => esc(JSON.stringify(o));
     const shortDate = (d) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric" });
-    let activeTab = "published";
 
     // shared with companies.html and insights.html: catalogue, feeds, analytics, reveal (research.js)
     const R = ColubeatResearch;
@@ -2275,74 +2749,83 @@
       document.getElementById("heroStats").innerHTML = stats.map(([n, l]) => `<div class="stat"><b>${n}</b>${l}</div>`).join("");
     }
 
-    /* ── START HERE (curated in data.js `startHere`) ── */
+    /* ── DISCOVER COLUBEAT (hand-picked in data.js `startHere`; nothing here changes on its own) ── */
     function renderStartHere() {
       const grid = document.getElementById("startHere");
       if (typeof startHere === "undefined") return;
-      const items = startHere.map((pick) => ({ pick, a: publishedTheses.find((t) => t.ticker === (pick.articleSlug || pick.ticker)) })).filter((x) => x.a);
-      grid.innerHTML = items.map(({ pick, a }, i) => {
-        const title = pick.displayTitle ?? (a.title || a.company);
-        return `<article class="rv" style="transition-delay:${i * 120}ms">
-          <a class="start-card" href="${companyUrl(a)}"
-             data-analytics="home_start_here_click" data-analytics-props="${aj({ article_slug: a.url, ticker: a.ticker, position: i + 1 })}">
-            ${a.image ? `<span class="start-media"><img ${imgAttrs(a.image, "(max-width: 760px) 100vw, 380px", 1200)} width="640" height="480" ${i ? 'loading="lazy"' : ""} decoding="async" alt="${esc(a.company)}"></span>` : ""}
-            <span class="start-num">0${i + 1}</span>
-            <span class="start-tk">${a.ticker} · ${esc(a.company)}</span>
-            <h3 class="start-title">${esc(title)}</h3>
-            ${pick.displaySubtitle ? `<span class="start-sub">${esc(pick.displaySubtitle)}</span>` : ""}
-            <span class="more">Read <i aria-hidden="true">→</i></span>
-          </a>
+      const pubs = allPublications();
+      const items = startHere.map((pick) => ({ pick, p: pubs.find((x) => x.id === pick.id) })).filter((x) => x.p);
+      grid.innerHTML = items.map(({ pick, p }, i) => {
+        const img = pick.image || pubImage(p);
+        const subject = pick.subject || (p.companies[0] && (publishedTheses.find((t) => t.ticker === p.companies[0]) || {}).company) || "";
+        const chart = !pick.image && (p.imageFit === "contain");
+        return `<article class="disc-item">
+          ${img ? `<span class="disc-media${chart ? " fit" : ""}"><img ${imgAttrs(img, "(max-width: 760px) 100vw, 380px", 1200)} width="800" height="1000" loading="lazy" decoding="async" alt=""${pick.focus ? ` style="object-position:${esc(pick.focus)}"` : ""}></span>` : ""}
+          <p class="disc-role">${esc(pick.role || "")}</p>
+          <h3 class="disc-title"><a href="${esc(p.url)}" target="_blank" rel="noopener"
+            data-analytics="home_start_here_click" data-analytics-props="${aj({ article_slug: p.id, position: i + 1, role: pick.role })}">${esc(pick.displayTitle || p.title)}</a></h3>
+          ${subject ? `<p class="disc-subject">${esc(subject)}</p>` : ""}
+          <span class="more" aria-hidden="true">Read <i>→</i></span>
         </article>`;
       }).join("");
     }
 
-    /* ── ARCHIVE: tabs ── */
-    const TABS = [
-      { id: "published", label: "Companies", count: () => publishedTheses.length },
-      { id: "insights", label: "Insights", count: () => insights.length },
-      { id: "btn", label: "Accounting Required", count: () => behindTheNumber.length },
-    ];
-    function renderTabs() {
-      document.getElementById("tabs").innerHTML = TABS.map((t) => `<button class="tab" role="tab" id="tab-${t.id}" aria-controls="panel-${t.id}" aria-selected="${activeTab === t.id}" data-tab="${t.id}">${t.label}<sup>${t.count()}</sup></button>`).join("");
+    /* ── ACCOUNTING REQUIRED: the series cover once, then an index of every issue ──
+       Reads behindTheNumber in data.js. Titles there stay as published ("Accounting Required #05 -
+       Channel Inventory"); here the series name and number are already on screen, so only the
+       subject after the dash is shown. */
+    function renderAccounting() {
+      const box = document.getElementById("accBody");
+      const issues = [...behindTheNumber].filter((x) => x.url).sort((a, b) => new Date(b.date) - new Date(a.date));
+      if (!issues.length) { box.closest("section").remove(); return; }
+      const subject = (x) => x.title.replace(/^\s*Accounting Required\s*#?\s*\d+\s*[-–—:·]\s*/i, "").trim() || x.title;
+      const no = (x) => String(x.issue ?? "").padStart(2, "0");
+      const cover = issues[0].image;
+      box.innerHTML = `
+        ${cover ? `<a class="acc-cover" href="${esc(issues[0].url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img ${imgAttrs(cover, "(max-width: 760px) 60vw, 420px", 1000)} width="1000" height="1000" loading="lazy" decoding="async" alt=""></a>` : ""}
+        <ol class="acc-index" reversed>
+          ${issues.map((x, i) => `<li class="acc-issue${i === 0 ? " is-latest" : ""}">
+            <span class="acc-no" aria-hidden="true">${no(x)}</span>
+            <div class="acc-text">
+              <p class="acc-meta">${i === 0 ? '<span class="k">Latest issue</span>' : ""}<span>${esc(x.tag || "")}</span><span>${fmt(x.date)}</span></p>
+              <h3 class="acc-title"><a href="${esc(x.url)}" target="_blank" rel="noopener" data-analytics="home_btn_click" data-analytics-props="${aj({ issue: x.issue, position: i + 1 })}"><span class="sr-only">Accounting Required #${no(x)}: </span>${esc(subject(x))}</a></h3>
+              ${i === 0 && x.excerpt ? `<p class="acc-ex">${esc(x.excerpt)}</p>` : ""}
+            </div>
+            <span class="acc-go" aria-hidden="true">→</span>
+          </li>`).join("")}
+        </ol>`;
     }
-    function switchTab(id) {
-      activeTab = id;
-      renderTabs();
-      TABS.forEach((t) => (document.getElementById("panel-" + t.id).hidden = t.id !== id));
-      R.revealNow();
+
+    /* ── COMPANIES I FOLLOW: the three with the most recent research, picked from the data ── */
+    function renderCompaniesHome() {
+      const box = document.getElementById("companiesHome");
+      box.innerHTML = recentlyResearched(3).map((t, i) => {
+        const last = companyResearch(t)[0];
+        return `<article class="cf-item">
+          ${t.image ? `<span class="cf-media"><img ${imgAttrs(t.image, "(max-width: 760px) 100vw, 380px", 1200)} width="1280" height="720" loading="lazy" decoding="async" alt=""></span>` : ""}
+          <p class="cf-tk">${esc(t.ticker)}</p>
+          <h3 class="cf-name"><a href="${companyUrl(t)}" data-analytics="home_company_click" data-analytics-props="${aj({ ticker: t.ticker, position: i + 1 })}">${esc(t.company)}</a></h3>
+          ${last ? `<p class="cf-last">Latest: ${esc(RESEARCH_KIND[last.kind])} · ${fmt(last.date)}</p>` : ""}
+        </article>`;
+      }).join("");
     }
-    document.addEventListener("click", (e) => {
-      const tab = e.target.closest("[data-tab]");
-      if (tab) switchTab(tab.dataset.tab);
-      const link = e.target.closest("[data-tab-link]");
-      if (link) switchTab(link.dataset.tabLink);
-    });
 
     renderHome();
     renderStartHere();
-    renderTabs();
-    R.catalog(document.getElementById("filters"), document.getElementById("published"));
-    R.feed(document.getElementById("panel-insights"), insights, { event: "home_insight_click" });
-    // Accounting Required left the top menu: point Insights readers to it
-    document.getElementById("panel-insights").insertAdjacentHTML("beforeend",
-      `<p class="feed-intro" style="margin:40px 0 0">Also on Colubeat: <a href="#archive" data-tab-link="btn" style="color:var(--text);border-bottom:1px solid var(--ember)">Accounting Required</a>, a series that explains one number from the financial statements at a time.</p>`);
-    R.feed(document.getElementById("panel-btn"), behindTheNumber, { event: "home_btn_click", issue: true, square: true, intro: "An educational series. Each issue picks one number from the financial statements and uses a real company to show what it actually means." });
+    renderCompaniesHome();
+    renderAccounting();
     R.revealNow();
 
-    /* old links: Companies and Insights now have their own pages; Accounting Required stays here.
-       index.html#companies and #insights (shared before December 2026) still land in the right place */
+    /* old links: Companies and Insights have their own pages. index.html#companies and #insights
+       (shared before December 2026) still land there; #archive lands on Latest Research and its
+       "Browse all" links, #accounting on the Accounting Required section (plain anchors on this page) */
     const MOVED = { "#companies": "companies.html", "#insights": "insights.html" };
-    const HASH_TABS = { "#accounting": "btn" };
     function openFromHash() {
-      if (MOVED[location.hash]) { location.replace(MOVED[location.hash]); return; }
-      const tab = HASH_TABS[location.hash];
-      if (!tab) return;
-      switchTab(tab);
-      document.getElementById("archive").scrollIntoView();
+      if (MOVED[location.hash]) location.replace(MOVED[location.hash]);
     }
     addEventListener("hashchange", openFromHash);
     openFromHash();
-  </script>
+</script>
 </body>
 
 </html>

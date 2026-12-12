@@ -46,7 +46,7 @@ const publishedTheses = [
   {
     ticker: "AMRZ",
     company: "Amrize Ltd",
-    sector: "Industrial",
+    sector: "Industrials",
     geo: "US",
     datePublished: "2026-09-03",
     image: "images/AMRZ.webp",
@@ -152,7 +152,7 @@ const publishedTheses = [
   },
   {
     ticker: "USLM",
-    company: "United States Minerals & Lime",
+    company: "United States Lime & Minerals",
     sector: "Materials",
     geo: "US",
     datePublished: "2026-05-28",
@@ -180,7 +180,7 @@ const publishedTheses = [
   {
     ticker: "BQE",
     company: "BQE Waters",
-    sector: "Industrial",
+    sector: "Industrials",
     geo: "Canada",
     datePublished: "2026-05-06",
     image: "images/bqe.webp",
@@ -356,7 +356,7 @@ const publishedTheses = [
     company: "Buzzi SpA",
     sector: "Materials",
     geo: "Europe",
-    datePublished: "2026-2-18",
+    datePublished: "2026-02-18",
     image: "images/bzu/BZU.webp",
     summary:
       "Highly cash-generative cement producer controlled by the founding family, and right now they're using their strong balance sheet to buy back their own shares.",
@@ -397,7 +397,7 @@ const publishedTheses = [
     company: "MSA Safety Incorporated",
     sector: "Industrials",
     geo: "US",
-    datePublished: "2026-3-3",
+    datePublished: "2026-03-03",
     image: "images/MSA.webp",
     summary:
       "An elite 'regulatory tax' on safety with 45% recurring revenue, but right now it's a great business at a very difficult price.",
@@ -1175,7 +1175,7 @@ const keyQuestions = {
 
    about      → 50–80 words before the timeline, in your own voice: what the
                 company does and why you wrote the thesis. A text that starts
-                with "Lorem ipsum" shows only in your local preview.
+                with "Lorem ipsum" is never shown, locally or live.
    hook       → one line under the company name in the hero.
    hero       → { image, video, poster, caption }
                 video: short muted .mp4/.webm (< 3 MB). poster is shown
@@ -1691,7 +1691,7 @@ const companyPages = {
         title: "Eurofins Scientific: What Can Its Labs Earn?",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "Eurofins has spent years buying, building and reorganising laboratories. I wanted to understand how much of that investment could start showing up in margins and cash flow, and what could still delay it.",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
           "Why smaller laboratories struggle to match Eurofins' cost per test, and how its network gives it an advantage.",
           "Mature labs were already at 24.1% EBITDA margins in H1 2025, compared with 22.4% for the group. What's holding the rest back?",
@@ -1731,7 +1731,7 @@ const companyPages = {
         title: "Alexander's ($ALX): A Vacant Building Sold for $235.5 Million",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "[UPDATED: MAR 2026] I had valued Rego Park I at $100-130M. The sale came in well above my estimate, but the bigger question is what the rest of Alexander’s properties are actually worth.",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
           "Rego Park I: Why a vacant property sold for almost twice my original estimate.",
           "731 Lexington: Bloomberg is staying until 2040, but 83,000 sq ft of retail space is still empty.",
@@ -1768,11 +1768,10 @@ const companyPages = {
           "TIC Solutions: Buying Into Martin Franklin's Next Transformation",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "Martin Franklin has added higher-margin engineering, geospatial services and data center exposure. Can he reduce the debt enough for the market to recognize what TIC has become?",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
           "A different business after NV5. Engineering and geospatial services now account for almost half of revenue, with much higher gross margins than traditional inspection.",
-          "Lorem ipsum sed do eiusmod tempor incididunt",
-          "Lorem ipsum ut labore et dolore magna aliqua",
+          // ✎ add up to two more real lines here; until then only the one above is shown
         ],
       },
       {
@@ -1818,7 +1817,7 @@ const companyPages = {
         title: "FRP Holdings ($FRPH): What Are Its Properties Really Worth?",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "A company collecting mining royalties while owning waterfront apartments, warehouses and development land. My valuation suggests the assets are worth considerably more than the share price, but realizing that value isn't so simple.",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
           "At $22.50 per share, I valued cash and mining at $19.50. That left roughly $3 for the rest of the business.",
           "FRP owns 4,280 acres in Brooksville with entitlements for 5,800 homes, alongside valuable waterfront properties in Washington, D.C.",
@@ -1865,7 +1864,7 @@ const companyPages = {
           "Rayonier ($RYN): Why I'm Paying for Trees to Get the Land for Free.",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "Private buyers have paid far more for Rayonier's land than the stock market seems to value it. Is the market missing something, or is the discount justified?",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
           "44x vs. 18x: Why Rayonier sold timberland at 44x three-year EBITDA while its shares implied a multiple closer to 18x.",
           "More than just timber: How real estate development, solar projects and carbon storage could make some of its land much more valuable.",
@@ -1978,7 +1977,7 @@ const companyPages = {
           "Amriz ($AMRZ): Strong in Cement and Aggregates, Less Convincing in Roofing",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "I like its cement and aggregates business, but I'm less convinced by the roofing acquisitions. After going through the assets, management and valuation, I found a few reasons to be cautious.",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
           "A closer look at the cement and aggregates network, including where Amrize has strong local positions and where competitors like Buzzi have an advantage.",
           "Holcim spent over $6.3 billion building the roofing business. I looked at the returns so far, and I'm not particularly impressed.",
@@ -2013,7 +2012,7 @@ const companyPages = {
           "BSR REIT ($BSRT): A 29% Discount After AvalonBay Paid Book Value.",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "BSR trades around 29% below its reported NAV, even though AvalonBay paid close to book value for a third of its apartments. The recent acquisitions are still leasing up, cash earnings have fallen and there's more debt to deal with. I'm trying to work out how much of that discount makes sense.",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
           "What AvalonBay paid for a third of the portfolio, and how I value the properties BSR still owns.",
           "How the apartments are performing across Houston, Dallas and Austin, including the newer properties still leasing up.",
@@ -2034,7 +2033,7 @@ const companyPages = {
         title: "USLM: A Local Monopoly Priced Like a Commodity Stock",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "Gross margins went from 30% to almost 49% in just three years. How much of that comes from real pricing power, how much from cheap gas, and is the stock still worth buying?",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
           "Why high-quality limestone reserves, transport costs and strict permitting make it so difficult to compete with USLM around Dallas–Fort Worth.",
           "How much of USLM's margins depend on unusually cheap Permian gas, and what happens if that advantage starts to disappear.",
@@ -2056,7 +2055,7 @@ const companyPages = {
           "BQE Water: A Small Water Treatment Business with High Returns on Capital",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "BQE operates water treatment plants for mines without having to own them. It has just signed three multi-year contracts, including a 20-year agreement with the British Columbia government, while the market still seems to value it like a consulting business. Eagle Mine is the next test, and at over CAD $80, I'm interested in how much of that future recurring revenue is already priced in.",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
           "How BQE earns such high returns on capital without owning the treatment plants it operates.",
           "What the new contracts with Britannia, Canadian Royalties and Quebec mean for recurring revenue, and why Eagle Mine is still important.",
@@ -2077,7 +2076,7 @@ const companyPages = {
         title: "Haemonetics: What is the market missing at $60?",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "Haemonetics trades at around 12x earnings after losing a major Plasma customer. Reported revenue is down 2.7%, but organic growth excluding CSL is 7.5%, and Plasma still earns 36% operating margins. Is the market being too pessimistic about the rest of the business?",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
           "Why reported revenue is falling while the underlying business continues to grow.",
           "How Haemonetics keeps customers in its Plasma business, and what the loss of CSL tells us about those switching costs.",
@@ -2099,7 +2098,7 @@ const companyPages = {
           "Cheme ($CHE): Two Market Leaders, No Debt, and a Stock Near Three-Year Lows",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "Chemed generates around $325M in annual free cash flow, but both businesses are having problems. VITAS is dealing with Medicare reimbursement limits, while Roto-Rooter's margins have fallen as customer acquisition costs rise. At around $393, I'm trying to work out how much recovery is needed to make the valuation interesting.",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
           "Why VITAS keeps growing its patient numbers while margins suffer, and whether the Medicare Cap problem can improve.",
           "How rising Google advertising costs and insurance claim reductions are affecting Roto-Rooter's profitability.",
@@ -2110,8 +2109,7 @@ const companyPages = {
   },
   MSA: {
     // ✎ about: 50–80 words. What the company does and why it caught your eye.
-    about:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+    about: "", // ✎ not written yet: the overview shows the facts and the latest research until it is
     chapters: [
       {
         // 01 · Original thesis (2026-3-3)
@@ -2121,11 +2119,11 @@ const companyPages = {
           "An elite 'regulatory tax' on safety with 45% recurring revenue, but right now it's a great business at a very difficult price.",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "At what price does a 45% recurring revenue safety business become a buy despite its premium multiple?",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
-          "Lorem ipsum dolor sit amet, consectetur adipiscing",
-          "Lorem ipsum sed do eiusmod tempor incididunt",
-          "Lorem ipsum ut labore et dolore magna aliqua",
+          // ✎ placeholder line removed: write a real one or leave it out
+          // ✎ placeholder line removed: write a real one or leave it out
+          // ✎ placeholder line removed: write a real one or leave it out
         ],
       },
     ],
@@ -2143,7 +2141,7 @@ const companyPages = {
           "Bunzl ($BNZL.L): A Cash-Generating Distributor at a Historical Discount",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "Bunzl is trading at a historical discount after problems with its US centralization hurt margins and customer service. The business has a long record of acquisitions and strong cash generation, but how much of that US profit can realistically come back?",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
           "What went wrong with the US centralization and how much of the margin decline Bunzl can recover.",
           "How Bunzl has grown by buying smaller distributors, and whether those acquisitions can keep delivering good returns.",
@@ -2169,7 +2167,7 @@ const companyPages = {
           "Veris Residential ($VRE): Luxury Apartments at a 35% Discount to NAV",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "Veris owns relatively new apartments in some expensive markets around New York, with wealthy tenants and lower maintenance costs than many older buildings. Yet the stock trades around 35% below my estimate of what those properties are worth. The debt is certainly part of the explanation, but does it justify such a large discount?",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
           "Why Veris's locations, younger buildings and wealthy tenants make its portfolio interesting.",
           "How I value the properties and where that 35% discount to NAV comes from.",
@@ -2184,8 +2182,7 @@ const companyPages = {
   },
   "3828.HK": {
     // ✎ about: 50–80 words. What the company does and why it caught your eye.
-    about:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+    about: "", // ✎ not written yet: the overview shows the facts and the latest research until it is
     chapters: [
       {
         // 01 · Original thesis (2025-12-04)
@@ -2195,11 +2192,11 @@ const companyPages = {
           "Cash fortress and anti-tariff shield trading at panic levels. New strategic value unlocks.",
         // ✎ lead: 25–40 words that tell the reader what the thesis argues
         lead: "Is this a genuine cash fortress at panic prices, or is there a governance discount the market is correctly pricing?",
-        // ✎ inside: 3 short lines on what the reader finds in the full piece. "Lorem ipsum" lines never show on the live site.
+        // ✎ inside: 3 short lines on what the reader finds in the full piece. Placeholder lines are never shown.
         inside: [
-          "Lorem ipsum dolor sit amet, consectetur adipiscing",
-          "Lorem ipsum sed do eiusmod tempor incididunt",
-          "Lorem ipsum ut labore et dolore magna aliqua",
+          // ✎ placeholder line removed: write a real one or leave it out
+          // ✎ placeholder line removed: write a real one or leave it out
+          // ✎ placeholder line removed: write a real one or leave it out
         ],
       },
     ],
@@ -2241,33 +2238,38 @@ const homeHero = {
 };
 
 /* ═══════════════════════════════════════════════════════════
-   START HERE — curated editorial entry points.
-   NOT calculated by date or views. Edit this array to swap pieces.
+   DISCOVER COLUBEAT (homepage, "Start here") — a hand-picked selection.
+   Never changes on its own: not by date, views or positions. Edit this list to swap pieces.
 
-   articleSlug     → matches a `ticker` in publishedTheses. That article
-                     stays the canonical source for url, ticker, company,
-                     image and publication metadata.
-   displayTitle    → OPTIONAL homepage-only hook. Overrides the article
-                     title on this card ONLY. Does not rename the article,
-                     change its URL, its SEO metadata, or its title on the
-                     company page. Omit it to fall back to the real title.
-   displaySubtitle → OPTIONAL single short line under the title. Omit it
-                     and no space is reserved.
+   id           → the piece's Substack slug (the part after /p/ in its link). Title, link,
+                  date and picture all come from the catalogue: nothing is copied here.
+   role         → the small label above it: what the piece shows about Colubeat.
+                  Only a label for this section, not a category of the site.
+   subject      → OPTIONAL line under the title (a company the catalogue doesn't cover,
+                  e.g. Kentucky Owl). Left out: the company's name from the catalogue.
+   displayTitle → OPTIONAL homepage-only hook instead of the real title (this card only).
+   image        → OPTIONAL picture for this card only, when the piece's own cover doesn't
+                  work in a tall frame (a chart, a small file). Use an existing, approved one.
+   focus        → OPTIONAL which part of the picture to keep in the tall frame, e.g. "30% 50%".
    ═══════════════════════════════════════════════════════════ */
 const startHere = [
   {
-    articleSlug: "USLM",
+    id: "united-states-lime-and-minerals-inc",
+    role: "The investment thesis",
     displayTitle: "A Local Monopoly Priced Like a Commodity Stock",
   },
   {
-    articleSlug: "RYN",
-    displayTitle: "Why I'm Paying for Trees to Get the Land for Free",
+    id: "how-fast-can-tic-really-grow",
+    role: "Going deeper",
+    // the piece's own cover is a chart: in a tall frame it would be cut, so this card
+    // uses the photograph from my TIC FY2025 update
+    image: "images/tic/TICfy25.webp",
+    focus: "32% 50%",
   },
   {
-    articleSlug: "AMRZ",
-    displayTitle:
-      "A Strong Asset Network, With More to Prove in Building Envelope",
-    // displaySubtitle: "optional one-liner if the title can't carry the hook alone",
+    id: "the-486-barrel-of-bourbon",
+    role: "Inside the business",
+    subject: "Kentucky Owl",
   },
 ];
 
@@ -2500,6 +2502,24 @@ function homeResearch(n = 3) {
     isLatest: !!lead && lead.id === (list[0] && list[0].id),
     rest: list.filter((p) => !lead || p.id !== lead.id).slice(0, n),
   };
+}
+
+/* ═══ COMPANY RESEARCH (Companies page, homepage) ═══
+   Everything published about one company, newest first, each piece once:
+   the original thesis, its updates, and every insight that names the ticker.
+   The card's "latest research", its date and its count all come from here, so a new
+   update or insight in data.js shows up on its own. */
+const RESEARCH_KIND = { thesis: "Original thesis", update: "Update", insight: "Insight" };
+let _pubCache = null;
+function companyResearch(t) {
+  if (!_pubCache) _pubCache = allPublications().filter((p) => ["thesis", "update", "insight"].includes(p.kind) && isPublishable(p));
+  const seen = new Set();
+  return _pubCache.filter((p) => p.companies.includes(t.ticker) && !seen.has(p.id) && seen.add(p.id));
+}
+// the companies with the most recent published research (homepage)
+function recentlyResearched(n = 3) {
+  const latestDate = (t) => (companyResearch(t)[0] || { date: t.datePublished }).date;
+  return [...publishedTheses].sort((a, b) => new Date(latestDate(b)) - new Date(latestDate(a))).slice(0, n);
 }
 
 /* ═══ INSIGHTS PAGE: FEATURED + ARCHIVE ═══

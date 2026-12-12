@@ -557,10 +557,28 @@
 
     .hero-acts {
       display: flex;
-      gap: 28px;
+      gap: 14px 30px;
       align-items: center;
       flex-wrap: wrap;
       justify-content: center
+    }
+
+    .hero-acts .btn {
+      padding: 12px 24px
+    }
+
+    .ha-txt {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px
+    }
+
+    .ha-txt small {
+      font-size: 11px;
+      letter-spacing: .04em;
+      text-transform: none;
+      color: var(--text-2)
     }
 
     .hero .fc {
@@ -583,18 +601,60 @@
       }
     }
 
+    /* my position: set straight on the hero, a hairline above it, every figure dated */
     .pos-card {
+      position: absolute;
+      z-index: 3;
       left: var(--gutter);
       bottom: 34px;
-      max-width: 290px;
-      animation: none !important
+      width: 280px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-strong);
+      text-shadow: 0 1px 14px rgba(13, 9, 7, .9)
+    }
+
+    .pos-h {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .pos-s {
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 24px;
+      letter-spacing: .02em
+    }
+
+    .pos-note,
+    .pos-foot {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-2)
+    }
+
+    .pos-foot {
+      color: var(--muted)
+    }
+
+    .pos-foot a {
+      color: var(--text-2);
+      border-bottom: 1px solid var(--ember)
     }
 
     .pos-grid {
       display: grid;
       grid-template-columns: auto auto;
-      gap: 6px 22px;
-      margin-top: 12px;
+      gap: 5px 22px;
+      margin-top: 10px;
       font-size: 13px
     }
 
@@ -700,6 +760,7 @@
 
     .tl {
       position: relative;
+      --axis: 230px;
       height: 460px;
       min-width: 860px;
       user-select: none
@@ -726,7 +787,7 @@
       position: absolute;
       left: 0;
       right: 0;
-      top: 230px;
+      top: var(--axis);
       height: 1px;
       background: var(--line-strong)
     }
@@ -743,7 +804,7 @@
 
     .tick {
       position: absolute;
-      top: 230px;
+      top: var(--axis);
       width: 1px;
       height: 7px;
       background: var(--line-strong)
@@ -763,7 +824,7 @@
 
     .gap {
       position: absolute;
-      top: 212px;
+      top: calc(var(--axis) - 18px);
       transform: translateX(-50%);
       font-size: 10px;
       letter-spacing: .06em;
@@ -774,7 +835,7 @@
 
     .node {
       position: absolute;
-      top: 230px;
+      top: var(--axis);
       width: 30px;
       height: 30px;
       transform: translate(-50%, -50%);
@@ -816,7 +877,7 @@
 
     .today {
       position: absolute;
-      top: 230px;
+      top: var(--axis);
       transform: translate(-50%, -50%);
       z-index: 2
     }
@@ -852,7 +913,7 @@
 
     .sold-mk {
       position: absolute;
-      top: 230px;
+      top: var(--axis);
       transform: translate(-50%, -50%);
       z-index: 2
     }
@@ -909,12 +970,14 @@
       transition: opacity .3s, transform .3s
     }
 
+    /* cards hang from a fixed distance above / below the axis, clear of the month labels,
+       the "+34d" gaps and the sold/trim tags; the timeline grows to fit the tallest card */
     .tl-card.up {
-      top: 0
+      bottom: calc(100% - var(--axis) + 34px)
     }
 
     .tl-card.down {
-      bottom: 0
+      top: calc(var(--axis) + 42px)
     }
 
     .tl-thumb {
@@ -1004,7 +1067,11 @@
 
     /* ══ ABOUT: who the company is, before the research ══ */
     .about {
-      padding-top: 110px
+      padding-top: 72px
+    }
+
+    .about .sec-head {
+      margin-bottom: 30px
     }
 
     .about-grid {
@@ -1045,6 +1112,79 @@
       border-top: 1px solid var(--line)
     }
 
+    /* the newest piece, inside the overview */
+    .about-latest {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line)
+    }
+
+    .about-txt+.about-by+.about-latest {
+      margin-top: 30px
+    }
+
+    .about-grid>div>.about-latest:first-child {
+      margin-top: 0
+    }
+
+    .al-k {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .al-k span:first-child {
+      color: var(--ember)
+    }
+
+    .al-t {
+      margin-top: 8px;
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(22px, 2vw, 27px);
+      line-height: 1.12;
+      letter-spacing: .015em
+    }
+
+    .al-t a:hover {
+      color: var(--ember)
+    }
+
+    .al-d {
+      margin-top: 8px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-2);
+      max-width: 60ch
+    }
+
+    .al-go {
+      margin-top: 12px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase
+    }
+
+    .al-go a {
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: border-color .25s, color .25s
+    }
+
+    .al-go a:hover {
+      color: var(--ember);
+      border-bottom-color: var(--ember)
+    }
+
     .about-facts div {
       display: flex;
       justify-content: space-between;
@@ -1077,7 +1217,7 @@
 
     /* ══ CHAPTERS ══ */
     .ch {
-      padding-top: 140px;
+      padding-top: 72px;
       scroll-margin-top: 70px
     }
 
@@ -1213,71 +1353,48 @@
       mask-image: linear-gradient(180deg, #000 30%, transparent)
     }
 
+    /* "Read the full piece": an editorial link, the gold kept for the line and the arrow */
     .cta-read {
-      position: relative;
       display: inline-flex;
-      align-items: center;
-      gap: 18px;
-      margin-top: 26px;
-      padding: 14px 18px 14px 22px;
-      border-radius: var(--r);
-      background: linear-gradient(135deg, #f3d48e, var(--ember) 45%, var(--ember-deep));
-      color: var(--bg-0);
-      overflow: hidden;
-      box-shadow: 0 14px 40px -12px var(--ember-glow), inset 0 1px 0 rgba(255, 255, 255, .35);
-      transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 4px 0 6px;
+      border-bottom: 1px solid var(--ember);
+      color: var(--text);
+      transition: color .25s, border-color .25s
     }
 
     .cta-read:hover {
-      box-shadow: 0 20px 50px -10px rgba(224, 176, 92, .45), inset 0 1px 0 rgba(255, 255, 255, .35)
+      color: var(--ember)
     }
 
-    .cta-read::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%);
-      transform: translateX(-120%);
-      pointer-events: none
-    }
-
-    .cta-read.shine::after {
-      animation: shine 1.4s ease .3s
-    }
-
-    @keyframes shine {
-      to {
-        transform: translateX(120%)
-      }
-    }
-
-    .cta-txt {
+    .cta-read .cta-txt {
       display: flex;
-      flex-direction: column;
-      gap: 2px
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap
     }
 
-    .cta-main {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: .08em;
+    .cta-read .cta-main {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
       text-transform: uppercase
     }
 
-    .cta-sub {
+    .cta-read .cta-sub {
       font-size: 12px;
       letter-spacing: .03em;
-      opacity: .78
+      color: var(--muted)
     }
 
-    .cta-arrow {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: rgba(13, 9, 7, .16);
-      font-size: 16px;
+    .cta-read .cta-arrow {
+      width: auto;
+      height: auto;
+      background: none;
+      color: var(--ember);
+      font-size: 14px;
       transition: transform .25s
     }
 
@@ -1327,10 +1444,21 @@
     }
 
     /* time passing between chapters */
+    /* time passing between chapters: a compact editorial divider */
     .gapband {
       max-width: var(--max);
-      margin: 120px auto 0;
-      padding: 0 var(--gutter)
+      margin: 80px auto 0;
+      padding: 14px var(--gutter) 0;
+      position: relative
+    }
+
+    .gapband::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: var(--gutter);
+      right: var(--gutter);
+      border-top: 1px solid var(--line)
     }
 
     .gb-row {
@@ -1339,7 +1467,7 @@
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
-      margin-bottom: 14px
+      margin-bottom: 8px
     }
 
     .gb-days {
@@ -1353,10 +1481,10 @@
     .gb-days b {
       font-family: var(--serif);
       font-weight: 300;
-      font-size: 44px;
+      font-size: 30px;
       letter-spacing: .01em;
-      margin-right: 10px;
-      vertical-align: -6px;
+      margin-right: 8px;
+      vertical-align: -4px;
       background: linear-gradient(180deg, #f6dca0, var(--ember));
       -webkit-background-clip: text;
       background-clip: text;
@@ -1380,12 +1508,12 @@
     .gb-dots {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px
+      gap: 4px
     }
 
     .gb-dots i {
-      width: 7px;
-      height: 7px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: rgba(241, 232, 219, .1);
       transition: background .25s, box-shadow .25s
@@ -1636,14 +1764,14 @@
 
     /* full-bleed */
     .fb {
-      margin-top: 140px;
+      margin-top: 72px;
       scroll-margin-top: 0
     }
 
     .fb .stage {
       position: relative;
-      height: min(100vh, 62vw);
-      min-height: 600px
+      height: min(82vh, 52vw);
+      min-height: 460px
     }
 
     .fb .stage::after {
@@ -2236,22 +2364,28 @@
     };
 
     /* publication kinds: shape + tone, so they never rely on colour alone */
+    /* "Update" covers results, investor days and any other follow-up: data.js doesn't tell
+       quarterly results apart from other updates, so none of them is called "Earnings" */
     var KINDS = {
       "Original thesis": { key: "thesis", label: "Thesis" },
-      "Earnings update": { key: "earnings", label: "Earnings" },
+      "Update": { key: "earnings", label: "Updates" },
       "Insight": { key: "insight", label: "Insight" },
     };
     const mark = (type) => `<i class="mk mk-${KINDS[type].key}" aria-hidden="true"></i>`;
 
-    /* ── publications, oldest first, nothing in the future ── */
+    /* ── publications, oldest first: the same list as the Companies page (companyResearch in data.js),
+       so a new update or insight shows up here, in the timeline and in the chapters on its own ── */
+    const TYPE = { thesis: "Original thesis", update: "Update", insight: "Insight" };
     function publications(t) {
-      const out = [{ type: "Original thesis", date: t.datePublished, title: `${t.company} ($${t.ticker})`, excerpt: t.summary, url: t.url, image: t.image, isPaid: t.isPaid }];
-      (t.updates || []).forEach((u) => out.push({ type: "Earnings update", date: u.date, title: u.label, excerpt: u.excerpt, url: u.url, image: u.image }));
-      insights.filter((i) => relatesTo(i, t.ticker)).forEach((i) => out.push({ type: "Insight", date: i.date, title: i.title, excerpt: i.excerpt, url: i.url, image: i.image }));
-      const now = new Date();
-      return out.filter((x) => new Date(x.date) <= now).sort((a, b) => new Date(a.date) - new Date(b.date));
+      return companyResearch(t).slice().reverse().map((p) => ({
+        type: TYPE[p.kind], date: p.date, url: p.url, image: p.image, excerpt: p.description,
+        title: p.kind === "thesis" ? `${t.company} ($${t.ticker})` : p.title,
+        // Free / Paid only where data.js says so: isPaid on the thesis, access on any piece
+        isPaid: p.kind === "thesis" && typeof t.isPaid === "boolean" ? t.isPaid : p.access === "paid" ? true : p.access === "free" ? false : undefined,
+      }));
     }
 
+    // placeholder text is never shown, locally or live
     const isDraft = (x) => typeof x === "string" && /^\s*lorem ipsum/i.test(x);
 
     /* each publication gets a chapter; the LONGEST matching ref wins */
@@ -2267,11 +2401,9 @@
         // a chapter in companyPages only needs what you want to change; the rest comes from the article
         const merged = { ...auto };
         Object.keys(d).forEach((k) => { if (d[k] !== undefined && d[k] !== null) merged[k] = d[k]; });
-        // "Lorem ipsum" placeholders show in your local preview only, never on the live site
-        if (ON_VERCEL) {
-          ["title", "lead", "more"].forEach((k) => { if (isDraft(merged[k])) merged[k] = auto[k] || ""; });
-          if (Array.isArray(merged.inside)) merged.inside = merged.inside.filter((x) => !isDraft(x));
-        }
+        // "Lorem ipsum" placeholders are dropped everywhere; "In the full piece" shows only real lines
+        ["title", "lead", "more"].forEach((k) => { if (isDraft(merged[k])) merged[k] = auto[k] || ""; });
+        if (Array.isArray(merged.inside)) merged.inside = merged.inside.filter((x) => typeof x === "string" && x.trim() && !isDraft(x));
         return { ...merged, pub: p, thumb, image: d.image || p.image || t.image, cards: d.cards || [] };
       });
     }
@@ -2284,15 +2416,19 @@
 
     const floatCards = (cards) => cards.map((c, j) => `<div class="fc" style="left:${c.x}%;top:${c.y}%;transform:translate(${c.x > 60 ? "-100%" : "0"},-50%)" data-depth="${j % 2 ? 40 : -30}"><span class="fc-v">${esc(c.value)}</span><span class="fc-l">${esc(c.label)}</span></div>`).join("");
 
+    /* my position, as recorded in data.js: every figure carries the date it refers to.
+       Nothing here is live; the current picture is on Skin in the game. */
     function positionCard(p) {
+      const asOf = p.updatedAt ? fmt(p.updatedAt) : "";
+      const refDate = p.referencePriceDate ? fmt(p.referencePriceDate) : asOf;
       let rows = "";
       if (p.status === "holding") {
         const avg = money(p.averagePrice, p.currency);
         if (avg) rows += `<span>Average price</span><b>${avg}</b>`;
-        const pct = positionPerformance(p.averagePrice, p.referencePrice);
-        if (pct !== null) rows += `<span>vs avg. price</span><b style="color:${pct > 0.05 ? "var(--up)" : pct < -0.05 ? "var(--down)" : "inherit"}">${formatSignedPercent(pct)}</b>`;
         const ref = money(p.referencePrice, p.currency);
-        if (ref) rows += `<span>Price${p.referencePriceDate ? " · " + fmt(p.referencePriceDate) : ""}</span><b>${ref}</b>`;
+        if (ref) rows += `<span>Price on ${refDate}</span><b>${ref}</b>`;
+        const pct = positionPerformance(p.averagePrice, p.referencePrice);
+        if (pct !== null) rows += `<span>vs avg. price, ${refDate}</span><b style="color:${pct > 0.05 ? "var(--up)" : pct < -0.05 ? "var(--down)" : "inherit"}">${formatSignedPercent(pct)}</b>`;
         (p.trims || []).forEach((tr) => {
           const tp = money(tr.price, p.currency);
           if (tp) rows += `<span>Trimmed${tr.date ? " · " + fmt(tr.date) : ""}</span><b>${tp}</b>`;
@@ -2308,26 +2444,32 @@
         if (again) rows += `<span>Interested below</span><b>${again}</b>`;
       } else if (p.status === "watching") {
         const below = money(p.interestedBelow, p.currency);
-        rows += `<span>Interested below</span><b>${below || "Not set"}</b>`;
+        rows += `<span>Not held. Interested below</span><b>${below || "Not set"}</b>`;
       }
-      if (p.updatedAt) rows += `<span>Updated</span><b>${fmt(p.updatedAt)}</b>`;
-      if (p.note) rows += `<p style="grid-column:1/-1;margin-top:6px;font-size:12px;line-height:1.45;color:var(--text-2)">${esc(p.note)}</p>`;
+      if (p.note) rows += `<p class="pos-note">${esc(p.note)}</p>`;
       const label = posLabel(p.status);
-      return `<aside class="fc pos-card in" aria-label="My position"><span class="eyebrow" style="color:var(--muted);font-size:10px">My position</span><span class="fc-v" style="font-size:26px;color:${posColor(p.status) === "var(--green)" ? "var(--text)" : "var(--text)"}">${posMark(p.status)} ${label.charAt(0) + label.slice(1).toLowerCase().replace("_", " ")}</span><div class="pos-grid">${rows}</div>${typeof portfolio !== "undefined" && portfolio.length ? `<a href="skin-in-the-game.html" style="display:inline-block;margin-top:12px;font-size:12px;border-bottom:1px solid var(--ember)">All the companies I own</a>` : ""}</aside>`;
+      const snaps = typeof portfolio !== "undefined" ? portfolio.map((q) => q.asOf).filter(Boolean).sort() : [];
+      const skin = snaps.length ? snaps[snaps.length - 1] : null;
+      return `<aside class="pos-card" aria-label="My position">
+        <p class="pos-h"><span>My position</span>${asOf ? `<span>as of ${asOf}</span>` : ""}</p>
+        <p class="pos-s">${posMark(p.status)} ${label.charAt(0) + label.slice(1).toLowerCase().replace("_", " ")}</p>
+        ${rows ? `<div class="pos-grid">${rows}</div>` : ""}
+        <p class="pos-foot">Recorded figures, not live prices.${skin ? ` <a href="skin-in-the-game.html">All my positions, as of ${fmt(skin)}</a>` : ""}</p>
+      </aside>`;
     }
 
     function copyBlock(c, i, n, t, first) {
       const after = i ? days(first, c.pub.date) : 0;
-      const sub = ["on Substack", c.pub.isPaid ? "Paid" : "Free", c.readMin ? `${c.readMin} min read` : ""].filter(Boolean).join(" · ");
+      const sub = ["on Substack", c.pub.isPaid === true ? "Paid" : c.pub.isPaid === false ? "Free" : "", c.readMin ? `${c.readMin} min read` : ""].filter(Boolean).join(" · ");
       const hook = c.inside && c.inside.length
         ? `<ul class="inside rv" data-inside><p class="inside-h" style="opacity:1;transform:none">In the full piece</p>${c.inside.map((x, k) => `<li style="transition-delay:${150 + k * 120}ms">${esc(x)}</li>`).join("")}</ul>`
         : c.more ? `<p class="preview rv">${esc(c.more)}</p>` : "";
       return `
-        <div class="kick rv"><b>${pad2(i + 1)}</b><span>/ ${pad2(n)}</span>${mark(c.pub.type)}<span>${c.pub.type}</span><span>· ${fmt(c.pub.date)}</span>${i ? `<em>${after} days after the thesis</em>` : ""}</div>
+        <div class="kick rv">${n > 1 ? `<b>${pad2(i + 1)}</b><span>/ ${pad2(n)}</span>` : ""}${mark(c.pub.type)}<span>${c.pub.type}</span><span>· ${fmt(c.pub.date)}</span>${i ? `<em>${after} days after the thesis</em>` : ""}</div>
         <h2 class="rv" id="h-${i}">${esc(c.title)}</h2>
         ${c.lead ? `<p class="lead rv">${esc(c.lead)}</p>` : ""}
         ${hook}
-        <a class="cta-read rv" data-magnet href="${esc(c.pub.url)}" target="_blank" rel="noopener" data-analytics="company_research_card_click" data-analytics-props="${aj({ ticker: t.ticker, location: "chapter_cta", position: i + 1 })}">
+        <a class="cta-read rv" href="${esc(c.pub.url)}" target="_blank" rel="noopener" data-analytics="company_research_card_click" data-analytics-props="${aj({ ticker: t.ticker, location: "chapter_cta", position: i + 1 })}">
           <span class="cta-txt"><span class="cta-main">Read the full piece</span><span class="cta-sub">${sub}</span></span>
           <span class="cta-arrow" aria-hidden="true">→</span>
         </a>`;
@@ -2425,7 +2567,7 @@
         <div class="sec-head rv">
           <div>
             <p class="eyebrow">The research, in order</p>
-            <h2 class="h-sec" id="chrono-title">${pubs.length} publications · ${days(pubs[0].date, Date.now())} days of coverage</h2>
+            <h2 class="h-sec" id="chrono-title">${pubs.length} publication${pubs.length === 1 ? "" : "s"} · ${days(pubs[0].date, Date.now())} days of coverage</h2>
           </div>
           <div class="tl-filters" role="group" aria-label="Filter by type">
             <button type="button" data-kind="all" aria-pressed="true">All</button>
@@ -2489,10 +2631,10 @@
       </div>`;
     }
 
-    /* ABOUT: your own words on the company, before the timeline (companyPages.about) */
-    function renderAbout(t, page, short) {
-      const txt = page.about;
-      if (!txt || (ON_VERCEL && isDraft(txt))) return "";
+    /* COMPANY OVERVIEW: your words on the company (companyPages.about) when written, the key facts,
+       and the latest published piece (from companyResearch: nothing is typed here) */
+    function renderAbout(t, page, short, chapters) {
+      const txt = page.about && !isDraft(page.about) ? page.about : "";
       const facts = [
         ["Ticker", t.ticker],
         ["Sector", t.sector],
@@ -2500,15 +2642,23 @@
         ["Thesis published", fmt(t.datePublished)],
         ["Coverage", (typeof STATUS_LABELS !== "undefined" && STATUS_LABELS[t.status]) || t.status],
       ].filter(([, v]) => v);
+      const i = chapters.length - 1, last = chapters[i].pub;
+      const latest = !i ? "" : `
+          <div class="about-latest">
+            <p class="al-k"><span>Latest research</span><span>${esc(last.type)} · ${fmt(last.date)}</span></p>
+            <h3 class="al-t"><a href="${esc(last.url)}" target="_blank" rel="noopener" data-analytics="company_latest_click" data-analytics-props="${aj({ ticker: t.ticker, location: "overview" })}">${esc(last.title)}</a></h3>
+            ${last.excerpt && last.type !== "Original thesis" ? `<p class="al-d">${esc(last.excerpt)}</p>` : ""}
+            <p class="al-go"><a href="#ch-${i}" data-go-ch="${i}">In the timeline <i aria-hidden="true">↓</i></a><a href="${esc(last.url)}" target="_blank" rel="noopener">Read on Substack <i aria-hidden="true">↗</i></a></p>
+          </div>`;
       return `
-      <section class="about wrap" aria-labelledby="about-title">
-        <div class="sec-head rv"><div><p class="eyebrow">Before the research</p><h2 class="h-sec" id="about-title">About ${esc(short)}</h2></div></div>
+      <section class="about wrap" id="overview" aria-labelledby="about-title">
+        <div class="sec-head"><div><p class="eyebrow">Company overview</p><h2 class="h-sec" id="about-title">About ${esc(short)}</h2></div></div>
         <div class="about-grid">
-          <div class="rv">
-            <p class="about-txt">${esc(txt)}</p>
-            <p class="about-by"><img src="brand/icon-light.svg" alt="" width="20" height="20">Colubeat Investment Desk</p>
+          <div>
+            ${txt ? `<p class="about-txt">${esc(txt)}</p><p class="about-by"><img src="brand/icon-light.svg" alt="" width="20" height="20">Colubeat Investment Desk</p>` : ""}
+            ${latest}
           </div>
-          <dl class="about-facts rv">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+          <dl class="about-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
         </div>
       </section>`;
     }
@@ -2523,6 +2673,9 @@
       const peers = publishedTheses.filter((p) => p.sector === t.sector && p.ticker !== t.ticker && p.status !== "closed");
       const pos = posVisible(t) ? t.position : null;
       const first = pubs[0].date;
+      const last = pubs[pubs.length - 1];
+      const h1 = hero.title || page.hook || short;
+      const h1IsName = [short, t.company].some((x) => x.toLowerCase() === String(h1).toLowerCase());
       const { at } = timeScale(pubs);
 
       const meta = companyMeta(t);
@@ -2530,16 +2683,19 @@
       document.querySelector('meta[name="description"]').setAttribute("content", meta.description);
       if (EDIT) document.body.classList.add("edit");
 
+      // the page adapts to how much has been published: one piece → a compact page (no timeline,
+      // no archive, no chapter counters); a second piece turns the full chronology on by itself
+      const multi = n > 1;
       const miniDots = chapters.map((c, i) => `<button type="button" data-go="${i}" style="left:${at(c.pub.date)}%" aria-label="${esc(c.pub.title)}"><i></i><span>${pad2(i + 1)} · ${esc(c.pub.title)}</span></button>`).join("");
 
       app.innerHTML = `
       <header class="nav" id="nav">
         <div class="wrap nav-row">
           <a class="brand" href="index.html" aria-label="Colubeat home"><img src="brand/icon-light.svg" alt="" width="24" height="24"><span>Colubeat</span><small>/ ${t.ticker}</small></a>
-          <div class="mini" aria-label="Publications">${'<div class="mini-axis"></div><div class="mini-fill" data-mini-fill></div>' + miniDots}</div>
+          ${multi ? `<div class="mini" aria-label="Publications">${'<div class="mini-axis"></div><div class="mini-fill" data-mini-fill></div>' + miniDots}</div>` : "<div></div>"}
           <a class="cta sm glint" href="${SUB}" target="_blank" rel="noopener" data-analytics="company_subscribe_click" data-analytics-props="${aj({ ticker: t.ticker, location: "nav" })}"><span class="cta-main">Subscribe</span><span class="cta-arrow" aria-hidden="true">→</span></a>
         </div>
-        <div class="mini-row"><div class="mini" aria-label="Publications">${'<div class="mini-axis"></div><div class="mini-fill" data-mini-fill></div>' + miniDots}</div></div>
+        ${multi ? `<div class="mini-row"><div class="mini" aria-label="Publications">${'<div class="mini-axis"></div><div class="mini-fill" data-mini-fill></div>' + miniDots}</div></div>` : ""}
         <div class="nav-progress" id="progress"></div>
       </header>
 
@@ -2547,20 +2703,23 @@
         <section class="stage hero" data-cover data-focus="${esc(hero.focus || "")}" data-motion="zoom-out" data-edit aria-label="${esc(t.company)}">
           <div class="frame">${media(hero.image || t.image, hero.video, true)}${floatCards(hero.cards || [])}</div>
           <div class="hero-body">
-            <div class="hero-eyebrow"><b>${t.ticker}</b><span>${esc(t.company)} · ${esc(t.sector)} · ${esc(t.geo)}</span></div>
-            <h1>${esc(hero.title || page.hook || short)}</h1>
-            <p class="hero-sub">${n} publication${n === 1 ? "" : "s"} since ${fmt(t.datePublished)}, in the order they came out.</p>
-            <div class="hero-acts">
-              <a class="btn" href="#chrono" data-analytics="company_start_click" data-analytics-props="${aj({ ticker: t.ticker })}">See the timeline <span aria-hidden="true">↓</span></a>
-              <a class="link" href="${esc(t.url)}" target="_blank" rel="noopener">Read the full thesis <i aria-hidden="true">→</i></a>
-            </div>
+            <div class="hero-eyebrow"><b>${t.ticker}</b><span>${h1IsName ? "" : esc(t.company) + " · "}${esc(t.sector)} · ${esc(t.geo)}</span></div>
+            <h1>${esc(h1)}</h1>
+            <p class="hero-sub">${multi ? `${n} publications since ${fmt(t.datePublished)}, in the order they came out.` : `My thesis, published ${fmt(t.datePublished)}. Follow-ups will appear here as I write them.`}</p>
+            <nav class="hero-acts" aria-label="Into the research">
+              ${!multi ? `<a class="btn" href="#ch-0" data-go-ch="0" data-analytics="company_thesis_click" data-analytics-props="${aj({ ticker: t.ticker, location: "hero" })}">The thesis <span aria-hidden="true">↓</span></a>
+              <a class="link" href="#overview" data-analytics="company_overview_click" data-analytics-props="${aj({ ticker: t.ticker })}">Company overview <i aria-hidden="true">↓</i></a>` : ""}
+              ${multi ? `<a class="btn" href="#ch-${n - 1}" data-go-ch="${n - 1}" data-analytics="company_latest_click" data-analytics-props="${aj({ ticker: t.ticker })}"><span class="ha-txt"><span>Latest research</span><small>${esc(last.type)} · ${fmt(last.date)}</small></span><span aria-hidden="true">↓</span></a>` : ""}
+              ${multi ? `<a class="link" href="${esc(t.url)}" target="_blank" rel="noopener" data-analytics="company_thesis_click" data-analytics-props="${aj({ ticker: t.ticker, location: "hero" })}">Original thesis <i aria-hidden="true">↗</i></a>
+              <a class="link" href="#chrono" data-analytics="company_start_click" data-analytics-props="${aj({ ticker: t.ticker })}">Research timeline <i aria-hidden="true">↓</i></a>` : ""}
+            </nav>
           </div>
           ${pos ? positionCard(pos) : ""}
         </section>
 
-        ${renderAbout(t, page, short)}
+        ${renderAbout(t, page, short, chapters)}
 
-        <div id="chrono">${renderChrono(t, chapters)}</div>
+        <div id="chrono">${multi ? renderChrono(t, chapters) : ""}</div>
 
         ${chapters.map((c, i) => (i ? renderGap(chapters[i - 1].pub, c.pub, i) : "") + renderChapter(c, i, n, t, first)).join("")}
 
@@ -2571,22 +2730,22 @@
           </div>
         </section>
 
-        <section class="arch wrap" aria-labelledby="arch-title">
+        ${multi ? `<section class="arch wrap" aria-labelledby="arch-title">
           <div class="sec-head rv"><div><p class="eyebrow">The archive</p><h2 class="h-sec" id="arch-title">Every publication</h2></div></div>
           <ol>
             ${pubs.slice().reverse().map((p, i) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener" data-analytics="company_research_card_click" data-analytics-props="${aj({ ticker: t.ticker, location: "archive", position: i + 1 })}">
               <span class="arch-d">${fmt(p.date)}</span><span class="arch-t">${mark(p.type)}${p.type}${p.isPaid ? " · Paid" : ""}</span><span class="arch-n">${esc(p.title)}</span><span class="link">Read <i aria-hidden="true">→</i></span></a></li>`).join("")}
           </ol>
-        </section>
+        </section>` : ""}
       </main>
 
-      <div class="clock" id="clock" aria-hidden="true">
+      ${multi ? `<div class="clock" id="clock" aria-hidden="true">
         <div class="clock-k">Reading</div>
         <div class="clock-d" id="clockD"></div>
         <div class="clock-y" id="clockY"></div>
         <div class="clock-bar"><b id="clockFill"></b>${chapters.map((c, i) => `<i data-cdot="${i}" style="top:${(at(c.pub.date) - 4) / 90 * 100}%"></i>`).join("")}</div>
         <div class="clock-n"><b id="clockN">01</b> / ${pad2(n)}</div>
-      </div>
+      </div>` : ""}
 
       <footer>
         <div class="wrap">
@@ -2611,17 +2770,19 @@
       const movers = [...document.querySelectorAll(".mv[data-motion]")];
       const chEls = [...document.querySelectorAll("[data-ch]")];
       const arts = [...document.querySelectorAll("[data-art]")];
-      const tl = document.getElementById("tl");
+      // one publication → no timeline, mini timeline or clock: stand-ins keep the code below simple
+      const $el = (id) => document.getElementById(id) || document.createElement("div");
+      const tl = $el("tl");
       const nodes = [...tl.querySelectorAll(".node")];
       const cards = [...tl.querySelectorAll(".tl-card")];
-      const tlFill = document.getElementById("tlFill");
+      const tlFill = $el("tlFill");
       const minis = [...document.querySelectorAll("[data-go]")];
       const miniFills = [...document.querySelectorAll("[data-mini-fill]")];
-      const chrono = document.getElementById("chrono");
+      const chrono = $el("chrono");
       const gapsEls = [...document.querySelectorAll("[data-gap]")];
-      const clock = document.getElementById("clock");
-      const clockD = document.getElementById("clockD"), clockY = document.getElementById("clockY"), clockN = document.getElementById("clockN");
-      const clockFill = document.getElementById("clockFill");
+      const clock = $el("clock");
+      const clockD = $el("clockD"), clockY = $el("clockY"), clockN = $el("clockN");
+      const clockFill = $el("clockFill");
       const clockDots = [...document.querySelectorAll("[data-cdot]")];
       const endEl = document.querySelector(".end");
       const pubDates = chapters.map((c) => new Date(c.pub.date).getTime());
@@ -2631,19 +2792,28 @@
 
       /* ── chronology layout: place cards without overlap, draw stems ── */
       function layoutTimeline() {
-        const W = tl.clientWidth, CW = 176, GAP = 14;
+        if (!cards.length) return;
+        const CW = 176, GAP = 14;
+        // room for every card side by side, whatever the number of publications
+        const perSide = Math.max(cards.filter((c) => c.classList.contains("up")).length, cards.filter((c) => c.classList.contains("down")).length);
+        tl.style.minWidth = Math.max(860, perSide * (CW + GAP)) + "px";
+        const W = tl.clientWidth;
         ["up", "down"].forEach((side) => {
-          let lastRight = -Infinity;
-          cards.filter((c) => c.classList.contains(side)).forEach((c) => {
-            let x = (+c.dataset.x / 100) * W - CW / 2;
-            x = Math.max(0, Math.min(W - CW, x));
-            if (x < lastRight + GAP) x = lastRight + GAP;
-            c.style.left = x + "px";
-            lastRight = x + CW;
-          });
+          const row = cards.filter((c) => c.classList.contains(side));
+          const xs = row.map((c) => Math.max(0, Math.min(W - CW, (+c.dataset.x / 100) * W - CW / 2)));
+          // left to right: no card on top of the one before it
+          for (let k = 1; k < xs.length; k++) xs[k] = Math.max(xs[k], xs[k - 1] + CW + GAP);
+          // right to left: nothing past the end of the line
+          for (let k = xs.length - 1; k >= 0; k--) xs[k] = Math.min(xs[k], (k === xs.length - 1 ? W - CW : xs[k + 1] - CW - GAP));
+          row.forEach((c, k) => (c.style.left = Math.max(0, xs[k]) + "px"));
         });
+        // height: the tallest card above the axis sets where the axis sits
+        const hUp = Math.max(0, ...cards.filter((c) => c.classList.contains("up")).map((c) => c.offsetHeight));
+        const hDown = Math.max(0, ...cards.filter((c) => c.classList.contains("down")).map((c) => c.offsetHeight));
+        const axisY = Math.max(120, hUp + 34);
+        tl.style.setProperty("--axis", axisY + "px");
+        tl.style.height = axisY + 42 + hDown + 6 + "px";
         const svg = document.getElementById("stems");
-        const axisY = 230;
         svg.innerHTML = cards.map((c, i) => {
           const nx = (+nodes[i].style.left.replace("%", "") / 100) * W;
           const cx = c.offsetLeft + CW / 2;
@@ -2681,6 +2851,7 @@
       nodes.forEach((n) => n.addEventListener("click", () => go(+n.dataset.i)));
       cards.forEach((c) => c.addEventListener("click", (e) => { e.preventDefault(); go(+c.dataset.i); }));
       minis.forEach((m) => m.addEventListener("click", () => go(+m.dataset.go)));
+      document.querySelectorAll("[data-go-ch]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go(+a.dataset.goCh); }));
       // arrow keys move along the timeline
       tl.addEventListener("keydown", (e) => {
         const i = nodes.indexOf(document.activeElement);
@@ -2776,9 +2947,9 @@
         // reading position → timeline + mini timeline
         let cur = -1;
         chEls.forEach((el) => { if (el.getBoundingClientRect().top < vh * 0.5) cur = +el.dataset.ch; });
-        const pastChrono = chrono.getBoundingClientRect().bottom < 60;
+        const pastChrono = chrono.isConnected && chrono.getBoundingClientRect().bottom < 60;
         nav.classList.toggle("reading", pastChrono);
-        const x = cur >= 0 ? nodes[cur].style.left : "0%";
+        const x = cur >= 0 && nodes[cur] ? nodes[cur].style.left : "0%";
         tlFill.style.width = x;
         miniFills.forEach((f) => (f.style.width = x));
         nodes.forEach((nd, i) => { nd.classList.toggle("read", i <= cur); nd.setAttribute("aria-current", i === cur ? "true" : "false"); });

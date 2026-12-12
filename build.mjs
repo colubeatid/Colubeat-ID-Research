@@ -188,7 +188,7 @@ prerender("companies.html", `
 
 prerender("insights.html", `
     <h2>Insights</h2>
-    <ul>${ins.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a> (${fmtD(i.date)}, ${i.category === "business" ? "Inside the Business" : "Research Insights"}). ${esc(i.excerpt)}</li>`).join("")}</ul>`);
+    <ul>${ins.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a> (${fmtD(i.date)}). ${esc(i.excerpt)}</li>`).join("")}</ul>`);
 
 const snap = [...portfolio].filter((s) => s.asOf).sort((a, b) => new Date(b.asOf) - new Date(a.asOf))[0];
 if (snap) {
@@ -216,7 +216,7 @@ const llms = `# Colubeat Investment Desk
 
 ## Pages
 
-- [Home](${SITE_URL}/): the newest piece, the latest research, three places to start, and the full archive
+- [Home](${SITE_URL}/): the newest piece, the latest research, a hand-picked selection to start with, the companies I follow and the Accounting Required series
 - [Companies](${SITE_URL}/companies): every company with a thesis on Colubeat, with status, sector and region
 - [Insights](${SITE_URL}/insights): research into businesses and the economics behind them
 - [Skin in the game](${SITE_URL}/skin-in-the-game): which of the companies covered I own, by size range, updated every quarter

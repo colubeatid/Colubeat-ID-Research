@@ -1597,44 +1597,467 @@
       border-bottom-color: var(--ember)
     }
 
-    .page-head {
-      padding-top: 72px
+    /* ══ COMPANIES — a research library, organised by business ══
+       Same masthead as Insights; below it one compact bar of filters, then the businesses.
+       Each entry says two separate things: how I follow it (coverage) and whether I own it (position). */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap
     }
 
-    .page-head h1 {
+    .co-head {
+      padding-top: 44px
+    }
+
+    .co-head h1 {
       font-family: var(--serif);
       font-weight: 300;
-      font-size: clamp(40px, 4.6vw, 60px);
-      line-height: 1.02;
+      font-size: clamp(42px, 4vw, 52px);
+      line-height: 1;
       letter-spacing: .02em
     }
 
-    .page-head p {
-      max-width: 36em;
-      margin-top: 14px;
-      font-size: 18px;
-      color: var(--text-2)
+    .co-head p {
+      margin-top: 12px;
+      font-size: 17px;
+      color: var(--text-2);
+      max-width: 36em
     }
 
-    .page-head .count {
+    /* ── the bar: search + five quiet selectors, all on one line ── */
+    .co-bar {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid transparent;
+      border-image: linear-gradient(90deg, var(--ember) 0 72px, var(--line-strong) 72px, var(--line) 70%, transparent) 1;
+      display: grid;
+      grid-template-columns: minmax(200px, 1.3fr) auto;
+      align-items: end;
+      gap: 16px 28px
+    }
+
+    .co-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0
+    }
+
+    .co-field>span {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .co-search {
+      position: relative
+    }
+
+    .co-search input,
+    .co-field select {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      letter-spacing: .02em;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line-strong);
+      border-radius: 0;
+      padding: 8px 0;
+      transition: border-color .25s
+    }
+
+    .co-search input {
+      padding-left: 26px
+    }
+
+    .co-search input::placeholder {
+      color: var(--muted)
+    }
+
+    .co-search svg {
+      position: absolute;
+      left: 0;
+      bottom: 12px;
+      color: var(--muted)
+    }
+
+    .co-field select {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 22px;
+      cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: calc(100% - 9px) 55%, calc(100% - 4px) 55%;
+      background-size: 5px 5px;
+      background-repeat: no-repeat
+    }
+
+    .co-field select option {
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    .co-search input:focus,
+    .co-field select:focus {
+      outline: none;
+      border-bottom-color: var(--ember)
+    }
+
+    .co-field select.on {
+      color: var(--ember)
+    }
+
+    .co-selects {
+      display: flex;
+      gap: 22px;
+      align-items: end
+    }
+
+    .co-selects .co-field {
+      width: 124px
+    }
+
+    .co-selects .co-field:last-child {
+      width: 172px
+    }
+
+    .co-toggle {
+      display: none
+    }
+
+    .co-status-line {
+      margin-top: 18px;
+      display: flex;
+      gap: 18px;
+      align-items: baseline;
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    .co-status-line button {
+      color: var(--text);
+      border-bottom: 1px solid var(--ember);
+      padding: 2px 0;
+      font-size: 13px
+    }
+
+    /* ── the library ── */
+    .co-grid {
+      margin-top: 30px;
+      padding-bottom: 96px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 52px clamp(28px, 3vw, 44px);
+      align-items: start
+    }
+
+    /* one row of cards shares its row lines (subgrid): names, descriptions, Coverage/Position and
+       Latest research start at the same height across the row, without fixed heights */
+    .co {
+      position: relative;
+      display: flex;
+      flex-direction: column
+    }
+
+    @supports (grid-template-rows: subgrid) {
+      .co {
+        display: grid;
+        grid-row: span 7;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+        align-content: start
+      }
+
+      main .co-grid {
+        row-gap: 0
+      }
+
+      .co .more {
+        margin-bottom: 52px;
+        align-self: start;
+        justify-self: start
+      }
+    }
+
+    .co-media {
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 2px;
+      background: var(--surface)
+    }
+
+    .co-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease, filter .3s ease
+    }
+
+    .co:hover .co-media img {
+      transform: scale(1.03);
+      filter: brightness(1.06)
+    }
+
+    .co-id {
+      margin-top: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .co-id .tk {
+      color: var(--text);
+      margin-right: 10px
+    }
+
+    .co-name {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(24px, 2.1vw, 28px);
+      line-height: 1.08;
+      letter-spacing: .015em;
+      margin-top: 6px;
+      transition: color .3s ease
+    }
+
+    .co-name a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1
+    }
+
+    .co-name a:focus-visible {
+      outline: none
+    }
+
+    .co:has(.co-name a:focus-visible) {
+      outline: 2px solid var(--ember);
+      outline-offset: 6px
+    }
+
+    .co:hover .co-name {
+      color: var(--ember)
+    }
+
+    .co-desc {
       margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-2);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden
+    }
+
+    /* how I follow it / whether I own it: two labelled lines, never mixed */
+    .co-state {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+      font-size: 13px
+    }
+
+    .co-state dt {
+      color: var(--muted);
+      letter-spacing: .04em
+    }
+
+    .co-state dd {
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none
+    }
+
+    .cov-active .dot {
+      background: var(--ember)
+    }
+
+    .cov-watching .dot {
+      box-shadow: inset 0 0 0 1.5px var(--ember)
+    }
+
+    .cov-closed .dot {
+      background: var(--muted)
+    }
+
+    .cov-closed {
+      color: var(--muted) !important
+    }
+
+    .pos-holding {
+      color: #9fb59a !important
+    }
+
+    .pos-holding .dot {
+      background: #8fa889
+    }
+
+    .pos-sold .dot,
+    .pos-no_position .dot,
+    .pos-watching .dot {
+      box-shadow: inset 0 0 0 1.5px var(--muted)
+    }
+
+    .pos-sold,
+    .pos-no_position,
+    .pos-watching {
+      color: var(--text-2) !important
+    }
+
+    .co-latest {
+      margin-top: 14px;
       font-size: 13px;
       color: var(--muted)
     }
 
-    .page-body {
-      padding-top: 44px;
-      padding-bottom: 90px
+    .co-latest b {
+      display: block;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 3px
+    }
+
+    /* its own link, above the card's link: goes straight to the latest piece on Substack */
+    .co-latest a {
+      position: relative;
+      z-index: 2;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.35;
+      border-bottom: 1px solid rgba(224, 176, 92, .35);
+      transition: border-color .25s, color .25s
+    }
+
+    .co-latest a:hover {
+      color: var(--ember);
+      border-bottom-color: var(--ember)
+    }
+
+    .co-latest span {
+      display: block;
+      margin-top: 4px
+    }
+
+    .co .more {
+      margin-top: 16px
+    }
+
+    .co-empty {
+      padding: 40px 0 120px;
+      color: var(--text-2)
+    }
+
+    @media (max-width: 1180px) {
+      .co-bar {
+        grid-template-columns: 1fr
+      }
+
+      .co-selects {
+        flex-wrap: wrap
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .co-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
     }
 
     @media (max-width: 760px) {
-      .page-head {
-        padding-top: 48px
+      .co-head {
+        padding-top: 34px
       }
 
-      .page-body {
-        padding-top: 34px;
+      .co-head h1 {
+        font-size: 40px
+      }
+
+      .co-head p {
+        font-size: 16px;
+        margin-top: 8px
+      }
+
+      .co-bar {
+        margin-top: 18px;
+        grid-template-columns: 1fr auto
+      }
+
+      /* phones: the search stays, the five selectors fold into "Filters" */
+      .co-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line-strong)
+      }
+
+      .co-toggle[aria-expanded="true"] {
+        border-bottom-color: var(--ember)
+      }
+
+      .co-selects {
+        grid-column: 1 / -1;
+        display: none;
+        flex-wrap: wrap;
+        gap: 16px 20px
+      }
+
+      .co-selects.open {
+        display: grid;
+        grid-template-columns: 1fr 1fr
+      }
+
+      .co-selects .co-field,
+      .co-selects .co-field:last-child {
+        width: auto
+      }
+
+      .co-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
         padding-bottom: 68px
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .co-media img,
+      .co-name {
+        transition: none
+      }
+
+      .co:hover .co-media img {
+        transform: none
       }
     }
   </style>
@@ -1661,17 +2084,28 @@
   </header>
 
   <main>
-    <!-- ✎ the heading and the line under it are provisional -->
-    <header class="page-head wrap">
-      <h1>Companies</h1>
-      <p>Every company I've written a thesis on, and what has happened since.</p>
-      <p class="count" id="count"></p>
-    </header>
+    <div class="wrap">
+      <!-- ✎ the line under the heading is provisional -->
+      <header class="co-head">
+        <h1>Companies</h1>
+        <p>The businesses I've researched and continue to follow.</p>
+      </header>
 
-    <section class="page-body wrap" aria-label="Company catalogue">
-      <div class="filters" id="filters"></div>
-      <div id="published"></div>
-    </section>
+      <form class="co-bar" role="search" onsubmit="return false" aria-label="Find a company">
+        <label class="co-field co-search">
+          <span>Search</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Search company or ticker" autocomplete="off">
+        </label>
+        <button type="button" class="co-toggle" id="toggle" aria-expanded="false" aria-controls="selects">Filters</button>
+        <div class="co-selects" id="selects"></div>
+      </form>
+      <p class="co-status-line"><span id="count" aria-live="polite"></span><button type="button" id="clear" hidden>Clear filters</button></p>
+
+      <section aria-label="Companies">
+        <div class="co-grid" id="library"></div>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -1708,8 +2142,109 @@
   <script src="menu.js" defer></script>
   <script>
     const R = ColubeatResearch;
-    document.getElementById("count").textContent = `${publishedTheses.length} companies`;
-    R.catalog(document.getElementById("filters"), document.getElementById("published"));
+    const esc = R.esc, aj = R.aj;
+    /* Everything here reads data.js: publishedTheses for the companies, companyResearch(t) for
+       what has been published about each one (latest piece, date, count). Nothing is typed twice. */
+    const COV = { active: "Active", watching: "Watching", closed: "Closed" };
+    const POS = { holding: "Holding", sold: "Sold", watching: "Watching", no_position: "No position" };
+    const SORTS = [["recent", "Recently updated"], ["name", "Company name"], ["most", "Most researched"]];
+    const used = (key, order) => {
+      const vals = [...new Set(publishedTheses.map((t) => t[key]).filter(Boolean))];
+      return vals.sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99) || a.localeCompare(b));
+    };
+    // a position is only shown, or filtered on, when data.js marks it visible: nothing is guessed
+    const posOf = (t) => (posVisible(t) && POS[t.position.status] ? t.position.status : null);
+    const FIELDS = [
+      ["coverage", "Coverage", Object.entries(COV)],
+      ["position", "Position", Object.entries(POS).filter(([k]) => publishedTheses.some((t) => posOf(t) === k))],
+      ["sector", "Sector", used("sector", SECTORS).map((v) => [v, v])],
+      ["region", "Region", used("geo", GEOS).map((v) => [v, v])],
+    ];
+    const research = new Map(publishedTheses.map((t) => [t, companyResearch(t)]));
+    const lastDate = (t) => (research.get(t)[0] || { date: t.datePublished }).date;
+    const hay = new Map(publishedTheses.map((t) => [t, [t.company, t.ticker, t.sector, t.geo, t.cardDescription ?? t.summary].join(" ").toLowerCase()]));
+
+    const st = new URLSearchParams(location.search);
+    const state = { q: st.get("q") || "", sort: SORTS.some(([k]) => k === st.get("sort")) ? st.get("sort") : "recent" };
+    FIELDS.forEach(([k, , opts]) => (state[k] = opts.some(([v]) => v === st.get(k)) ? st.get(k) : ""));
+
+    const qBox = document.getElementById("q");
+    qBox.value = state.q;
+    const sel = (k, label, opts, allLabel) => `<label class="co-field"><span>${label}</span><select data-k="${k}"${state[k] && k !== "sort" ? ' class="on"' : ""}>${allLabel ? `<option value="">${allLabel}</option>` : ""}${opts.map(([v, l]) => `<option value="${esc(v)}"${state[k] === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`;
+    function renderSelects() {
+      document.getElementById("selects").innerHTML = FIELDS.map(([k, l, o]) => sel(k, l, o, "All")).join("") + sel("sort", "Sort", SORTS);
+    }
+
+    function card(t, i) {
+      const list = research.get(t), last = list[0];
+      const pos = posOf(t);
+      const r = pos === "sold" ? soldResult(t.position) : null;
+      return `<article class="co">
+        ${t.image ? `<span class="co-media"><img ${imgAttrs(t.image, "(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 380px", 1200)} width="1280" height="720" ${i < 3 ? "" : 'loading="lazy"'} decoding="async" alt="" data-rm></span>` : "<span></span>"}
+        <p class="co-id"><span class="tk">${esc(t.ticker)}</span>${esc(t.sector)} · ${esc(t.geo)}</p>
+        <h2 class="co-name"><a href="${companyUrl(t)}" data-analytics="company_research_card_click" data-analytics-props="${aj({ ticker: t.ticker, position_status: pos || "private", publication_count: list.length })}">${esc(t.company)}</a></h2>
+        <p class="co-desc">${esc(t.cardDescription ?? t.summary)}</p>
+        <dl class="co-state">
+          <dt>Coverage</dt><dd class="cov-${t.status}"><i class="dot" aria-hidden="true"></i>${COV[t.status] || esc(t.status)}</dd>
+          ${pos ? `<dt>Position</dt><dd class="pos-${pos}"><i class="dot" aria-hidden="true"></i>${POS[pos]}${r !== null ? ` · ${formatSignedPercent(r)}` : ""}</dd>` : ""}
+        </dl>
+        ${last ? `<p class="co-latest"><b>Latest research</b><a href="${esc(last.url)}" target="_blank" rel="noopener" data-analytics="company_latest_research_click" data-analytics-props="${aj({ ticker: t.ticker, article_slug: last.id })}">${esc(last.kind === "thesis" ? "Original thesis" : last.title)}</a><span>${last.kind === "thesis" ? "" : RESEARCH_KIND[last.kind] + " · "}${fmt(last.date)} · ${list.length} ${list.length === 1 ? "publication" : "publications"}</span></p>` : '<p class="co-latest"></p>'}
+        <span class="more" aria-hidden="true">Explore company <i>→</i></span>
+      </article>`;
+    }
+
+    function render() {
+      const term = state.q.trim().toLowerCase();
+      const list = publishedTheses.filter((t) =>
+        (!state.coverage || t.status === state.coverage) &&
+        (!state.position || posOf(t) === state.position) &&
+        (!state.sector || t.sector === state.sector) &&
+        (!state.region || t.geo === state.region) &&
+        (!term || term.split(/\s+/).every((w) => hay.get(t).includes(w))));
+      const by = {
+        recent: (a, b) => new Date(lastDate(b)) - new Date(lastDate(a)),
+        name: (a, b) => a.company.localeCompare(b.company),
+        most: (a, b) => research.get(b).length - research.get(a).length || new Date(lastDate(b)) - new Date(lastDate(a)),
+      };
+      list.sort(by[state.sort]);
+      const lib = document.getElementById("library");
+      lib.innerHTML = list.length ? list.map(card).join("") : `<p class="co-empty">No companies match. Try another word, or <button type="button" class="more" data-clear>clear filters</button>.</p>`;
+      const filtered = list.length !== publishedTheses.length;
+      document.getElementById("count").textContent = filtered ? `${list.length} of ${publishedTheses.length} companies` : `${publishedTheses.length} companies`;
+      const active = !!(term || state.coverage || state.position || state.sector || state.region);
+      document.getElementById("clear").hidden = !active;
+      const n = ["coverage", "position", "sector", "region"].filter((k) => state[k]).length;
+      document.getElementById("toggle").textContent = n ? `Filters (${n})` : "Filters";
+      const u = new URLSearchParams();
+      ["q", "coverage", "position", "sector", "region"].forEach((k) => state[k] && u.set(k, k === "q" ? state.q.trim() : state[k]));
+      if (state.sort !== "recent") u.set("sort", state.sort);
+      history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : ""));
+    }
+
+    document.getElementById("selects").addEventListener("change", (e) => {
+      const s = e.target.closest("select");
+      if (!s) return;
+      state[s.dataset.k] = s.value;
+      s.classList.toggle("on", !!s.value && s.dataset.k !== "sort");
+      render();
+    });
+    qBox.addEventListener("input", () => { state.q = qBox.value; render(); });
+    const clearAll = () => {
+      state.q = ""; qBox.value = "";
+      ["coverage", "position", "sector", "region"].forEach((k) => (state[k] = ""));
+      renderSelects(); render();
+    };
+    document.getElementById("clear").addEventListener("click", clearAll);
+    document.addEventListener("click", (e) => { if (e.target.closest("[data-clear]")) clearAll(); });
+    const tg = document.getElementById("toggle");
+    tg.addEventListener("click", () => {
+      const open = tg.getAttribute("aria-expanded") !== "true";
+      tg.setAttribute("aria-expanded", open);
+      document.getElementById("selects").classList.toggle("open", open);
+    });
+
+    renderSelects();
+    render();
   </script>
 </body>
 

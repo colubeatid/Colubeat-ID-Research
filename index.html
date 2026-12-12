@@ -40,44 +40,8 @@
     href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;1,300&family=Mona+Sans:wght@300..700&display=swap"
     rel="stylesheet">
   <script defer src="/_vercel/insights/script.js"></script>
+  <link rel="stylesheet" href="tokens.css">
   <style>
-    :root {
-      /* ── "Kiln at night" — warm espresso darks with ember light ── */
-      --bg-0: #0d0907;
-      /* deepest: footer, behind images */
-      --bg: #140f0c;
-      /* page canvas */
-      --bg-2: #1b1410;
-      /* alternate band */
-      --surface: #221913;
-      /* raised: tiles, image wells */
-      --surface-2: #2c211a;
-      /* hover / pressed */
-      --text: #f1e8db;
-      /* warm linen, never pure white */
-      --text-2: #cdbfae;
-      /* secondary copy */
-      --muted: #9a8a7b;
-      /* meta, captions (AA on --bg) */
-      --line: rgba(241, 232, 219, .10);
-      --line-strong: rgba(241, 232, 219, .2);
-      --ember: #e0b05c;
-      /* the single accent: actions, active states */
-      --ember-deep: #9c6d26;
-      --ember-glow: rgba(224, 176, 92, .22);
-      --amber: #e9b872;
-      /* tiny highlights only: "New" */
-      --iris: #a49dff;
-      /* display accent in the subscribe band */
-      --plum: #1c1420;
-      /* subscribe band base */
-      --sans: 'Mona Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --serif: 'Crimson Pro', 'Libre Caslon Text', Georgia, serif;
-      --max: 1200px;
-      --gutter: clamp(20px, 4vw, 34px);
-      --r: 3px;
-      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
-    }
 
     *,
     *::before,
@@ -185,7 +149,7 @@
       font-weight: 500;
       letter-spacing: .07em;
       text-transform: uppercase;
-      transition: background .25s, color .25s
+      transition: background var(--t-fast), color var(--t-fast)
     }
 
     .btn:hover {
@@ -208,7 +172,7 @@
     .more i {
       font-style: normal;
       color: var(--ember);
-      transition: transform .25s
+      transition: transform var(--t-fast)
     }
 
     a:hover .more i,
@@ -241,7 +205,7 @@
       text-align: left;
       overflow: hidden;
       box-shadow: 0 14px 40px -12px var(--ember-glow), inset 0 1px 0 rgba(255, 255, 255, .35);
-      transition: box-shadow .25s, transform .25s cubic-bezier(.2, .7, .2, 1)
+      transition: box-shadow var(--t-fast), transform var(--t-fast) cubic-bezier(.2, .7, .2, 1)
     }
 
     .cta:hover {
@@ -296,7 +260,7 @@
       place-items: center;
       background: rgba(13, 9, 7, .16);
       font-size: 16px;
-      transition: transform .25s
+      transition: transform var(--t-fast)
     }
 
     .cta:hover .cta-arrow {
@@ -320,11 +284,11 @@
 
     /* a slow, quiet glint across the subscribe button: once every few seconds */
     .cta.glint::after {
-      animation: glint 4s ease-in-out 2.5s infinite
+      animation: glint 4s ease-in-out 2.5s 1
     }
 
     .cta.glint {
-      animation: glow 4s ease-in-out 2.5s infinite
+      animation: glow 4s ease-in-out 2.5s 1
     }
 
     @keyframes glint {
@@ -395,7 +359,7 @@
       padding: 19px 12px 18px;
       white-space: nowrap;
       border-bottom: 1px solid transparent;
-      transition: border-color .2s, color .2s
+      transition: border-color var(--t-fast), color var(--t-fast)
     }
 
     /* between tablet and laptop widths, drop the longest link so the nav never wraps */
@@ -583,7 +547,7 @@
     .lead-media img {
       display: block;
       width: 100%;
-      transition: filter .5s ease
+      transition: filter var(--t-slow) ease
     }
 
     .lead-text {
@@ -615,7 +579,7 @@
       border: 1px solid var(--line-strong);
       border-radius: 2px;
       box-shadow: 0 34px 60px -46px rgba(0, 0, 0, .9);
-      transition: border-color .5s ease
+      transition: border-color var(--t-slow) ease
     }
 
     /* a short gold tick on the plate's corner, echoing the start of the rule */
@@ -713,7 +677,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 1.2s cubic-bezier(.2, .7, .2, 1), filter .4s
+      transition: transform 1.2s cubic-bezier(.2, .7, .2, 1), filter var(--t-slow)
     }
 
     /* charts, tables, covers with text: shown whole, never cropped or darkened */
@@ -755,7 +719,7 @@
       font-family: var(--serif);
       font-weight: 300;
       letter-spacing: .02em;
-      transition: color .25s
+      transition: color var(--t-fast)
     }
 
     .pub-title a::after {
@@ -832,7 +796,7 @@
 
     .hero.is-cinematic .hero-id .more {
       margin-top: 28px;
-      padding: 4px 0 0
+      padding: 4px 0 3px
     }
 
     .lead-photo {
@@ -859,7 +823,7 @@
       max-width: none;
       object-fit: cover;
       object-position: 55% 40%;
-      transition: filter .6s ease
+      transition: filter var(--t-slow) ease
     }
 
     /* the article sits at the foot of the picture, on its faded part */
@@ -891,7 +855,7 @@
     }
 
     .lead--cinematic .pub-title {
-      font-size: clamp(34px, 3.1vw, 44px);
+      font-size: var(--fs-title);
       line-height: 1.02;
       color: var(--text)
     }
@@ -1045,7 +1009,7 @@
     }
 
     .lr-grid .pub-title {
-      font-size: clamp(22px, 1.9vw, 26px);
+      font-size: var(--fs-title-sm);
       line-height: 1.08;
       margin-top: 10px
     }
@@ -1089,7 +1053,8 @@
 
       .hero-id .more {
         margin-top: 20px;
-        padding-top: 6px
+        padding-top: 6px;
+        padding-bottom: 3px
       }
 
       .hero-mark {
@@ -1218,7 +1183,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform .35s ease, filter .3s ease
+      transition: transform var(--t) ease, filter var(--t) ease
     }
 
     .disc-media.fit img {
@@ -1251,7 +1216,7 @@
       line-height: 1.08;
       letter-spacing: .015em;
       margin-top: 10px;
-      transition: color .3s ease
+      transition: color var(--t) ease
     }
 
     .disc-title a::after,
@@ -1331,7 +1296,7 @@
       color: var(--text);
       padding: 4px 0;
       border-bottom: 1px solid transparent;
-      transition: color .25s, border-color .25s
+      transition: color var(--t-fast), border-color var(--t-fast)
     }
 
     .lr-browse a:hover {
@@ -1365,7 +1330,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform .35s ease, filter .3s ease
+      transition: transform var(--t) ease, filter var(--t) ease
     }
 
     .cf-item:hover .cf-media img {
@@ -1384,10 +1349,10 @@
     .cf-name {
       font-family: var(--serif);
       font-weight: 300;
-      font-size: clamp(22px, 1.9vw, 25px);
+      font-size: var(--fs-title-sm);
       line-height: 1.1;
       margin-top: 4px;
-      transition: color .3s ease
+      transition: color var(--t) ease
     }
 
     .cf-last {
@@ -1420,7 +1385,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: filter .3s ease
+      transition: filter var(--t) ease
     }
 
     .acc-cover:hover img {
@@ -1474,11 +1439,11 @@
     .acc-title {
       font-family: var(--serif);
       font-weight: 300;
-      font-size: clamp(21px, 1.8vw, 24px);
+      font-size: var(--fs-title-sm);
       line-height: 1.15;
       letter-spacing: .015em;
       margin-top: 4px;
-      transition: color .3s ease
+      transition: color var(--t) ease
     }
 
     .acc-title a::after {
@@ -1507,7 +1472,7 @@
 
     .acc-go {
       color: var(--muted);
-      transition: transform .3s ease, color .3s ease
+      transition: transform var(--t) ease, color var(--t) ease
     }
 
     .acc-issue:hover .acc-title,
@@ -1775,7 +1740,7 @@
       border-bottom: 2px solid transparent;
       margin-bottom: -1px;
       color: var(--muted);
-      transition: color .2s, border-color .2s
+      transition: color var(--t-fast), border-color var(--t-fast)
     }
 
     .tab sup {
@@ -1822,7 +1787,7 @@
       padding: 6px 12px;
       border: 1px solid var(--line);
       border-radius: var(--r);
-      transition: background .2s, border-color .2s
+      transition: background var(--t-fast), border-color var(--t-fast)
     }
 
     .chip:hover {
@@ -1873,7 +1838,7 @@
       background: rgba(13, 9, 7, .42);
       backdrop-filter: blur(9px);
       -webkit-backdrop-filter: blur(8px);
-      color: rgba(44, 245, 58, 0.873);
+      color: var(--holding);
     }
 
     .cover-head {
@@ -1909,11 +1874,11 @@
     }
 
     .s-active i {
-      background: rgb(81, 155, 253);
+      background: var(--ember);
     }
 
     .s-watching i {
-      border: 1.8px solid rgb(246, 159, 78);
+      border: 1.5px solid var(--ember);
     }
 
     .s-closed i {
@@ -2015,7 +1980,7 @@
       align-items: center;
       padding: 24px 0;
       border-bottom: 1px solid var(--line);
-      transition: background .25s
+      transition: background var(--t-fast)
     }
 
     .row:hover {
@@ -2277,7 +2242,7 @@
       z-index: -1;
       border-radius: 6px;
       opacity: 0;
-      transition: opacity .4s;
+      transition: opacity var(--t-slow);
       background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(224, 176, 92, .10), transparent 60%);
       border: 1px solid rgba(241, 232, 219, .06)
     }
@@ -2672,7 +2637,7 @@
     function pubImage(p) {
       if (p.image) return p.image;
       const t = publishedTheses.find((x) => p.companies.includes(x.ticker));
-      return t ? t.image : null;
+      return t ? companyImage(t) : null;
     }
     function pubBlock(p, o) {
       const img = pubImage(p);
@@ -2802,7 +2767,7 @@
       box.innerHTML = recentlyResearched(3).map((t, i) => {
         const last = companyResearch(t)[0];
         return `<article class="cf-item">
-          ${t.image ? `<span class="cf-media"><img ${imgAttrs(t.image, "(max-width: 760px) 100vw, 380px", 1200)} width="1280" height="720" loading="lazy" decoding="async" alt=""></span>` : ""}
+          ${companyImage(t) ? `<span class="cf-media"><img ${imgAttrs(companyImage(t), "(max-width: 760px) 100vw, 380px", 1200)} width="1280" height="720" loading="lazy" decoding="async" alt=""></span>` : ""}
           <p class="cf-tk">${esc(t.ticker)}</p>
           <h3 class="cf-name"><a href="${companyUrl(t)}" data-analytics="home_company_click" data-analytics-props="${aj({ ticker: t.ticker, position: i + 1 })}">${esc(t.company)}</a></h3>
           ${last ? `<p class="cf-last">Latest: ${esc(RESEARCH_KIND[last.kind])} · ${fmt(last.date)}</p>` : ""}

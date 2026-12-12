@@ -26,30 +26,8 @@
     href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;1,300&family=Mona+Sans:wght@300..700&family=Caveat:wght@500&display=swap"
     rel="stylesheet">
   <script defer src="/_vercel/insights/script.js"></script>
+  <link rel="stylesheet" href="tokens.css">
   <style>
-    :root {
-      /* same "Kiln at night" palette as the rest of the site */
-      --bg-0: #0d0907;
-      --bg: #140f0c;
-      --bg-2: #1b1410;
-      --surface: #221913;
-      --surface-2: #2c211a;
-      --text: #f1e8db;
-      --text-2: #cdbfae;
-      --muted: #9a8a7b;
-      --line: rgba(241, 232, 219, .10);
-      --line-strong: rgba(241, 232, 219, .2);
-      --ember: #e0b05c;
-      --ember-deep: #9c6d26;
-      --ember-glow: rgba(224, 176, 92, .22);
-      --sans: 'Mona Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --serif: 'Crimson Pro', 'Libre Caslon Text', Georgia, serif;
-      --script: 'Caveat', cursive;
-      --max: 1200px;
-      --gutter: clamp(20px, 4vw, 34px);
-      --r: 3px;
-      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
-    }
 
     *,
     *::before,
@@ -159,7 +137,7 @@
       padding: 19px 12px 18px;
       white-space: nowrap;
       border-bottom: 1px solid transparent;
-      transition: border-color .2s
+      transition: border-color var(--t-fast)
     }
 
     .nav-links a:hover,
@@ -198,7 +176,7 @@
       color: var(--bg-0);
       overflow: hidden;
       box-shadow: 0 14px 40px -12px var(--ember-glow), inset 0 1px 0 rgba(255, 255, 255, .35);
-      transition: box-shadow .25s, transform .25s cubic-bezier(.2, .7, .2, 1)
+      transition: box-shadow var(--t-fast), transform var(--t-fast) cubic-bezier(.2, .7, .2, 1)
     }
 
     .cta:hover {
@@ -216,7 +194,7 @@
     }
 
     .cta.glint::after {
-      animation: glint 4s ease-in-out 2.5s infinite
+      animation: glint 4s ease-in-out 2.5s 1
     }
 
     @keyframes glint {
@@ -248,7 +226,7 @@
       place-items: center;
       background: rgba(13, 9, 7, .16);
       font-size: 16px;
-      transition: transform .25s
+      transition: transform var(--t-fast)
     }
 
     .cta:hover .cta-arrow {
@@ -624,7 +602,7 @@
       height: 100%;
       object-fit: cover;
       filter: saturate(.85) brightness(.85);
-      transition: filter .4s, transform 1s cubic-bezier(.2, .7, .2, 1)
+      transition: filter var(--t-slow), transform 1s cubic-bezier(.2, .7, .2, 1)
     }
 
     a.tile:hover .tile-img img {
@@ -1511,7 +1489,7 @@
         <span class="tile-img">${img}</span>
         <span class="tile-txt"><span class="tk">${esc(h.ticker)}</span><span class="nm">${esc(h.name)}</span>
         ${view ? `<span class="why">${esc(view)}</span>` : ""}${tagsOf(h)}</span>`;
-      if (h.t) return `<a class="tile" href="${companyUrl(h.t)}" data-analytics="skin_company_click">${inner(h.t.image ? `<img ${imgAttrs(h.t.image, "(max-width: 760px) 100vw, 340px", 800)} alt="" loading="lazy" decoding="async" data-rm>` : "")}</a>`;
+      if (h.t) return `<a class="tile" href="${companyUrl(h.t)}" data-analytics="skin_company_click">${inner(companyImage(h.t) ? `<img ${imgAttrs(companyImage(h.t), "(max-width: 760px) 100vw, 340px", 800)} alt="" loading="lazy" decoding="async" data-rm>` : "")}</a>`;
       return `<div class="tile plain">${inner(`<b aria-hidden="true">${esc(h.ticker)}</b><span class="nc">Not covered</span>`)}</div>`;
     }
 

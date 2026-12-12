@@ -1,0 +1,108 @@
+/* ═══════════════════════════════════════════════════════════════════
+   COLUBEAT — DESIGN TOKENS (the website)
+   One source for every page. Each page used to repeat these values in
+   its own :root; they were identical, so they live here now.
+
+   This is the palette of the website (dark, warm). The research graphics
+   keep their own light palette (Visual Identity & Research Graphics):
+   don't use these values in charts, and don't use chart colours here.
+   ═══════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── backgrounds, darkest to lightest ── */
+  --bg-0: #0d0907;          /* deepest: footer, text on gold buttons */
+  --bg: #140f0c;            /* the page */
+  --bg-2: #1b1410;          /* a raised band (subscribe, sections) */
+  --surface: #221913;       /* image wells, quiet fills */
+  --surface-2: #2c211a;     /* hover fills, scrollbars */
+
+  /* ── text ── */
+  --text: #f1e8db;          /* ivory: headlines, body          15.7:1 on --bg */
+  --text-2: #cdbfae;        /* secondary: descriptions          10.6:1 */
+  --muted: #9a8a7b;         /* metadata: dates, labels           5.7:1 (AA) */
+
+  /* ── accent ── */
+  --ember: #e0b05c;         /* Colubeat gold: links, categories, small details  9.6:1 */
+  --ember-deep: #9c6d26;    /* end of the gold gradient on the Subscribe button */
+  --ember-glow: rgba(224, 176, 92, .22);
+  --amber: #e9b872;         /* soft gold, "New" labels */
+
+  /* ── lines ── */
+  --line: rgba(241, 232, 219, .10);
+  --line-strong: rgba(241, 232, 219, .2);
+
+  /* ── states (never the only signal: always with a word or a shape) ── */
+  --up: #6cc08b;            /* a gain, recorded */
+  --down: #e0705f;          /* a loss, recorded */
+  --holding: #9fb59a;       /* position: holding (soft, desaturated green) */
+  --neutral: var(--muted);  /* sold, no position, closed */
+
+  /* ── decorative tones of the subscribe band ── */
+  --iris: #a49dff;
+  --plum: #1c1420;
+
+  /* ── type ── */
+  --serif: 'Crimson Pro', 'Libre Caslon Text', Georgia, serif;   /* headlines, company names, titles */
+  --sans: 'Mona Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* navigation, metadata, body */
+  --script: 'Caveat', cursive;                                   /* handwritten notes only */
+
+  /* type scale: one size per job, used by every page */
+  --fs-meta: 12px;          /* labels, dates, categories (uppercase, --ls-meta) */
+  --fs-small: 13px;         /* fine print, facts */
+  --fs-body: 15px;          /* descriptions */
+  --fs-lead: 17px;          /* intro lines */
+  --fs-title-sm: clamp(22px, 1.9vw, 26px);   /* a piece in a grid */
+  --fs-title: clamp(34px, 3.2vw, 44px);      /* the lead piece of a page */
+  --fs-page: clamp(42px, 4vw, 52px);         /* page h1 (Companies, Insights) */
+  --ls-meta: .1em;
+  --ls-serif: .02em;
+
+  /* ── space ── */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+  --s-9: 96px;
+
+  /* ── layout ── */
+  --max: 1200px;
+  --gutter: clamp(20px, 4vw, 34px);
+  --r: 3px;                 /* buttons, small surfaces */
+  --r-img: 2px;             /* pictures */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");             /* film grain laid over the page */
+
+  /* ── motion: three speeds for everything that answers the reader ── */
+  --t-fast: .25s;           /* colour, borders */
+  --t: .35s;                /* small movements: arrows, zoom on photos */
+  --t-slow: .5s;            /* brightness, fades */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* keyboard focus looks the same everywhere (pages may refine it) */
+:where(a, button, select, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px
+}
+
+/* motion is a courtesy: off when the reader asks for less */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important
+  }
+}
+
+/* touch targets: editorial links and footer links are at least 24px tall (WCAG 2.2, 2.5.8).
+   Beats the pages' reset (* { padding: 0 }); any page rule that sets its own padding still wins */
+.more,
+.link,
+footer a {
+  padding-block: 3px
+}

@@ -15,35 +15,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;1,300&family=Mona+Sans:wght@300..700&family=Caveat:wght@500&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
   <style>
-    :root {
-      /* "Kiln at night" — same palette as the homepage */
-      --bg-0: #0d0907;
-      --bg: #140f0c;
-      --bg-2: #1b1410;
-      --surface: #221913;
-      --surface-2: #2c211a;
-      --text: #f1e8db;
-      --text-2: #cdbfae;
-      --muted: #9a8a7b;
-      --line: rgba(241, 232, 219, .10);
-      --line-strong: rgba(241, 232, 219, .2);
-      --ember: #e0b05c;
-      --ember-deep: #9c6d26;
-      --ember-glow: rgba(224, 176, 92, .22);
-      --amber: #e9b872;
-      --iris: #a49dff;
-      --plum: #1c1420;
-      --up: #6cc08b;
-      --down: #e0705f;
-      --sans: 'Mona Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --serif: 'Crimson Pro', 'Libre Caslon Text', Georgia, serif;
-      --script: 'Caveat', cursive;
-      --max: 1200px;
-      --gutter: clamp(20px, 4vw, 34px);
-      --r: 3px;
-      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
-    }
 
     *,
     *::before,
@@ -138,7 +111,7 @@
       letter-spacing: .07em;
       text-transform: uppercase;
       background: rgba(224, 176, 92, .08);
-      transition: background .25s, color .25s, box-shadow .25s
+      transition: background var(--t-fast), color var(--t-fast), box-shadow var(--t-fast)
     }
 
     .btn:hover {
@@ -160,7 +133,7 @@
     .link i {
       font-style: normal;
       color: var(--ember);
-      transition: transform .25s
+      transition: transform var(--t-fast)
     }
 
     .link:hover i {
@@ -183,7 +156,7 @@
       position: fixed;
       inset: 0 0 auto 0;
       z-index: 60;
-      transition: background .35s
+      transition: background var(--t)
     }
 
     .nav.solid {
@@ -249,7 +222,7 @@
       color: var(--bg-0);
       overflow: hidden;
       box-shadow: 0 14px 40px -12px var(--ember-glow), inset 0 1px 0 rgba(255, 255, 255, .35);
-      transition: box-shadow .25s, transform .25s cubic-bezier(.2, .7, .2, 1)
+      transition: box-shadow var(--t-fast), transform var(--t-fast) cubic-bezier(.2, .7, .2, 1)
     }
 
     .cta:hover {
@@ -282,7 +255,7 @@
       place-items: center;
       background: rgba(13, 9, 7, .16);
       font-size: 14px;
-      transition: transform .25s
+      transition: transform var(--t-fast)
     }
 
     .cta:hover .cta-arrow {
@@ -295,11 +268,11 @@
 
     /* a slow, quiet glint across the subscribe button: once every few seconds */
     .cta.glint::after {
-      animation: glint 7s ease-in-out 2.5s infinite
+      animation: glint 7s ease-in-out 2.5s 1
     }
 
     .cta.glint {
-      animation: glow 7s ease-in-out 2.5s infinite
+      animation: glow 7s ease-in-out 2.5s 1
     }
 
     @keyframes glint {
@@ -333,7 +306,7 @@
       height: 34px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity .35s
+      transition: opacity var(--t)
     }
 
     .nav.reading .mini {
@@ -357,14 +330,14 @@
       height: 2px;
       margin-top: -.5px;
       background: linear-gradient(90deg, var(--ember-deep), var(--ember));
-      transition: width .5s ease
+      transition: width var(--t-slow) ease
     }
 
     .mini button {
       position: absolute;
       top: 50%;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       transform: translate(-50%, -50%);
       display: grid;
       place-items: center
@@ -376,7 +349,7 @@
       border-radius: 50%;
       background: var(--bg);
       border: 1.5px solid var(--text-2);
-      transition: transform .3s, background .3s, border-color .3s
+      transition: transform var(--t), background var(--t), border-color var(--t)
     }
 
     .mini button.read i {
@@ -408,7 +381,7 @@
       border: 1px solid var(--line-strong);
       opacity: 0;
       pointer-events: none;
-      transition: opacity .2s
+      transition: opacity var(--t-fast)
     }
 
     .mini button:hover span,
@@ -491,6 +464,23 @@
       margin-top: 6px
     }
 
+    /* where a picture comes from, when that matters (credit, reconstruction): small, never hidden */
+    .img-note {
+      margin-top: 8px;
+      font-size: 11px;
+      letter-spacing: .04em;
+      color: var(--muted)
+    }
+
+    .hero-note {
+      position: absolute;
+      z-index: 3;
+      right: var(--gutter);
+      bottom: 18px;
+      margin: 0;
+      text-shadow: 0 1px 10px rgba(13, 9, 7, .9)
+    }
+
     /* ══ HERO ══ */
     .hero {
       height: 100vh;
@@ -504,6 +494,8 @@
       z-index: 1;
       pointer-events: none;
       background:
+        /* a soft pool of shade behind the centred text only (AA on bright photos); edges as before */
+        radial-gradient(38% 26% at 50% 46%, rgba(20, 15, 12, .6), rgba(20, 15, 12, 0) 100%),
         radial-gradient(70% 60% at 50% 45%, rgba(20, 15, 12, .1), rgba(20, 15, 12, .65) 100%),
         linear-gradient(180deg, rgba(20, 15, 12, .45) 0%, rgba(20, 15, 12, .2) 40%, var(--bg) 100%)
     }
@@ -521,6 +513,7 @@
     }
 
     .hero-eyebrow {
+      text-shadow: 0 1px 14px rgba(13, 9, 7, .9);
       display: flex;
       gap: 14px;
       align-items: center;
@@ -552,6 +545,7 @@
     .hero-sub {
       font-size: 17px;
       color: var(--text-2);
+      text-shadow: 0 1px 18px rgba(13, 9, 7, .9);
       margin: 24px 0 34px
     }
 
@@ -582,7 +576,7 @@
     }
 
     .hero .fc {
-      animation: bob 6s ease-in-out infinite
+      animation: none
     }
 
     .hero .fc:nth-of-type(2n) {
@@ -714,7 +708,7 @@
       border: 1px solid var(--line);
       border-radius: var(--r);
       color: var(--text-2);
-      transition: background .2s, border-color .2s, color .2s
+      transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast)
     }
 
     .tl-filters button:hover {
@@ -779,7 +773,7 @@
       stroke: var(--line-strong);
       stroke-width: 1;
       fill: none;
-      transition: stroke .25s, opacity .25s
+      transition: stroke var(--t-fast), opacity var(--t-fast)
     }
 
     .tl-axis,
@@ -848,7 +842,7 @@
       width: 13px;
       height: 13px;
       background-clip: padding-box;
-      transition: transform .3s, box-shadow .3s
+      transition: transform var(--t), box-shadow var(--t)
     }
 
     .node .mk-insight {
@@ -896,7 +890,9 @@
       inset: 0;
       border-radius: 50%;
       border: 1px solid var(--text);
-      animation: ping 2.4s ease-out infinite
+      animation: none;
+      transform: scale(1.8);
+      opacity: .35
     }
 
     @keyframes ping {
@@ -967,7 +963,7 @@
       flex-direction: column;
       gap: 8px;
       z-index: 3;
-      transition: opacity .3s, transform .3s
+      transition: opacity var(--t), transform var(--t)
     }
 
     /* cards hang from a fixed distance above / below the axis, clear of the month labels,
@@ -989,13 +985,31 @@
       box-shadow: inset 0 0 0 1px rgba(241, 232, 219, .08)
     }
 
+    /* research graphics: whole, undimmed, never zoomed */
+    .tl-thumb.fit {
+      background: #fff
+    }
+
+    .tl-thumb.fit img,
+    .tl-card:hover .tl-thumb.fit img,
+    .tl-card.hot .tl-thumb.fit img {
+      object-fit: contain;
+      filter: none;
+      transform: none
+    }
+
+    .media.fit img,
+    .media.fit .mv img {
+      object-fit: contain
+    }
+
     .tl-thumb img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
       filter: saturate(.85) brightness(.85);
-      transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .4s
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter var(--t-slow)
     }
 
     .tl-thumb.noimg {
@@ -1176,8 +1190,8 @@
 
     .al-go a {
       border-bottom: 1px solid transparent;
-      padding-bottom: 2px;
-      transition: border-color .25s, color .25s
+      padding: 4px 0 2px;
+      transition: border-color var(--t-fast), color var(--t-fast)
     }
 
     .al-go a:hover {
@@ -1274,7 +1288,7 @@
     .more {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows .45s ease
+      transition: grid-template-rows var(--t-slow) ease
     }
 
     .more.open {
@@ -1320,7 +1334,7 @@
       margin-bottom: 9px;
       opacity: 0;
       transform: translateX(-8px);
-      transition: opacity .5s ease, transform .5s ease
+      transition: opacity var(--t-slow) ease, transform var(--t-slow) ease
     }
 
     .inside.in li {
@@ -1362,7 +1376,7 @@
       padding: 4px 0 6px;
       border-bottom: 1px solid var(--ember);
       color: var(--text);
-      transition: color .25s, border-color .25s
+      transition: color var(--t-fast), border-color var(--t-fast)
     }
 
     .cta-read:hover {
@@ -1395,7 +1409,7 @@
       background: none;
       color: var(--ember);
       font-size: 14px;
-      transition: transform .25s
+      transition: transform var(--t-fast)
     }
 
     .cta-read:hover .cta-arrow {
@@ -1429,7 +1443,7 @@
       place-items: center;
       font-style: normal;
       font-size: 16px;
-      transition: transform .3s, background .2s, color .2s, border-color .2s
+      transition: transform var(--t), background var(--t-fast), color var(--t-fast), border-color var(--t-fast)
     }
 
     .plus:hover i {
@@ -1516,7 +1530,7 @@
       height: 5px;
       border-radius: 50%;
       background: rgba(241, 232, 219, .1);
-      transition: background .25s, box-shadow .25s
+      transition: background var(--t-fast), box-shadow var(--t-fast)
     }
 
     .gb-dots i.on {
@@ -1544,7 +1558,7 @@
       text-align: right;
       opacity: 0;
       pointer-events: none;
-      transition: opacity .4s
+      transition: opacity var(--t-slow)
     }
 
     .clock.on {
@@ -1820,7 +1834,7 @@
       border-bottom: 2px solid transparent;
       margin-bottom: -1px;
       color: var(--muted);
-      transition: color .2s, border-color .2s
+      transition: color var(--t-fast), border-color var(--t-fast)
     }
 
     .tabs button[aria-selected="true"] {
@@ -1857,7 +1871,7 @@
       z-index: 2;
       transform: translate(-50%, -50%) scale(.3);
       opacity: 0;
-      transition: opacity .4s, transform .5s cubic-bezier(.3, 1.6, .5, 1)
+      transition: opacity var(--t-slow), transform var(--t-slow) cubic-bezier(.3, 1.6, .5, 1)
     }
 
     .hs.in {
@@ -1881,7 +1895,9 @@
       inset: 0;
       border-radius: 50%;
       border: 2px solid var(--ember);
-      animation: ping 2.4s ease-out infinite
+      animation: none;
+      transform: scale(1.8);
+      opacity: .35
     }
 
     .hs .fc {
@@ -1890,7 +1906,7 @@
       opacity: 0;
       pointer-events: none;
       transform: translateY(4px);
-      transition: opacity .2s, transform .2s;
+      transition: opacity var(--t-fast), transform var(--t-fast);
       text-align: left;
       background: rgba(13, 9, 7, .94)
     }
@@ -1990,7 +2006,7 @@
       color: var(--amber);
       transform: rotate(-6deg);
       opacity: 0;
-      transition: opacity 1s ease .4s
+      transition: opacity 1s ease var(--t-slow)
     }
 
     .art.in .script {
@@ -2049,7 +2065,7 @@
       align-items: baseline;
       padding: 20px 0;
       border-bottom: 1px solid var(--line);
-      transition: background .25s
+      transition: background var(--t-fast)
     }
 
     .arch a:hover {
@@ -2361,6 +2377,7 @@
       "pan-left": [[1.14, 3.5, 0], [1.14, -3.5, 0]],
       "pan-right": [[1.14, -3.5, 0], [1.14, 3.5, 0]],
       "rise": [[1.12, 0, 3], [1.12, 0, -3]],
+      "still": [[1, 0, 0], [1, 0, 0]], // research graphics never move
     };
 
     /* publication kinds: shape + tone, so they never rely on colour alone */
@@ -2379,6 +2396,7 @@
     function publications(t) {
       return companyResearch(t).slice().reverse().map((p) => ({
         type: TYPE[p.kind], date: p.date, url: p.url, image: p.image, excerpt: p.description,
+        note: (imageOf(p) || {}).note || "", // "Reconstruction, not a photograph", credits…
         title: p.kind === "thesis" ? `${t.company} ($${t.ticker})` : p.title,
         // Free / Paid only where data.js says so: isPaid on the thesis, access on any piece
         isPaid: p.kind === "thesis" && typeof t.isPaid === "boolean" ? t.isPaid : p.access === "paid" ? true : p.access === "free" ? false : undefined,
@@ -2396,7 +2414,7 @@
         const d = defs.filter((c) => c.ref && p.url.includes(c.ref)).sort((a, b) => b.ref.length - a.ref.length)[0];
         const thumb = (d && d.image) || p.image || null;
         // automatic chapter, built only from the article's own data
-        const auto = { layout: "split", side: sides[i % 2], pub: p, thumb, image: p.image || t.image, title: p.type === "Original thesis" ? t.summary : p.title, lead: p.type === "Original thesis" ? "" : p.excerpt, cards: [] };
+        const auto = { layout: "split", side: sides[i % 2], pub: p, thumb, image: p.image || companyImage(t), title: p.type === "Original thesis" ? t.summary : p.title, lead: p.type === "Original thesis" ? "" : p.excerpt, cards: [] };
         if (!d) return auto;
         // a chapter in companyPages only needs what you want to change; the rest comes from the article
         const merged = { ...auto };
@@ -2404,7 +2422,7 @@
         // "Lorem ipsum" placeholders are dropped everywhere; "In the full piece" shows only real lines
         ["title", "lead", "more"].forEach((k) => { if (isDraft(merged[k])) merged[k] = auto[k] || ""; });
         if (Array.isArray(merged.inside)) merged.inside = merged.inside.filter((x) => typeof x === "string" && x.trim() && !isDraft(x));
-        return { ...merged, pub: p, thumb, image: d.image || p.image || t.image, cards: d.cards || [] };
+        return { ...merged, pub: p, thumb, image: d.image || p.image || companyImage(t), cards: d.cards || [] };
       });
     }
 
@@ -2527,10 +2545,11 @@
           <div class="split ${c.side === "left" ? "left" : ""}">
             <div>${copyBlock(c, i, n, t, first)}</div>
             <div class="media-wrap rv">
-              <div class="media" data-ratio data-edit>
-                <div class="mv" data-motion="${esc(c.motion || "zoom-out")}">${media(c.image, c.video, false, "(max-width: 860px) 100vw, 720px", 1600, c.focus)}</div>
+              <div class="media${c.imageFit === "contain" ? " fit" : ""}" data-ratio data-edit>
+                <div class="mv" data-motion="${c.imageFit === "contain" ? "still" : esc(c.motion || "zoom-out")}">${media(c.image, c.video, false, "(max-width: 860px) 100vw, 720px", 1600, c.focus)}</div>
                 ${floatCards(c.cards)}
               </div>
+              ${c.pub.note && c.image === c.pub.image ? `<p class="img-note">${esc(c.pub.note)}</p>` : ""}
             </div>
           </div>
           ${c.explore && c.explore.length ? renderExplore(c.explore, i, t) : ""}
@@ -2611,7 +2630,7 @@
       }).join("");
     }
     const thumb = (c, i) => c.thumb
-      ? `<span class="tl-thumb"><img ${imgAttrs(c.thumb, "176px", 480)} alt="" loading="lazy" decoding="async"></span>`
+      ? `<span class="tl-thumb${c.imageFit === "contain" ? " fit" : ""}"><img ${imgAttrs(c.thumb, "176px", 480)} alt="" loading="lazy" decoding="async"></span>`
       : `<span class="tl-thumb noimg"><b>${pad2(i + 1)}</b></span>`;
 
     /* "N days later": one dot per day between two publications */
@@ -2701,7 +2720,8 @@
 
       <main>
         <section class="stage hero" data-cover data-focus="${esc(hero.focus || "")}" data-motion="zoom-out" data-edit aria-label="${esc(t.company)}">
-          <div class="frame">${media(hero.image || t.image, hero.video, true)}${floatCards(hero.cards || [])}</div>
+          <div class="frame">${media(hero.image || companyImage(t), hero.video, true)}${floatCards(hero.cards || [])}</div>
+          ${!hero.image && (imageOf(t) || {}).note ? `<p class="img-note hero-note">${esc(imageOf(t).note)}</p>` : ""}
           <div class="hero-body">
             <div class="hero-eyebrow"><b>${t.ticker}</b><span>${h1IsName ? "" : esc(t.company) + " · "}${esc(t.sector)} · ${esc(t.geo)}</span></div>
             <h1>${esc(h1)}</h1>
@@ -2885,7 +2905,8 @@
         document.querySelectorAll(".media[data-ratio]").forEach((box) => {
           const m = box.querySelector("img,video");
           const iw = m && (m.naturalWidth || m.videoWidth), ih = m && (m.naturalHeight || m.videoHeight);
-          if (iw && ih) box.style.setProperty("--ar", Math.min(2.2, Math.max(.75, iw / ih)).toFixed(3));
+          // graphics keep their exact shape (no letterbox, nothing cut); photos stay within .75–2.2
+          if (iw && ih) box.style.setProperty("--ar", (box.classList.contains("fit") ? iw / ih : Math.min(2.2, Math.max(.75, iw / ih))).toFixed(3));
         });
         layoutTimeline();
         tick();

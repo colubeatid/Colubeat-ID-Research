@@ -1785,6 +1785,7 @@ const companyPages = {
       {
         ref: "tics-new-31885-framework-growth-over",
         image: "images/tic/TICpres.webp",
+        imageFit: "contain", // figures: shown whole, never cropped or zoomed
       },
       {
         ref: "update-tic-solutions-tic-q2-2026",
@@ -1798,6 +1799,7 @@ const companyPages = {
       {
         ref: "tics-data-center-business-region",
         image: "images/tic/TICDC.webp",
+        imageFit: "contain", // a map with figures: shown whole, never cropped or zoomed
       },
 
       // 02 · FY 2025 Results and 03 · Q1 2026 Results have no block:
@@ -1874,6 +1876,7 @@ const companyPages = {
       {
         ref: "lets-talk-about-rayonier",
         image: "images/ryn/RYNtalk.webp",
+        imageFit: "contain", // figures on it: shown whole, never cropped or zoomed
       },
       {
         ref: "update-rayonier-inc-ryn-q2-2026-results",
@@ -2389,7 +2392,8 @@ function allPublications() {
       category: x.category || null,
       companies: x.companies || [],
       sector: x.sector || null,
-      image: x.image || null,
+      image: x.webImage || x.image || null, // what the site shows: the clean picture when there is one
+      socialImage: x.socialImage || x.image || null, // what link previews use: the full cover
       url: x.url,
       access: x.access || null,
       featured: !!x.featured,
@@ -2398,6 +2402,8 @@ function allPublications() {
       imageFit: x.imageFit || null,
       imageFocus: x.imageFocus || null,
       imageAlt: x.imageAlt || null,
+      imageCredit: x.imageCredit || null,
+      imageKind: x.imageKind || null,
       hidden: !!(x.draft || x.hidden),
     });
   publishedTheses.forEach((t) => {
@@ -2407,6 +2413,11 @@ function allPublications() {
       date: t.datePublished,
       companies: [t.ticker],
       image: t.image,
+      webImage: t.webImage,
+      socialImage: t.socialImage,
+      imageFocus: t.imageFocus,
+      imageCredit: t.imageCredit,
+      imageKind: t.imageKind,
       url: t.url,
       access: t.access,
     });
@@ -2417,6 +2428,12 @@ function allPublications() {
         date: u.date,
         companies: [t.ticker],
         image: u.image,
+        webImage: u.webImage,
+        socialImage: u.socialImage,
+        imageFit: u.imageFit,
+        imageFocus: u.imageFocus,
+        imageCredit: u.imageCredit,
+        imageKind: u.imageKind,
         url: u.url,
         access: u.access,
         heroVariant: u.heroVariant,
@@ -2503,6 +2520,40 @@ function homeResearch(n = 3) {
     rest: list.filter((p) => !lead || p.id !== lead.id).slice(0, n),
   };
 }
+
+/* ═══ IMAGES: one system for every picture on the site ═══
+   Four kinds of picture, all OPTIONAL fields on a company or a piece. With only
+   `image`, everything works as before: nothing has to be filled in twice.
+
+     image        → the existing picture (always enough on its own)
+     webImage     → a clean version for the site: no title, no signature written on it.
+                    When present the site shows it instead of `image`.
+     socialImage  → the full cover with its title, for link previews (X, LinkedIn…).
+                    When absent, link previews use `image`.
+     imageFit: "contain" → a research graphic (chart, map, table): shown whole, never
+                    cropped, zoomed or darkened
+     imageFocus   → which part of a photo to keep when it has to be cropped:
+                    "left", "right", "top", "bottom" or "30% 50%" (x y)
+     imageAlt     → describe the picture when it carries information
+     imageCredit  → who made it / required credit, e.g. "Photo: Company press kit"
+     imageKind    → "photo" | "illustration" | "reconstruction" (AI or artist's impression)
+                    | "graphic". Illustrations and reconstructions are labelled as such
+                    where they appear large, so they are never mistaken for real photos.
+
+   Originals are never overwritten: a clean version is a new file next to the old one. */
+const IMAGE_KIND_LABEL = { illustration: "Illustration", reconstruction: "Reconstruction, not a photograph" };
+function imageOf(x, use = "web") {
+  if (!x) return null;
+  const src = use === "social" ? x.socialImage || x.image : x.webImage || x.image;
+  if (!src) return null;
+  const f = x.imageFocus;
+  const focus = !f ? "" : { left: "left center", right: "right center", top: "center top", bottom: "center bottom" }[f] || f;
+  const graphic = x.imageFit === "contain" || x.imageKind === "graphic";
+  const note = [IMAGE_KIND_LABEL[x.imageKind], x.imageCredit].filter(Boolean).join(" · ");
+  return { src, fit: graphic ? "contain" : "cover", graphic, focus, alt: x.imageAlt || "", note };
+}
+// the company's own picture (Companies, Companies I follow, the company page hero)
+const companyImage = (t) => (imageOf(t) || {}).src || null;
 
 /* ═══ COMPANY RESEARCH (Companies page, homepage) ═══
    Everything published about one company, newest first, each piece once:
@@ -2743,7 +2794,8 @@ const companyMeta = (t) => {
         `${hookText} ${n} publication${n === 1 ? "" : "s"} since ${fmt(t.datePublished)}, in order.`,
         158,
       ),
-    image: (page.hero && page.hero.image) || t.image,
+    // link previews: the full cover with its title when there is one, else the picture
+    image: t.socialImage || (page.hero && page.hero.image) || t.image,
     path: `/companies/${slugOf(t.ticker)}`,
   };
 };

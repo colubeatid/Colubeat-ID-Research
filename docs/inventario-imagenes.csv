@@ -1,0 +1,66 @@
+Archivo,Tamaño (px),Proporción,Peso (KB),Dónde aparece,Texto incrustado,Tipo,Decisión,Prioridad,Nota
+(Substack) notebook cover,,,,"notebook ""There's Always Another Question""",No,Foto,Mantener,Baja,Imagen remota de Substack.
+images/1882.webp,2688×1512,"1,78",515,"1882.HK: company picture (Companies, Companies I follow, company hero, thesis chapter)",Firma 'Colubeat Investment Desk',Foto,Reutilizar/crear versión limpia,Alta,"Imagen de compañía: aparece en Companies, Home y hero. La firma se repite con el logo de la web."
+images/3828.webp,1456×784,"1,86",34,"3828.HK: company picture (Companies, Companies I follow, company hero, thesis chapter)",No,Foto/render de producto,Mantener,—,
+images/ALX.webp,1100×727,"1,51",265,"ALX: company picture (Companies, Companies I follow, company hero, thesis chapter); insight ""Alexander's Inc.: Read the 8-K Before You Read the 10-Q""",No,Foto,Mantener,—,"1100 px de ancho: suficiente para tarjetas, justo para el hero a pantalla completa."
+images/AMRZ.webp,1600×848,"1,89",1176,"AMRZ: company picture (Companies, Companies I follow, company hero, thesis chapter)",Sí: 'AMRIZE Investment thesis',Portada con título,Necesita nueva imagen,Alta,Imagen de compañía con título incrustado: se repite con el nombre HTML en Companies y en el hero. Conservar como socialImage.
+images/BNZL.webp,1456×786,"1,85",85,"BNZL: company picture (Companies, Companies I follow, company hero, thesis chapter)",Marca en el camión (parte de la escena),Foto,Mantener,—,
+images/BSR.webp,600×332,"1,81",286,"HOM.U: company picture (Companies, Companies I follow, company hero, thesis chapter)",No,Foto,Optimizar (resolución),Alta,600×332 px: se ve blanda en el hero de la compañía. Hace falta un original más grande.
+images/CHE.webp,1456×750,"1,94",44,"CHE: company picture (Companies, Companies I follow, company hero, thesis chapter)",Sí: 'RESILIENT. ESSENTIAL. PROVEN.' + logo,Portada con lema,Necesita nueva imagen,Alta,Imagen de compañía con lema y logo incrustados.
+images/ERF.webp,1456×717,"2,03",64,"ERF: company picture (Companies, Companies I follow, company hero, thesis chapter)",Sí: logotipo Eurofins,Logotipo impreso,Necesita revisión editorial,Alta,Imagen de compañía basada en el logotipo: poco representativa del negocio.
+images/HAE.webp,1184×666,"1,78",461,"HAE: company picture (Companies, Companies I follow, company hero, thesis chapter)",No,Ilustración,Mantener,—,"Marcar imageKind: ""illustration""."
+images/MSA.webp,1972×1060,"1,86",55,"MSA: company picture (Companies, Companies I follow, company hero, thesis chapter)",No,Foto,Mantener,—,
+images/Mapped.webp,2100×1109,"1,89",604,"insight ""I Mapped the Materials Around 25 Texas Data Centers""",No,Foto aérea,Mantener,—,
+images/POOL.webp,3652×1972,"1,85",165,"POOL: company picture (Companies, Companies I follow, company hero, thesis chapter); POOL: company hero (override)",No,Foto,Mantener,—,
+images/RYN.webp,1199×606,"1,98",662,"RYN: company picture (Companies, Companies I follow, company hero, thesis chapter)",Sí: logotipo RAYONIER,Foto con logo,Reutilizar/crear versión limpia,Alta,Imagen de compañía; el logo queda cortado en las tarjetas 16:9 ('RAYONIE').
+images/TIC.webp,2848×1504,"1,89",538,"insight ""$TIC's €197 Million Ceiling, and the €375 Million Deal That Broke It""; insight ""TIC's Data Center Business, Region by Region""",Sí: 'TIC SOLUTIONS NYSE: TIC',Portada con título,Reutilizar/crear versión limpia,Media,La usan dos insights distintos (misma portada). Ya se recorta solo por la derecha (imageFocus left).
+images/VRE.webp,2902×1628,"1,78",162,"VRE: company picture (Companies, Companies I follow, company hero, thesis chapter)",No,Foto,Mantener,—,
+images/alx/alx8k.webp,1652×1150,"1,44",178,"ALX: chapter ""alexanders-inc-read-the-8-k-before""",Rótulos de tiendas (parte de la escena),Foto,Mantener,—,
+images/alx/alxQ2.webp,1696×2528,"0,67",1066,"ALX: chapter ""update-alexanders-alx-q2-2026""",No,"Foto vertical (0,67)",Necesita revisión editorial,Media,Vertical: en miniaturas 16:10 de la línea temporal se recorta mucho.
+images/alx/alxfy25.webp,2058×1150,"1,79",479,"ALX: chapter ""update-alexanders-alx-fy-2025-results""",No,Foto,Mantener,—,
+images/amrz/AmrizeQ3.webp,1731×909,"1,90",1487,"AMRZ: chapter ""i-expected-more-from-amrize-but-im""",Sí: 'Amrize Q3 Analysis',Portada con título,Reutilizar/crear versión limpia,Media,"1,5 MB."
+images/behindthescenes.webp,600×600,"1,00",303,Accounting Required #5; Accounting Required #4; Accounting Required #3; Accounting Required #2; Accounting Required #1,Sí: 'Accounting Required' (portada de la serie),Portada de serie,Optimizar (resolución),Media,600×600 px: en la columna de Accounting Required (~430 px) se queda justa en pantallas retina. Correcto que lleve título: es la portada de la serie.
+images/bqe.webp,864×454,"1,90",608,"BQE: company picture (Companies, Companies I follow, company hero, thesis chapter)",No,Foto,Optimizar (resolución),Alta,864×454 px: blanda en el hero de la compañía.
+images/bunzl/bunzlfy25.webp,,,,"BNZL: chapter ""update-bunzl-plc-bnzll-fy-2025-results""",—,—,Necesita nueva imagen,Media,EL ARCHIVO NO EXISTE: data.js lo enlaza pero no está en la carpeta images/bunzl/. Hoy se ve roto.
+images/bzu/BUZZI2.webp,1456×787,"1,85",77,"insight ""The Mississippi: Buzzi's Structural Dominance in American Cement""",No,Foto,Mantener,—,
+images/bzu/BZU.webp,1456×785,"1,85",191,"BZU: company picture (Companies, Companies I follow, company hero, thesis chapter)",No,Foto,Mantener,—,
+images/bzu/Buybacks.webp,4224×2314,"1,83",341,"BZU: chapter ""is-buzzis-buyback-real-capital-allocation""; insight ""Is Buzzi's buyback real capital allocation, or window dressing?""",Sí: tabla de datos,Gráfico de research,Mantener,—,Ya marcado como gráfico (imageFit contain).
+images/bzu/Terminalcement.webp,2848×1504,"1,89",902,"BZU: chapter ""buzzi-spa-bzumi-fy-2025-results""",No,Foto aérea,Mantener,—,
+images/bzu/barge.webp,4800×2608,"1,84",2132,"BZU: chapter ""the-mississippi-buzzis-structural""",No,Foto,Optimizar (peso),Media,"2,1 MB y 4800 px: más de lo necesario."
+images/bzu/hero-silo.webp,2400×1297,"1,85",209,"BZU: company hero (override); BZU: chapter ""buzzi-spa-bzumi-h1-2026-results""",No,Foto,Mantener,—,
+images/bzu/petcoke-loop.webp,2400×1339,"1,79",332,BZU: explore tab,Sí: anotaciones sobre el mapa,Gráfico de research,Mantener,—,Tratar como gráfico (imageFit contain) si se usa como portada.
+images/bzu/plant-dawn.webp,1456×787,"1,85",69,"BZU: chapter ""buzzi-spa-bzumi""",No,Foto,Mantener,—,
+images/bzu/quikrete-river.webp,3072×2048,"1,50",1709,"BZU: chapter ""buzzi-quikrete-and-the-mississippi""; insight ""What Happens When Buzzi's Biggest Customer Starts Making More of Its Own Cement?""",No,Foto,Optimizar (peso),Media,"1,7 MB."
+images/bzu/river-map.webp,2400×2030,"1,18",507,BZU: explore tab,Sí: mapa con rótulos,Gráfico de research (mapa),Mantener,—,Tratar como gráfico (imageFit contain).
+images/erf/erfQ1.webp,1244×1150,"1,08",82,"ERF: chapter ""update-eurofins-scientific-erf-q1""",Sí: logotipo Eurofins,Logotipo,Necesita revisión editorial,Media,
+images/erf/erfQ2.webp,2046×1150,"1,78",238,"ERF: chapter ""update-eurofins-scientific-erf-h1""",No,Foto,Mantener,—,
+images/erf/erfQ3.webp,1672×941,"1,78",117,"ERF: chapter ""eurofins-still-interesting-at-81""",Sí: '9M 2026 Trading Update' (diapositiva),Diapositiva de la compañía,Necesita revisión editorial,Media,Parece material de la propia Eurofins: confirmar uso y crédito.
+images/erf/erffy25.webp,2848×1504,"1,89",955,"ERF: chapter ""update-eurofins-scientific-erf-fy""",No,Foto,Mantener,—,
+images/erf/erflims.webp,1982×1150,"1,72",210,"insight ""Eurofins: What 10,000 Bad Reviews Tell Us About the IT Rollout""",No,Foto,Mantener,—,
+images/frp/FRPH.webp,1456×505,"2,88",121,"FRPH: chapter ""lets-talk-about-frp-holdings""",No,Composición foto + boceto,Necesita revisión editorial,Media,"Proporción 2,88: muy panorámica, se recorta en tarjetas 16:9."
+images/frp/FRPHQ1.webp,2010×1498,"1,34",98,"FRPH: chapter ""update-frp-holdings-inc-frph-q1-2026""",Sí: logotipo FRP,Logotipo,Necesita revisión editorial,Media,
+images/frp/FRPHQ2.webp,3360×1790,"1,88",522,"FRPH: chapter ""update-frp-holdings-inc-frph-q2-2026""",No,Foto aérea,Mantener,—,
+images/frp/FRPHQ3.webp,1672×941,"1,78",1491,"FRPH: chapter ""frp-holdings-q3-its-not-just-about""",Sí: 'Q3 Analysis Colubeat' + marca FRP,Portada con título,Reutilizar/crear versión limpia,Media,"1,5 MB."
+images/frp/FRPHfy25.webp,3636×1942,"1,87",357,"FRPH: chapter ""update-frp-holdings-inc-frph-fy-2025""",Sí: marca FRP,Foto con marca,Reutilizar/crear versión limpia,Media,
+images/frp/FRPHportada.webp,1200×630,"1,90",989,"FRPH: company picture (Companies, Companies I follow, company hero, thesis chapter)",Sí: 'FRP Holdings',Portada con título,Reutilizar/crear versión limpia,Alta,Imagen de compañía: se repite con el nombre en Companies y en el hero.
+images/home-hero.webp,3200×1312,"2,44",44,homeHero (no longer shown),Logo Colubeat,Imagen antigua del hero,Mantener (sin uso),Media,Ya no se muestra; no borrar.
+images/insights/kentucky-owl.webp,1672×941,"1,78",295,"insight ""The $486 Barrel of Bourbon""",No,Foto,Mantener,—,Hero de la Home (cinematic).
+images/pool/PoolQ1.webp,1700×949,"1,79",1544,"POOL: chapter ""update-pool-corporation-pool-q1-2026""",Sí: 'First Quarter 2026 Earnings Presentation' + POOLCORP,Diapositiva de la compañía,Necesita revisión editorial,Media,"Material de Pool Corp: confirmar uso y crédito. 1,5 MB."
+images/pool/PoolQ2.webp,2140×1204,"1,78",2204,"POOL: chapter ""update-pool-corporation-pool-q2-2026""",Sí: 'Second Quarter 2026 Earnings Presentation' + POOLCORP,Diapositiva de la compañía,Necesita revisión editorial,Media,"2,2 MB."
+images/pool/PoolQ3.webp,1733×907,"1,91",1606,"POOL: chapter ""pool-it-didnt-need-a-great-quarter""",Sí: 'Update Q3 2026' + logo,Portada con título,Reutilizar/crear versión limpia,Media,"1,6 MB."
+images/pool/Poolfy25.webp,2848×1504,"1,89",556,"POOL: chapter ""update-pool-corporation-pool-fy-2025""",Sí: 'POOLCORP FY2025',Portada con título,Reutilizar/crear versión limpia,Media,
+images/ryn/RYNQ2.webp,2334×1235,"1,89",108,"RYN: chapter ""update-rayonier-inc-ryn-q2-2026-results""",Sí: logotipo RAYONIER,Foto con logo,Reutilizar/crear versión limpia,Media,
+images/ryn/RYNQ32026.webp,1672×941,"1,78",1752,"RYN: chapter ""rayonier-q3-more-land-sales-more""",Sí: 'Rayonier Q3 — More Land Sales…',Portada con título,Reutilizar/crear versión limpia,Media,"1,7 MB."
+images/ryn/RYNtalk.webp,3298×1854,"1,78",615,"RYN: chapter ""lets-talk-about-rayonier""",Sí: '~$31 private-market NAV / $18',Portada analítica,Necesita revisión editorial,Media,Las cifras son información: tratar como gráfico (imageFit contain) o crear versión limpia.
+images/tic/TIC10K.webp,2848×1504,"1,89",229,"insight ""The Hidden Details in TIC 10-K/A Filing""",Texto del documento (parte de la imagen),Ilustración,Mantener,—,Marcar imageKind si es una recreación.
+images/tic/TICDC.webp,1672×941,"1,78",1301,"TIC: chapter ""tics-data-center-business-region""",Sí: mapa con cifras,Gráfico de research,Mantener,—,"Marcar imageFit: ""contain"": hoy se recorta en la miniatura de la línea temporal."
+images/tic/TICQ1.webp,2848×1504,"1,89",610,"TIC: company picture (Companies, Companies I follow, company hero, thesis chapter); TIC: chapter ""update-tic-solutions-tic-q1-2026""",Sí: 'TIC SOLUTIONS NYSE: TIC',Portada con título,Reutilizar/crear versión limpia,Alta,"Imagen de compañía de TIC: aparece en Companies, Home y hero con el nombre duplicado."
+images/tic/TICQ2.webp,2848×1504,"1,89",110,"TIC: chapter ""update-tic-solutions-tic-q2-2026""",Sí: logotipo TiC,Portada con logo,Reutilizar/crear versión limpia,Media,
+images/tic/TICQ326.webp,1672×941,"1,78",1408,"TIC: chapter ""update-tic""",Sí: 'TIC Solutions Q3 2026 Results Analysis',Portada con título,Reutilizar/crear versión limpia,Media,"1,4 MB."
+images/tic/TICfy25.webp,2848×1504,"1,89",491,"TIC: chapter ""update-tic-solutions-tic-fy-2025""; Discover Colubeat card (how-fast-can-tic-really-grow)",No,Foto,Mantener,—,También en Discover Colubeat.
+images/tic/TICgeo.webp,2848×1504,"1,89",538,"insight ""GEO Agent: The Part of TIC Solutions Nobody Is Pricing""",Sí: 'GEO AGENT',Portada con título,Reutilizar/crear versión limpia,Media,Carga correctamente (no estaba rota: ver informe).
+images/tic/TICgrow.webp,2400×1600,"1,50",126,"insight ""How fast can TIC really grow?""",Sí: gráfico,Gráfico de research,Mantener,—,Ya marcado como gráfico.
+images/tic/TICpres.webp,2720×922,"2,95",115,"TIC: chapter ""tics-new-31885-framework-growth-over""",Sí: cifras 3 / 18 / 85,Gráfico de research,Mantener,—,"Marcar imageFit: ""contain"" (proporción 2,95: hoy se recorta)."
+images/uslm/uslm.webp,2752×1536,"1,79",1587,"USLM: company picture (Companies, Companies I follow, company hero, thesis chapter)",Rótulo en el silo (parte de la escena),Foto,Mantener,—,"1,6 MB."
+images/uslm/uslmdc.webp,2058×1150,"1,79",443,"insight ""Lime, Data Centers, and Steel: Tracing How the AI Build-Out Reaches U.S. Lime & Minerals""",Sí: notas y rótulos,Ilustración/collage,Necesita revisión editorial,Media,
+images/vre/vresold.webp,2046×1076,"1,90",144,"VRE: chapter ""thesis-closed-vre-acquired-at-1900""",Sí: 'VERIS RESIDENTIAL SOLD',Portada con título,Mantener,—,Portada de cierre: el sello forma parte del mensaje.

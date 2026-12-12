@@ -723,6 +723,18 @@ const watchlist = [
   },
 ];
 
+/* ═══ INSIGHTS (homepage archive tab + insights.html) ═══
+   Fields every insight already has: title, tag, date, excerpt, url, image, relatedTicker.
+   Optional fields, ready for the next phases (nothing on the site uses them yet, except featured):
+     category  → "company"  = Company Insights: research tied to one or more companies I follow
+                 "business" = Business Stories (working name): a business, industry or situation
+                              worth knowing about, with or without a thesis behind it
+                 Leave it out until you've decided: older pieces stay unclassified on purpose.
+     relatedTicker → one or more tickers, "BZU, AMRZ". Optional: a Business Story may name
+                     companies I don't cover, or none at all
+     sector    → optional, when the piece is about an industry rather than a company
+     access    → "free" or "paid", when you want it shown
+     featured  → true puts it first on the Insights page (only one at a time) */
 const insights = [
   {
     title: "How fast can TIC really grow?",
@@ -2312,6 +2324,40 @@ const relatesTo = (item, ticker) =>
     .split(",")
     .map((s) => s.trim())
     .includes(ticker);
+
+/* ── EDITORIAL CATEGORIES (prepared for the Insights redesign; not shown yet) ── */
+const INSIGHT_CATEGORIES = { company: "Company Insights", business: "Business Stories" };
+// the category given in data.js, or null when it hasn't been decided: nothing is guessed
+const insightCategory = (i) => (INSIGHT_CATEGORIES[i.category] ? i.category : null);
+// every ticker an insight names, in the catalogue or not
+const relatedTickers = (i) => String(i.relatedTicker || "").split(",").map((s) => s.trim()).filter(Boolean);
+
+/* ── ONE CATALOGUE OF PUBLICATIONS ──
+   Every published piece in a single shape, built from the lists above, so the homepage hero,
+   latest research, Insights, company pages and the archive can all read from one place later
+   instead of each repeating the same data. Not used by the pages yet.
+     id        → stable: the Substack slug (…/p/<slug>)
+     kind      → "thesis", "update", "insight", "accounting", "notebook"
+     date      → the article's own publication date (not a company's last activity)
+     companies → tickers it relates to (may be empty)
+     featured  → only when chosen by hand in data.js */
+const publicationId = (url) => (String(url || "").match(/\/p\/([^/?#]+)/) || [])[1] || String(url || "");
+function allPublications() {
+  const out = [];
+  const add = (kind, x) => out.push({
+    id: publicationId(x.url), kind, title: x.title, description: x.description || "", date: x.date,
+    category: x.category || null, companies: x.companies || [], sector: x.sector || null,
+    image: x.image || null, url: x.url, access: x.access || null, featured: !!x.featured,
+  });
+  publishedTheses.forEach((t) => {
+    add("thesis", { title: t.title || t.company, description: t.summary, date: t.datePublished, companies: [t.ticker], image: t.image, url: t.url, access: t.access });
+    (t.updates || []).forEach((u) => add("update", { title: u.label, description: u.excerpt, date: u.date, companies: [t.ticker], image: u.image, url: u.url, access: u.access }));
+  });
+  if (typeof insights !== "undefined") insights.forEach((i) => add("insight", { ...i, description: i.excerpt, companies: relatedTickers(i), category: insightCategory(i) }));
+  if (typeof behindTheNumber !== "undefined") behindTheNumber.forEach((b) => add("accounting", { ...b, description: b.excerpt }));
+  if (typeof notebook !== "undefined") notebook.forEach((n) => add("notebook", { ...n, description: n.subtitle }));
+  return out.filter((p) => p.url && p.date).sort((a, b) => new Date(b.date) - new Date(a.date));
+}
 
 /* ── RESEARCH DEPTH ──
    One source of truth for both the homepage card ("Updated ...") and the

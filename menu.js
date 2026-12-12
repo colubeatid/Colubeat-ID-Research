@@ -5,8 +5,8 @@
    their one-line descriptions, edit SECTIONS below. */
 (function () {
   const SECTIONS = [
-    { href: "index.html#companies", label: "Companies", line: "Every thesis, and every update after it.", match: /\/companies\/|company\.html/ },
-    { href: "index.html#insights", label: "Insights", line: "Shorter pieces on what I keep finding.", match: null },
+    { href: "companies.html", label: "Companies", line: "Every thesis, and every update after it.", match: /\/companies(\.html)?$|\/companies\/|company\.html/ },
+    { href: "insights.html", label: "Insights", line: "Research into businesses and the economics behind them.", match: /\/insights(\.html)?$/ },
     { href: "skin-in-the-game.html", label: "Skin in the game", line: "Where my money is among the companies I write about.", match: /skin-in-the-game/ },
     { href: "notebook.html", label: "Notebook", line: "How I research, and what I'm still figuring out.", match: /notebook/ },
     { href: "about.html", label: "About", line: "Who writes Colubeat, and why.", match: /about/ },

@@ -17,5 +17,22 @@
       "image/webp"
     ],
     "minimumCacheTTL": 2678400
-  }
+  },
+  "redirects": [
+    {
+      "source": "/portfolio",
+      "destination": "/skin-in-the-game",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/companies",
+      "destination": "/companies.html"
+    },
+    {
+      "source": "/insights",
+      "destination": "/insights.html"
+    }
+  ]
 }

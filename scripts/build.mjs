@@ -41,6 +41,8 @@ for (const f of fs.readdirSync(outDir)) if (f.endsWith(".html")) fs.unlinkSync(p
 
 const urls = [
   { loc: SITE_URL + "/", lastmod: null },
+  { loc: SITE_URL + "/companies", lastmod: null },
+  { loc: SITE_URL + "/insights", lastmod: null },
   { loc: SITE_URL + "/about", lastmod: null },
   { loc: SITE_URL + "/notebook", lastmod: null },
   { loc: SITE_URL + "/skin-in-the-game", lastmod: null },
@@ -173,6 +175,14 @@ prerender("index.html", `
     <ul>${acc.map((b) => `<li><a href="${esc(b.url)}">#${esc(b.issue)} ${esc(b.title)}</a> (${fmtD(b.date)}). ${esc(b.excerpt)}</li>`).join("")}</ul>
     <p><a href="${SITE_URL}/skin-in-the-game">Skin in the game</a> · <a href="${SITE_URL}/notebook">Notebook</a> · <a href="${SITE_URL}/about">About</a></p>`);
 
+prerender("companies.html", `
+    <h2>Companies I research</h2>
+    <ul>${theses.map((t) => `<li><a href="${coUrl(t)}">${esc(t.company)} (${esc(t.ticker)})</a>: ${esc(t.sector)}, ${esc(t.geo)}, coverage ${esc(t.status)}. ${esc(t.cardDescription || t.summary)}</li>`).join("")}</ul>`);
+
+prerender("insights.html", `
+    <h2>Insights</h2>
+    <ul>${ins.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a> (${fmtD(i.date)}). ${esc(i.excerpt)}</li>`).join("")}</ul>`);
+
 const snap = [...portfolio].filter((s) => s.asOf).sort((a, b) => new Date(b.asOf) - new Date(a.asOf))[0];
 if (snap) {
   const tiers = ["biggest", "solid", "small"].map((k) => {
@@ -199,7 +209,9 @@ const llms = `# Colubeat Investment Desk
 
 ## Pages
 
-- [Home and research archive](${SITE_URL}/): every company, insight and Accounting Required issue
+- [Home](${SITE_URL}/): the latest research, three places to start, and the full archive
+- [Companies](${SITE_URL}/companies): every company with a thesis on Colubeat, with status, sector and region
+- [Insights](${SITE_URL}/insights): research into businesses and the economics behind them
 - [Skin in the game](${SITE_URL}/skin-in-the-game): which of the companies covered I own, by size range, updated every quarter
 - [Notebook](${SITE_URL}/notebook): notes on how I research and think about investing
 - [About](${SITE_URL}/about): who writes Colubeat and how the research works
@@ -218,4 +230,4 @@ ${acc.map((b) => `- [#${b.issue} ${b.title}](${b.url}): ${fmtD(b.date)}`).join("
 ${notes.length ? `\n## Notebook\n\n${notes.map((n) => `- [${n.title}](${n.url}): ${fmtD(n.date)}`).join("\n")}\n` : ""}`;
 fs.writeFileSync(path.join(root, "llms.txt"), llms);
 
-console.log(`Built ${urls.length - PAGES} company pages, sitemap.xml, llms.txt and plain-text versions of 3 pages`);
+console.log(`Built ${urls.length - PAGES} company pages, sitemap.xml, llms.txt and plain-text versions of 5 pages`);

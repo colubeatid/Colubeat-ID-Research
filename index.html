@@ -1606,8 +1606,8 @@
   <header class="nav">
     <div class="wrap">
       <nav class="nav-links" aria-label="Sections">
-        <a href="#archive" data-tab-link="published">Companies</a>
-        <a href="#archive" data-tab-link="insights" class="nl-ins">Insights</a>
+        <a href="companies.html">Companies</a>
+        <a href="insights.html" class="nl-ins">Insights</a>
         <a href="skin-in-the-game.html">Skin in the game</a>
         <a href="notebook.html" class="nl-nb">Notebook</a>
         <a href="about.html" class="nl-about">About</a>
@@ -1734,8 +1734,8 @@
         <div>
           <h3>Read</h3>
           <a href="https://colubeatid.substack.com/" target="_blank" rel="noopener">Substack</a>
-          <a href="#archive" data-tab-link="published">Companies</a>
-          <a href="#archive" data-tab-link="insights">Insights</a>
+          <a href="companies.html">Companies</a>
+          <a href="insights.html">Insights</a>
           <a href="#archive" data-tab-link="btn">Accounting Required</a>
           <a href="skin-in-the-game.html">Skin in the game</a>
           <a href="notebook.html">Notebook</a>
@@ -1752,31 +1752,17 @@
   </footer>
 
   <script src="data.js"></script>
+  <script src="research.js"></script>
   <script src="menu.js" defer></script>
   <script>
     const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const aj = (o) => esc(JSON.stringify(o));
     const shortDate = (d) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric" });
-    let activeTab = "published", sectorFilter = "All", geoFilter = "All", statusFilter = "All";
+    let activeTab = "published";
 
-    /* ── ANALYTICS ──
-       Delegated tracker. Fires window.gtag / window.plausible / dataLayer if present,
-       otherwise no-ops silently. */
-    function track(event, props) {
-      try {
-        if (typeof window.gtag === "function") window.gtag("event", event, props || {});
-        else if (typeof window.plausible === "function") window.plausible(event, { props: props || {} });
-        else if (window.dataLayer) window.dataLayer.push(Object.assign({ event: event }, props || {}));
-      } catch (e) { /* analytics must never break the page */ }
-    }
-    document.addEventListener("click", (e) => {
-      const el = e.target.closest("[data-analytics]");
-      if (!el) return;
-      let props = {};
-      try { props = JSON.parse(el.dataset.analyticsProps || "{}"); } catch (err) { }
-      track(el.dataset.analytics, props);
-    });
+    // shared with companies.html and insights.html: catalogue, feeds, analytics, reveal (research.js)
+    const R = ColubeatResearch;
 
     /* ── HERO ── */
     function renderHero() {
@@ -1857,109 +1843,16 @@
       activeTab = id;
       renderTabs();
       TABS.forEach((t) => (document.getElementById("panel-" + t.id).hidden = t.id !== id));
-      document.querySelectorAll("[data-tab-link]").forEach((a) => a.setAttribute("aria-current", a.dataset.tabLink === id ? "true" : "false"));
-      revealNow();
+      R.revealNow();
     }
     document.addEventListener("click", (e) => {
       const tab = e.target.closest("[data-tab]");
       if (tab) switchTab(tab.dataset.tab);
       const link = e.target.closest("[data-tab-link]");
       if (link) switchTab(link.dataset.tabLink);
-      const f = e.target.closest("[data-filter]");
-      if (f) {
-        const [k, v] = f.dataset.filter.split(":");
-        if (k === "status") statusFilter = v;
-        if (k === "sector") sectorFilter = v;
-        if (k === "geo") geoFilter = v;
-        renderFilters();
-        renderPublished();
-      }
     });
 
-    /* ── ARCHIVE: filters (only sectors / geos that actually have companies) ── */
-    function renderFilters() {
-      const used = (key, list) => list.filter((v) => v === "All" || publishedTheses.some((t) => t[key] === v));
-      const group = (label, key, values, current, names) => `<div class="fg"><span class="fg-l">${label}</span>${values.map((v) => `<button class="chip" data-filter="${key}:${esc(v)}" aria-pressed="${current === v}">${esc(names ? names[v] : v)}</button>`).join("")}</div>`;
-      document.getElementById("filters").innerHTML =
-        group("Status", "status", STATUSES, statusFilter, STATUS_LABELS) +
-        group("Sector", "sector", used("sector", SECTORS), sectorFilter) +
-        group("Region", "geo", used("geo", GEOS), geoFilter);
-    }
-
-    /* ── ARCHIVE: company covers ── */
-    function renderPublished() {
-      const list = publishedTheses
-        .filter((t) => (statusFilter === "All" || t.status === statusFilter) && (sectorFilter === "All" || t.sector === sectorFilter) && (geoFilter === "All" || t.geo === geoFilter))
-        .sort((a, b) => new Date(lastActivity(b)) - new Date(lastActivity(a)));
-      const box = document.getElementById("published");
-      if (!list.length) { box.innerHTML = `<p class="empty">No companies match these filters.</p>`; return; }
-      box.innerHTML = `<div class="grid">${list.map((t) => {
-        const p = t.position;
-        const showPos = posVisible(t) && p.status !== "no_position";
-        const count = publicationCount(t);
-        const props = { ticker: t.ticker, company_slug: t.ticker, position_status: posVisible(t) ? p.status : "private", publication_count: count };
-        return `<article class="rv">
-          <a class="cover ${t.status === "closed" ? "closed" : ""}" href="${companyUrl(t)}"
-             data-analytics="company_research_card_click" data-analytics-props="${aj(props)}">
-            <span class="cover-media">
-              ${t.image ? `<img ${imgAttrs(t.image, "(max-width: 760px) 100vw, (max-width: 980px) 50vw, 380px", 1200)} alt="${esc(t.company)}" loading="lazy" decoding="async" data-rm>` : ""}
-              ${showPos ? `<span class="cover-pos">${posBadge(p)}</span>` : ""}
-            </span>
-            <span class="cover-head">
-              <span class="cover-tk">${isNew(t) ? '<span class="new">New</span>' : ""}${t.ticker}</span>
-              <span class="status s-${t.status}"><i aria-hidden="true"></i>${STATUS_LABELS[t.status] || t.status}</span>
-            </span>
-            <span class="cover-name">${esc(t.company)}</span>
-            <span class="cover-desc">${esc(t.cardDescription ?? t.summary)}</span>
-            <span class="cover-foot">
-              <span class="cover-meta"><span>${esc(t.sector)} · ${esc(t.geo)}</span><span>Updated ${shortDate(lastActivity(t))}</span></span>
-              <span class="more">${publicationCta(count)} <i aria-hidden="true">→</i></span>
-            </span>
-          </a>
-        </article>`;
-      }).join("")}</div>`;
-      revealNow();
-    }
-
-    /* ── ARCHIVE: insights and Accounting Required (feature + rows) ── */
-    function renderFeed(panelId, items, opts) {
-      const box = document.getElementById(panelId);
-      if (!items.length) { box.innerHTML = `<p class="empty">Nothing here yet.</p>`; return; }
-      const sorted = [...items].sort((a, b) => new Date(b.date) - new Date(a.date));
-      const [f, ...rest] = sorted;
-      const tag = (i) => (opts.issue ? `#${i.issue} · ` : "") + (i.tag || "");
-      const recent = (d) => (new Date() - new Date(d)) / 864e5 <= NEW_DAYS;
-      box.innerHTML = `
-        ${opts.intro ? `<p class="feed-intro">${esc(opts.intro)}</p>` : ""}
-        <a class="feat rv${opts.square ? " sq" : ""}" href="${esc(f.url)}" target="_blank" rel="noopener" data-analytics="${opts.event}" data-analytics-props="${aj({ article_slug: f.url, position: 1 })}">
-          ${f.image ? `<span class="feat-media"><img ${imgAttrs(f.image, "(max-width: 760px) 100vw, 620px", 1600)} alt="" loading="lazy" decoding="async"></span>` : ""}
-          <div>
-            <p class="eyebrow">${recent(f.date) ? '<span class="new">New</span>' : ""}${esc(tag(f))} · ${fmt(f.date)}</p>
-            <h3 class="feat-title display">${esc(f.title)}</h3>
-            <p class="feat-ex">${esc(f.excerpt)}</p>
-            <span class="more">Read on Substack <i aria-hidden="true">→</i></span>
-          </div>
-        </a>
-        ${rest.map((i, k) => `
-        <a class="row rv${opts.square ? " sq" : ""}" href="${esc(i.url)}" target="_blank" rel="noopener" data-analytics="${opts.event}" data-analytics-props="${aj({ article_slug: i.url, position: k + 2 })}">
-          <span class="row-date">${fmt(i.date)}</span>
-          <div>
-            <span class="row-tag">${esc(tag(i))}</span>
-            <h3 class="row-title">${esc(i.title)}</h3>
-            <p class="row-ex">${esc(i.excerpt)}</p>
-          </div>
-          ${i.image ? `<span class="row-media"><img ${imgAttrs(i.image, "180px", 480)} alt="" loading="lazy" decoding="async"></span>` : "<span></span>"}
-        </a>`).join("")}`;
-    }
-
-    /* ── reveal + hero parallax ── */
-    let io = null;
-    function revealNow() {
-      const els = document.querySelectorAll(".rv:not(.in)");
-      if (REDUCED || !("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
-      io = io || new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -6% 0px" });
-      els.forEach((e) => io.observe(e));
-    }
+    /* ── hero parallax ── */
     const heroMedia = document.getElementById("heroMedia");
     addEventListener("scroll", () => {
       if (REDUCED) return;
@@ -1967,33 +1860,24 @@
       if (y < innerHeight) heroMedia.style.transform = `translate3d(0,${y * 0.25}px,0)`;
     }, { passive: true });
 
-    // cursor spotlight
-    if (matchMedia("(hover: hover)").matches && !REDUCED) {
-      document.addEventListener("pointermove", (e) => {
-        const c = e.target.closest(".start-card, .cover, .latest");
-        if (!c) return;
-        const r = c.getBoundingClientRect();
-        c.style.setProperty("--mx", e.clientX - r.left + 18 + "px");
-        c.style.setProperty("--my", e.clientY - r.top + 18 + "px");
-      }, { passive: true });
-    }
-
     renderHero();
     renderStartHere();
     renderLatest();
     renderTabs();
-    renderFilters();
-    renderPublished();
-    renderFeed("panel-insights", insights, { event: "home_insight_click" });
+    R.catalog(document.getElementById("filters"), document.getElementById("published"));
+    R.feed(document.getElementById("panel-insights"), insights, { event: "home_insight_click" });
     // Accounting Required left the top menu: point Insights readers to it
     document.getElementById("panel-insights").insertAdjacentHTML("beforeend",
       `<p class="feed-intro" style="margin:40px 0 0">Also on Colubeat: <a href="#archive" data-tab-link="btn" style="color:var(--text);border-bottom:1px solid var(--ember)">Accounting Required</a>, a series that explains one number from the financial statements at a time.</p>`);
-    renderFeed("panel-btn", behindTheNumber, { event: "home_btn_click", issue: true, square: true, intro: "An educational series. Each issue picks one number from the financial statements and uses a real company to show what it actually means." });
-    revealNow();
+    R.feed(document.getElementById("panel-btn"), behindTheNumber, { event: "home_btn_click", issue: true, square: true, intro: "An educational series. Each issue picks one number from the financial statements and uses a real company to show what it actually means." });
+    R.revealNow();
 
-    /* links from other pages and from the menu: index.html#insights opens that tab of the archive */
-    const HASH_TABS = { "#companies": "published", "#insights": "insights", "#accounting": "btn" };
+    /* old links: Companies and Insights now have their own pages; Accounting Required stays here.
+       index.html#companies and #insights (shared before December 2026) still land in the right place */
+    const MOVED = { "#companies": "companies.html", "#insights": "insights.html" };
+    const HASH_TABS = { "#accounting": "btn" };
     function openFromHash() {
+      if (MOVED[location.hash]) { location.replace(MOVED[location.hash]); return; }
       const tab = HASH_TABS[location.hash];
       if (!tab) return;
       switchTab(tab);

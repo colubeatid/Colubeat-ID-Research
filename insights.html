@@ -1597,44 +1597,528 @@
       border-bottom-color: var(--ember)
     }
 
-    .page-head {
-      padding-top: 72px
+    /* ══ INSIGHTS — an independent journal ══
+       Compact masthead → filters on a fine rule → a lead story with two pieces beside it →
+       the archive in three columns. Nothing in boxes: pictures, type and thin lines only. */
+    .ins-feat[hidden],
+    .ins-explore[hidden] {
+      display: none
     }
 
-    .page-head h1 {
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap
+    }
+
+    .ins-head {
+      padding-top: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px 48px;
+      flex-wrap: wrap
+    }
+
+    .ins-head h1 {
       font-family: var(--serif);
       font-weight: 300;
-      font-size: clamp(40px, 4.6vw, 60px);
-      line-height: 1.02;
+      font-size: clamp(42px, 4vw, 52px);
+      line-height: 1;
       letter-spacing: .02em
     }
 
-    .page-head p {
-      max-width: 36em;
-      margin-top: 14px;
-      font-size: 18px;
-      color: var(--text-2)
+    .ins-head p {
+      margin-top: 12px;
+      font-size: 17px;
+      color: var(--text-2);
+      max-width: 36em
     }
 
-    .page-head .count {
-      margin-top: 10px;
+    /* search: one quiet line, like a field in a printed form */
+    .ins-search {
+      position: relative;
+      width: min(100%, 300px)
+    }
+
+    .ins-search input {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      letter-spacing: .02em;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line-strong);
+      border-radius: 0;
+      padding: 10px 28px 10px 26px;
+      transition: border-color .25s
+    }
+
+    .ins-search input::placeholder {
+      color: var(--muted)
+    }
+
+    .ins-search input:focus {
+      outline: none;
+      border-bottom-color: var(--ember)
+    }
+
+    .ins-search input::-webkit-search-cancel-button {
+      display: none
+    }
+
+    .ins-search svg {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      translate: 0 -50%;
+      color: var(--muted)
+    }
+
+    .ins-search .clear {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      translate: 0 -50%;
+      width: 28px;
+      height: 28px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1
+    }
+
+    .ins-search .clear:hover {
+      color: var(--text)
+    }
+
+    /* the rule that ties the masthead to the pieces; the filters sit on it */
+    .ins-bar {
+      margin-top: 26px;
+      border-top: 1px solid transparent;
+      border-image: linear-gradient(90deg, var(--ember) 0 72px, var(--line-strong) 72px, var(--line) 70%, transparent) 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 24px;
+      flex-wrap: wrap
+    }
+
+    .ins-filters {
+      display: flex;
+      gap: 26px;
+      flex-wrap: wrap
+    }
+
+    .ins-filters button {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 14px 0 12px;
+      border-bottom: 1px solid transparent;
+      transition: color .2s, border-color .2s
+    }
+
+    .ins-filters button sup {
+      font-size: 10px;
+      margin-left: 5px;
+      font-weight: 500
+    }
+
+    .ins-filters button:hover {
+      color: var(--text)
+    }
+
+    .ins-filters button[aria-pressed="true"] {
+      color: var(--text);
+      border-bottom-color: var(--ember)
+    }
+
+    .ins-count {
       font-size: 13px;
       color: var(--muted)
     }
 
-    .page-body {
-      padding-top: 44px;
-      padding-bottom: 90px
+    /* ── a piece: the whole thing opens through the link on its title (no nested links) ── */
+    .ip {
+      position: relative;
+      display: flex;
+      flex-direction: column
+    }
+
+    .ip-media {
+      display: block;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: 2px;
+      background: var(--surface)
+    }
+
+    .ip-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter .3s ease, transform .35s ease
+    }
+
+    /* old covers with words on their left: crop from the right so the words stay */
+    .ip-media.left img {
+      object-position: left center
+    }
+
+    /* charts, tables, covers with words: whole, on a quiet mount, never cropped */
+    .ip-media.fit {
+      background: #1c1511
+    }
+
+    .ip-media.fit img {
+      object-fit: contain
+    }
+
+    .ip:hover .ip-media img {
+      filter: brightness(1.06)
+    }
+
+    /* photographs only: charts and tables never move */
+    .ip:hover .ip-media:not(.fit) img {
+      transform: scale(1.03)
+    }
+
+    .ip-meta {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .ip-meta span:not(:last-child)::after {
+      content: "·";
+      margin: 0 9px
+    }
+
+    .ip-meta .k {
+      color: var(--ember)
+    }
+
+    .ip-title {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(23px, 2vw, 26px);
+      line-height: 1.1;
+      letter-spacing: .015em;
+      margin-top: 10px;
+      transition: color .3s ease
+    }
+
+    .ip-title a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1
+    }
+
+    .ip-title a:focus-visible {
+      outline: none
+    }
+
+    .ip:has(.ip-title a:focus-visible) {
+      outline: 2px solid var(--ember);
+      outline-offset: 6px
+    }
+
+    .ip:hover .ip-title {
+      color: var(--ember)
+    }
+
+    .ip-ex {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-2);
+      margin-top: 10px;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden
+    }
+
+    .ip .more {
+      margin-top: 16px
+    }
+
+    /* ── FEATURED: the lead story, two pieces beside it ── */
+    .ins-feat {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+      gap: 0 clamp(32px, 4vw, 56px)
+    }
+
+    /* panoramic: the aisle of barrels keeps its depth, the headline stays in the first screen */
+    .ins-feat .lead .ip-media {
+      aspect-ratio: 2 / 1
+    }
+
+    .ins-feat .lead .ip-meta {
+      margin-top: 16px
+    }
+
+    .ins-feat .lead .ip-title {
+      font-size: clamp(34px, 3.3vw, 44px);
+      line-height: 1.03;
+      margin-top: 8px;
+      text-wrap: balance
+    }
+
+    .ins-feat .lead .ip-ex {
+      font-size: 17px;
+      line-height: 1.55;
+      margin-top: 10px;
+      max-width: 60ch;
+      -webkit-line-clamp: unset
+    }
+
+    .ins-side {
+      border-left: 1px solid var(--line);
+      padding-left: clamp(32px, 4vw, 56px);
+      display: flex;
+      flex-direction: column
+    }
+
+    .ins-side .ip+.ip {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line)
+    }
+
+    .ins-side .ip+.ip .ip-media {
+      /* the line, not the picture, starts the second piece */
+      margin-top: 0
+    }
+
+    .ins-side .ip-ex {
+      -webkit-line-clamp: 2
+    }
+
+    /* photographs beside the lead are a little shorter; charts keep 16:10 so they stay legible */
+    .ins-side .ip-media:not(.fit) {
+      aspect-ratio: 2 / 1
+    }
+
+    .ins-side .ip-meta {
+      margin-top: 12px
+    }
+
+    .ins-side .ip-title {
+      margin-top: 6px
+    }
+
+    /* ── EXPLORE: the archive ── */
+    .ins-explore {
+      margin-top: 80px
+    }
+
+    .ins-explore.alone {
+      margin-top: 34px
+    }
+
+    .ins-explore h2 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding-bottom: 14px;
+      margin-bottom: 34px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .ins-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 44px clamp(28px, 3vw, 44px);
+      align-items: start
+    }
+
+    .ins-empty {
+      padding: 40px 0 10px;
+      color: var(--text-2)
+    }
+
+    .ins-empty button {
+      margin-left: 10px;
+      color: var(--text);
+      border-bottom: 1px solid var(--ember);
+      padding: 2px 0
+    }
+
+    .ins-also {
+      margin-top: 72px;
+      font-size: 15px;
+      color: var(--muted)
+    }
+
+    .ins-also a {
+      color: var(--text);
+      border-bottom: 1px solid var(--ember)
+    }
+
+    /* ── subscribe: one line, one button ── */
+    .ins-subs {
+      margin-top: 56px;
+      padding: 40px 0 96px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px 48px;
+      flex-wrap: wrap
+    }
+
+    .ins-subs h2 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(26px, 2.4vw, 32px);
+      line-height: 1.1;
+      letter-spacing: .02em
+    }
+
+    .ins-subs p {
+      margin-top: 8px;
+      font-size: 15px;
+      color: var(--text-2)
+    }
+
+    @media (max-width: 1100px) {
+      .ins-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    /* tablets: the lead story keeps the full width, the two pieces sit side by side under it */
+    @media (max-width: 980px) {
+      .ins-feat {
+        grid-template-columns: 1fr
+      }
+
+      .ins-side {
+        border-left: 0;
+        padding-left: 0;
+        margin-top: 44px;
+        padding-top: 32px;
+        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 32px
+      }
+
+      .ins-side .ip+.ip {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0
+      }
     }
 
     @media (max-width: 760px) {
-      .page-head {
-        padding-top: 48px
+      .ins-head {
+        padding-top: 34px
       }
 
-      .page-body {
-        padding-top: 34px;
+      .ins-head h1 {
+        font-size: 40px
+      }
+
+      .ins-head p {
+        font-size: 16px;
+        margin-top: 8px
+      }
+
+      .ins-search {
+        width: 100%
+      }
+
+      .ins-bar {
+        margin-top: 18px
+      }
+
+      .ins-filters {
+        gap: 0 18px
+      }
+
+      .ins-filters button {
+        white-space: nowrap;
+        padding: 12px 0 10px
+      }
+
+      .ins-count {
+        display: none
+      }
+
+      .ins-feat {
+        margin-top: 22px
+      }
+
+      .ins-feat .lead .ip-media {
+        aspect-ratio: 3 / 2;
+        margin: 0 calc(-1 * var(--gutter));
+        border-radius: 0
+      }
+
+      .ins-feat .lead .ip-title {
+        font-size: 32px
+      }
+
+      .ins-feat .lead .ip-ex {
+        font-size: 16px
+      }
+
+      .ins-side {
+        grid-template-columns: 1fr;
+        margin-top: 36px;
+        padding-top: 28px
+      }
+
+      .ins-side .ip+.ip {
+        margin-top: 28px;
+        padding-top: 28px;
+        border-top: 1px solid var(--line)
+      }
+
+      .ip-meta {
+        font-size: 11px;
+        letter-spacing: .08em
+      }
+
+      .ins-explore {
+        margin-top: 60px
+      }
+
+      .ins-grid {
+        grid-template-columns: 1fr;
+        gap: 44px
+      }
+
+      .ins-subs {
         padding-bottom: 68px
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .ip-media img,
+      .ip-title {
+        transition: none
+      }
+
+      .ip:hover .ip-media:not(.fit) img {
+        transform: none
       }
     }
   </style>
@@ -1661,16 +2145,48 @@
   </header>
 
   <main>
-    <!-- ✎ the heading and the line under it are provisional -->
-    <header class="page-head wrap">
-      <h1>Insights</h1>
-      <p>Research into businesses and the economics behind them.</p>
-    </header>
+    <div class="wrap">
+      <!-- ✎ the line under the heading is provisional -->
+      <header class="ins-head">
+        <div>
+          <h1>Insights</h1>
+          <p>Research into businesses and the economics behind them.</p>
+        </div>
+        <form class="ins-search" role="search" onsubmit="return false">
+          <label class="sr-only" for="q">Search insights</label>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Search insights" autocomplete="off">
+          <button type="button" class="clear" id="qClear" aria-label="Clear search" hidden>×</button>
+        </form>
+      </header>
 
-    <section class="page-body wrap" aria-label="Insights">
-      <div id="feed"></div>
-      <p class="feed-intro" style="margin:40px 0 0">Also on Colubeat: <a href="index.html#accounting" style="color:var(--text);border-bottom:1px solid var(--ember)">Accounting Required</a>, a series that explains one number from the financial statements at a time.</p>
-    </section>
+      <div class="ins-bar">
+        <div class="ins-filters" id="filters" aria-label="Filter by category"></div>
+        <p class="ins-count" id="count" aria-live="polite"></p>
+      </div>
+
+      <section class="ins-feat" id="featured" aria-label="Featured insights"></section>
+
+      <section class="ins-explore" id="explore" aria-labelledby="explore-title">
+        <h2 id="explore-title">Explore Insights</h2>
+        <div class="ins-grid" id="grid"></div>
+      </section>
+
+      <p class="ins-also">Also on Colubeat: <a href="index.html#accounting">Accounting Required</a>, a series that
+        explains one number from the financial statements at a time.</p>
+
+      <!-- the same words as the homepage's subscribe section; prices stay on the homepage -->
+      <section class="ins-subs" aria-labelledby="subs-title">
+        <div>
+          <h2 id="subs-title">Follow the companies after the thesis.</h2>
+          <p>Every update, insight and change of mind, in your inbox.</p>
+        </div>
+        <a class="cta" href="https://colubeatid.substack.com/subscribe" target="_blank" rel="noopener"
+          data-analytics="insights_subscribe_click">
+          <span class="cta-main">Subscribe</span><span class="cta-arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -1707,8 +2223,94 @@
   <script src="menu.js" defer></script>
   <script>
     const R = ColubeatResearch;
-    // the featured piece: one marked featured: true in data.js, otherwise the newest
-    R.feed(document.getElementById("feed"), insights, { event: "insights_page_click", useFeatured: true });
+    const esc = R.esc;
+    /* Everything below reads insightsFeatured() in data.js: the same catalogue as the homepage.
+       Adding an insight to data.js is all it takes; nothing here needs editing. */
+    const F = insightsFeatured(2);
+    const ALL = F.all;
+    const coName = (tk) => (publishedTheses.find((t) => t.ticker === tk) || {}).company || "";
+    // what the search box looks through: title, description, tag, category, tickers and company names
+    const hay = new Map(ALL.map((p) => [p, [p.title, p.description, p.tag, INSIGHT_CATEGORIES[p.category], ...p.companies, ...p.companies.map(coName)].join(" ").toLowerCase()]));
+    const CATS = [["all", "All"], ["research", INSIGHT_CATEGORIES.research], ["business", INSIGHT_CATEGORIES.business]];
+    const PAGE = Infinity; // when the archive grows: show this many, then a "Load more" button
+
+    const fit = (p) => p.imageFit === "contain" || p.heroVariant === "research";
+    function piece(p, o) {
+      const label = o.kicker ? `<span class="k">${o.kicker}</span><span>${esc(p.tag || INSIGHT_CATEGORIES[p.category])}</span>` : `<span class="k">${esc(p.tag || INSIGHT_CATEGORIES[p.category])}</span>`;
+      return `<article class="ip${o.cls ? " " + o.cls : ""}">
+        ${p.image ? `<span class="ip-media${fit(p) ? " fit" : p.imageFocus === "left" ? " left" : ""}"><img ${imgAttrs(p.image, o.sizes, o.max)} width="1600" height="${o.h}" ${o.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${esc(p.imageAlt || "")}"></span>` : ""}
+        <p class="ip-meta">${label}<span>${fmt(p.date)}</span></p>
+        <${o.tag} class="ip-title"><a href="${esc(p.url)}" target="_blank" rel="noopener" data-analytics="insights_page_click" data-analytics-props="${R.aj({ article_slug: p.id, position: o.pos, area: o.area })}">${esc(p.title)}</a></${o.tag}>
+        ${p.description ? `<p class="ip-ex">${esc(p.description)}</p>` : ""}
+        ${o.more ? `<span class="more" aria-hidden="true">Read article <i>→</i></span>` : ""}
+      </article>`;
+    }
+
+    // ── the lead story and the two beside it ──
+    const featBox = document.getElementById("featured");
+    if (F.lead) featBox.innerHTML = piece(F.lead, {
+        cls: "lead", tag: "h2", eager: true, more: true, h: 1067, pos: 1, area: "lead",
+        kicker: F.isLatest ? "" : "Featured research", sizes: "(max-width: 980px) 100vw, 740px", max: 2000,
+      }) + (F.secondary.length ? `<div class="ins-side">${F.secondary.map((p, i) => piece(p, {
+        tag: "h2", eager: true, h: 1000, pos: i + 2, area: "side", sizes: "(max-width: 760px) 100vw, (max-width: 980px) 50vw, 400px", max: 1200,
+      })).join("")}</div>` : "");
+
+    // ── filters, search, archive ──
+    const st = new URLSearchParams(location.search);
+    let cat = CATS.some(([k]) => k === st.get("category")) ? st.get("category") : "all";
+    let q = st.get("q") || "";
+    const qBox = document.getElementById("q"), qClear = document.getElementById("qClear");
+    qBox.value = q;
+
+    function renderFilters() {
+      document.getElementById("filters").innerHTML = CATS.map(([k, l]) => {
+        const n = k === "all" ? ALL.length : ALL.filter((p) => p.category === k).length;
+        return `<button type="button" data-cat="${k}" aria-pressed="${cat === k}">${esc(l)}<sup>${n}</sup></button>`;
+      }).join("");
+    }
+    function render() {
+      const term = q.trim().toLowerCase();
+      const browsing = cat === "all" && !term;
+      // browsing: lead + two beside it, then the rest. Searching or filtering: every match, in one grid
+      const list = browsing ? F.rest : ALL.filter((p) => (cat === "all" || p.category === cat) && (!term || term.split(/\s+/).every((w) => hay.get(p).includes(w))));
+      featBox.hidden = !browsing;
+      const ex = document.getElementById("explore");
+      ex.classList.toggle("alone", !browsing);
+      document.getElementById("explore-title").textContent = browsing ? "Explore Insights"
+        : `${list.length} ${list.length === 1 ? "article" : "articles"}${cat !== "all" ? " in " + INSIGHT_CATEGORIES[cat] : ""}${term ? ` for “${q.trim()}”` : ""}`;
+      document.getElementById("count").textContent = browsing ? `${ALL.length} articles` : `${list.length} of ${ALL.length}`;
+      const grid = document.getElementById("grid");
+      grid.innerHTML = list.length
+        ? list.slice(0, PAGE).map((p, i) => piece(p, { tag: "h3", h: 1000, pos: i + 1, area: browsing ? "archive" : "results", sizes: "(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 380px", max: 1200 })).join("")
+        : "";
+      document.querySelector(".ins-empty")?.remove();
+      if (!list.length) grid.insertAdjacentHTML("afterend", `<p class="ins-empty">No articles match your search.<button type="button" id="reset">Clear search and filters</button></p>`);
+      if (browsing && !list.length) ex.hidden = true; else ex.hidden = false;
+      qClear.hidden = !q;
+      // keep the view shareable without adding history entries
+      const u = new URLSearchParams();
+      if (cat !== "all") u.set("category", cat);
+      if (term) u.set("q", q.trim());
+      history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : ""));
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-cat]");
+      if (!b) return;
+      cat = b.dataset.cat;
+      renderFilters();
+      render();
+    });
+    qBox.addEventListener("input", () => { q = qBox.value; render(); });
+    qClear.addEventListener("click", () => { q = ""; qBox.value = ""; render(); qBox.focus(); });
+    document.addEventListener("click", (e) => {
+      if (e.target.id !== "reset") return;
+      q = ""; qBox.value = ""; cat = "all";
+      renderFilters(); render(); qBox.focus();
+    });
+
+    renderFilters();
+    render();
   </script>
 </body>
 

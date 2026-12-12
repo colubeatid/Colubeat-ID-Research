@@ -188,7 +188,7 @@ prerender("companies.html", `
 
 prerender("insights.html", `
     <h2>Insights</h2>
-    <ul>${ins.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a> (${fmtD(i.date)}). ${esc(i.excerpt)}</li>`).join("")}</ul>`);
+    <ul>${ins.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a> (${fmtD(i.date)}, ${i.category === "business" ? "Inside the Business" : "Research Insights"}). ${esc(i.excerpt)}</li>`).join("")}</ul>`);
 
 const snap = [...portfolio].filter((s) => s.asOf).sort((a, b) => new Date(b.asOf) - new Date(a.asOf))[0];
 if (snap) {

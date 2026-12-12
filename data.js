@@ -723,18 +723,21 @@ const watchlist = [
   },
 ];
 
-/* ═══ INSIGHTS (homepage archive tab + insights.html) ═══
-   Fields every insight already has: title, tag, date, excerpt, url, image, relatedTicker.
-   Optional fields, ready for the next phases (nothing on the site uses them yet, except featured):
-     category  → "company"  = Company Insights: research tied to one or more companies I follow
-                 "business" = Business Stories (working name): a business, industry or situation
-                              worth knowing about, with or without a thesis behind it
-                 Leave it out until you've decided: older pieces stay unclassified on purpose.
-     relatedTicker → one or more tickers, "BZU, AMRZ". Optional: a Business Story may name
-                     companies I don't cover, or none at all
-     sector    → optional, when the piece is about an industry rather than a company
-     access    → "free" or "paid", when you want it shown
-     featured  → true puts it first on the Insights page (only one at a time) */
+/* ═══ INSIGHTS (insights.html + homepage) ═══
+   Fields every insight has: title, tag, date, excerpt, url, image, relatedTicker.
+     tag           → the piece's own label, shown on it: "TIC insight", "Cement sector"…
+     category      → the Insights filter it belongs to:
+                       "business" = Inside the Business (a business, industry or deal worth knowing about)
+                       leave it out = Research Insights (research tied to companies I follow)
+     relatedTicker → one or more tickers, "BZU, AMRZ", or null. Never required
+                     (an Inside the Business piece may name no company I cover)
+   Optional:
+     featured: true           → leads the Insights page instead of the newest piece (one at a time)
+     imageFit: "contain"      → the cover is a chart or a table: shown whole, never cropped
+     imageFocus: "left"       → a photo with words on its left side: cropped from the right only
+     heroVariant: "cinematic" → a photograph that may lead the homepage (see homeLead)
+     draft: true              → kept off the site until you remove it
+     access                   → "free" or "paid", only when you want it shown */
 const insights = [
   {
     title: "The $486 Barrel of Bourbon",
@@ -745,6 +748,7 @@ const insights = [
     url: "https://colubeatid.substack.com/p/the-486-barrel-of-bourbon",
     image: "images/insights/kentucky-owl.webp",
     relatedTicker: null,
+    category: "business",
     heroVariant: "cinematic",
   },
   {
@@ -755,14 +759,14 @@ const insights = [
       "How Acuren and NV5 can grow within their existing businesses and become more valuable under TIC's ownership.",
     url: "https://colubeatid.substack.com/p/how-fast-can-tic-really-grow?r=392fuc",
     image: "images/tic/TICgrow.webp",
+    imageFit: "contain", // a chart: always shown whole
     relatedTicker: "TIC",
   },
   {
     title: "I Mapped the Materials Around 25 Texas Data Centers",
     tag: "Cement sector",
     date: "2026-09-23",
-    excerpt:
-      "What the map misses about cement plants, terminals and captive demand along the Mississippi.",
+    excerpt: "", // ✎ this held the Buzzi / Quikrete text by mistake: paste this article's Substack subtitle
     url: "https://colubeatid.substack.com/p/i-mapped-the-materials-around-25?r=392fuc",
     image: "images/Mapped.webp",
     relatedTicker: "BZU, AMRZ",
@@ -787,6 +791,7 @@ const insights = [
       "A signal I said to watch in June had already happened by the time I published it.",
     url: "https://colubeatid.substack.com/p/tics-197-million-ceiling-and-the",
     image: "images/TIC.webp",
+    imageFocus: "left", // old cover with the title written on its left: cropped from the right
     relatedTicker: "TIC",
   },
   {
@@ -807,6 +812,7 @@ const insights = [
       "The buying pattern says more than the total does, and it answers a question holders keep asking.",
     url: "https://colubeatid.substack.com/p/is-buzzis-buyback-real-capital-allocation",
     image: "images/bzu/Buybacks.webp",
+    imageFit: "contain", // a table: always shown whole
     relatedTicker: "BZU",
   },
   {
@@ -817,6 +823,7 @@ const insights = [
       "A region-by-region look at TIC Solutions' data center exposure: where the US, India/Indonesia, China, and Europe/Middle East stories actually differ.",
     url: "https://colubeatid.substack.com/p/tics-data-center-business-region",
     image: "images/TIC.webp",
+    imageFocus: "left", // old cover with the title written on its left: cropped from the right
     relatedTicker: "TIC",
   },
   {
@@ -858,6 +865,7 @@ const insights = [
       "GEO Agent is the asset nobody is pricing. The CEO transition may be the reason it gets built.",
     url: "https://colubeatid.substack.com/p/insight-geo-agent-the-part-of-tic?r=392fuc",
     image: "images/tic/TICgeo.webp",
+    imageFocus: "left", // old cover with the title written on its left: cropped from the right
     relatedTicker: "TIC",
   },
   {
@@ -2336,14 +2344,19 @@ const relatesTo = (item, ticker) =>
     .map((s) => s.trim())
     .includes(ticker);
 
-/* ── EDITORIAL CATEGORIES (prepared for the Insights redesign; not shown yet) ── */
+/* ── EDITORIAL CATEGORIES (the filters on the Insights page) ──
+     research → Research Insights: companies, sectors and economics tied to my research
+     business → Inside the Business: businesses, industries, deals and situations worth
+                knowing about, with or without a thesis behind them
+   An insight without `category` counts as Research Insights (every piece before
+   December 2026 is research on a company I cover). The old working names still work:
+   "company" means research. */
 const INSIGHT_CATEGORIES = {
-  company: "Company Insights",
-  business: "Business Stories",
+  research: "Research Insights",
+  business: "Inside the Business",
 };
-// the category given in data.js, or null when it hasn't been decided: nothing is guessed
 const insightCategory = (i) =>
-  INSIGHT_CATEGORIES[i.category] ? i.category : null;
+  i.category === "business" ? "business" : "research";
 // every ticker an insight names, in the catalogue or not
 const relatedTickers = (i) =>
   String(i.relatedTicker || "")
@@ -2381,6 +2394,7 @@ function allPublications() {
       tag: x.tag || null,
       heroVariant: x.heroVariant || null,
       imageFit: x.imageFit || null,
+      imageFocus: x.imageFocus || null,
       imageAlt: x.imageAlt || null,
       hidden: !!(x.draft || x.hidden),
     });
@@ -2451,7 +2465,18 @@ const homeLead = {
   pin: "",
   kinds: ["thesis", "update", "insight", "accounting", "notebook"],
 };
-// published, public and complete: has a title, a link, a date that isn't in the future
+// published, public and complete: has a title, a real link, a date that isn't in the future,
+// and isn't marked draft/hidden or private. The homepage and the Insights page both use it.
+function isPublishable(p) {
+  return (
+    !p.hidden &&
+    !!p.title &&
+    /^https?:\/\//.test(p.url || "") &&
+    !!p.date &&
+    new Date(p.date) <= new Date() &&
+    p.access !== "private"
+  );
+}
 function homePublications() {
   const now = new Date();
   const cfg = typeof homeLead !== "undefined" ? homeLead : {};
@@ -2462,16 +2487,7 @@ function homePublications() {
     "accounting",
     "notebook",
   ];
-  return allPublications().filter(
-    (p) =>
-      kinds.includes(p.kind) &&
-      !p.hidden &&
-      p.title &&
-      p.url &&
-      p.date &&
-      new Date(p.date) <= now &&
-      p.access !== "private",
-  );
+  return allPublications().filter((p) => kinds.includes(p.kind) && isPublishable(p));
 }
 function homeResearch(n = 3) {
   const list = homePublications();
@@ -2483,6 +2499,29 @@ function homeResearch(n = 3) {
     // only the true newest piece may be called "latest"
     isLatest: !!lead && lead.id === (list[0] && list[0].id),
     rest: list.filter((p) => !lead || p.id !== lead.id).slice(0, n),
+  };
+}
+
+/* ═══ INSIGHTS PAGE: FEATURED + ARCHIVE ═══
+   Reads the same catalogue (insights → allPublications). Chosen independently of the homepage:
+     • the lead piece is the newest insight, labelled with its own tag and date;
+     • to lead with an older one, add  featured: true  to it in `insights` (one at a time):
+       it is then labelled "Featured research", never presented as the latest;
+     • the next two by date sit beside it; everything else goes to Explore Insights. */
+function insightPublications() {
+  return allPublications().filter((p) => p.kind === "insight" && isPublishable(p));
+}
+function insightsFeatured(nSecondary = 2) {
+  const list = insightPublications();
+  const lead = list.find((p) => p.featured) || list[0] || null;
+  const secondary = list.filter((p) => p !== lead).slice(0, nSecondary);
+  const shown = new Set([lead, ...secondary]);
+  return {
+    lead,
+    isLatest: !!lead && lead === list[0],
+    secondary,
+    rest: list.filter((p) => !shown.has(p)),
+    all: list,
   };
 }
 

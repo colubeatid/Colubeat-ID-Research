@@ -727,10 +727,12 @@ const watchlist = [
    Fields every insight has: title, tag, date, excerpt, url, image, relatedTicker.
      tag           → the piece's own label, shown on it: "TIC insight", "Cement sector"…
      category      → the Insights filter it belongs to:
-                       "business" = Inside the Business (a business, industry or deal worth knowing about)
-                       leave it out = Research Insights (research tied to companies I follow)
-     relatedTicker → one or more tickers, "BZU, AMRZ", or null. Never required
-                     (an Inside the Business piece may name no company I cover)
+                       "inside-the-business" = the original episodic series
+                       "business-discovery" = standalone business stories
+                       leave it out (or "research") = Research Insights
+     relatedTicker → one or more tickers, "BZU, AMRZ", or null
+   Optional (Inside the Business only):
+     series, season, episode, episodeTotal, episodeTitle → group and order published episodes.
    Optional:
      featured: true           → leads the Insights page instead of the newest piece (one at a time)
      imageFit: "contain"      → the cover is a chart or a table: shown whole, never cropped
@@ -741,15 +743,33 @@ const watchlist = [
 const insights = [
   {
     title: "The $486 Barrel of Bourbon",
-    tag: "Inside the Business",
+    tag: "Business Discovery",
     date: "2026-12-11",
     excerpt:
       "What Kentucky Owl's bankruptcy tells us about the economics of ageing whiskey and the cost of holding 27,467 barrels of bourbon.",
     url: "https://colubeatid.substack.com/p/the-486-barrel-of-bourbon",
     image: "images/insights/kentucky-owl.webp",
     relatedTicker: null,
-    category: "business",
+    category: "business-discovery",
     heroVariant: "cinematic",
+  },
+  {
+    title: "Inside the Business: POOL - The Journey of the Box",
+    tag: "Inside the Business",
+    date: "2026-12-10",
+    excerpt:
+      "Following a box through POOL's distribution business, from the manufacturer to the pool contractor.", // Editorial summary; replace with the original subtitle if preferred.
+    url: "https://colubeatid.substack.com/p/inside-the-business-pool-the-journey?r=392fuc",
+    image: "images/pool/POOLep1.webp", // Existing company photo; replace with the episode's clean cover when available.
+    relatedTicker: "POOL",
+    category: "inside-the-business",
+    series: "Inside the Business",
+    season: 1,
+    episode: 1,
+    episodeTotal: 3,
+    episodeTitle: "The Journey of the Box",
+    heroVariant: "cinematic",
+    imageFit: "contain",
   },
   {
     title: "How fast can TIC really grow?",
@@ -2270,9 +2290,9 @@ const startHere = [
     focus: "32% 50%",
   },
   {
-    id: "the-486-barrel-of-bourbon",
-    role: "Inside the business",
-    subject: "Kentucky Owl",
+    id: "inside-the-business-pool-the-journey",
+    role: "Inside the Business",
+    displayTitle: "The Journey of the Box",
   },
 ];
 
@@ -2351,17 +2371,29 @@ const relatesTo = (item, ticker) =>
 
 /* ── EDITORIAL CATEGORIES (the filters on the Insights page) ──
      research → Research Insights: companies, sectors and economics tied to my research
-     business → Inside the Business: businesses, industries, deals and situations worth
-                knowing about, with or without a thesis behind them
-   An insight without `category` counts as Research Insights (every piece before
-   December 2026 is research on a company I cover). The old working names still work:
-   "company" means research. */
+     inside-the-business → Inside the Business: original series, by season and episode
+     business-discovery → Business Discovery: standalone business stories
+   An insight without `category` (or with legacy "company") counts as research.
+   Legacy "business" is resolved by its tag; new records use the explicit categories. */
 const INSIGHT_CATEGORIES = {
   research: "Research Insights",
-  business: "Inside the Business",
+  "inside-the-business": "Inside the Business",
+  "business-discovery": "Business Discovery",
 };
-const insightCategory = (i) =>
-  i.category === "business" ? "business" : "research";
+const insightCategory = (i) => {
+  if (Object.hasOwn(INSIGHT_CATEGORIES, i.category)) return i.category;
+  if (i.category === "business")
+    return i.tag === "Inside the Business"
+      ? "inside-the-business"
+      : "business-discovery";
+  return "research";
+};
+const insightLabel = (p) => {
+  const label = p.tag || INSIGHT_CATEGORIES[p.category];
+  return p.category === "inside-the-business" && p.episode
+    ? `${label} · Episode ${p.episode}${p.episodeTotal ? "/" + p.episodeTotal : ""}`
+    : label;
+};
 // every ticker an insight names, in the catalogue or not
 const relatedTickers = (i) =>
   String(i.relatedTicker || "")
@@ -2398,6 +2430,11 @@ function allPublications() {
       access: x.access || null,
       featured: !!x.featured,
       tag: x.tag || null,
+      series: x.series || null,
+      season: x.season ?? null,
+      episode: x.episode ?? null,
+      episodeTotal: x.episodeTotal ?? null,
+      episodeTitle: x.episodeTitle || null,
       heroVariant: x.heroVariant || null,
       imageFit: x.imageFit || null,
       imageFocus: x.imageFocus || null,
@@ -2506,7 +2543,9 @@ function homePublications() {
     "accounting",
     "notebook",
   ];
-  return allPublications().filter((p) => kinds.includes(p.kind) && isPublishable(p));
+  return allPublications().filter(
+    (p) => kinds.includes(p.kind) && isPublishable(p),
+  );
 }
 function homeResearch(n = 3) {
   const list = homePublications();
@@ -2541,16 +2580,36 @@ function homeResearch(n = 3) {
                     where they appear large, so they are never mistaken for real photos.
 
    Originals are never overwritten: a clean version is a new file next to the old one. */
-const IMAGE_KIND_LABEL = { illustration: "Illustration", reconstruction: "Reconstruction, not a photograph" };
+const IMAGE_KIND_LABEL = {
+  illustration: "Illustration",
+  reconstruction: "Reconstruction, not a photograph",
+};
 function imageOf(x, use = "web") {
   if (!x) return null;
-  const src = use === "social" ? x.socialImage || x.image : x.webImage || x.image;
+  const src =
+    use === "social" ? x.socialImage || x.image : x.webImage || x.image;
   if (!src) return null;
   const f = x.imageFocus;
-  const focus = !f ? "" : { left: "left center", right: "right center", top: "center top", bottom: "center bottom" }[f] || f;
+  const focus = !f
+    ? ""
+    : {
+        left: "left center",
+        right: "right center",
+        top: "center top",
+        bottom: "center bottom",
+      }[f] || f;
   const graphic = x.imageFit === "contain" || x.imageKind === "graphic";
-  const note = [IMAGE_KIND_LABEL[x.imageKind], x.imageCredit].filter(Boolean).join(" · ");
-  return { src, fit: graphic ? "contain" : "cover", graphic, focus, alt: x.imageAlt || "", note };
+  const note = [IMAGE_KIND_LABEL[x.imageKind], x.imageCredit]
+    .filter(Boolean)
+    .join(" · ");
+  return {
+    src,
+    fit: graphic ? "contain" : "cover",
+    graphic,
+    focus,
+    alt: x.imageAlt || "",
+    note,
+  };
 }
 // the company's own picture (Companies, Companies I follow, the company page hero)
 const companyImage = (t) => (imageOf(t) || {}).src || null;
@@ -2560,17 +2619,30 @@ const companyImage = (t) => (imageOf(t) || {}).src || null;
    the original thesis, its updates, and every insight that names the ticker.
    The card's "latest research", its date and its count all come from here, so a new
    update or insight in data.js shows up on its own. */
-const RESEARCH_KIND = { thesis: "Original thesis", update: "Update", insight: "Insight" };
+const RESEARCH_KIND = {
+  thesis: "Original thesis",
+  update: "Update",
+  insight: "Insight",
+};
 let _pubCache = null;
 function companyResearch(t) {
-  if (!_pubCache) _pubCache = allPublications().filter((p) => ["thesis", "update", "insight"].includes(p.kind) && isPublishable(p));
+  if (!_pubCache)
+    _pubCache = allPublications().filter(
+      (p) =>
+        ["thesis", "update", "insight"].includes(p.kind) && isPublishable(p),
+    );
   const seen = new Set();
-  return _pubCache.filter((p) => p.companies.includes(t.ticker) && !seen.has(p.id) && seen.add(p.id));
+  return _pubCache.filter(
+    (p) => p.companies.includes(t.ticker) && !seen.has(p.id) && seen.add(p.id),
+  );
 }
 // the companies with the most recent published research (homepage)
 function recentlyResearched(n = 3) {
-  const latestDate = (t) => (companyResearch(t)[0] || { date: t.datePublished }).date;
-  return [...publishedTheses].sort((a, b) => new Date(latestDate(b)) - new Date(latestDate(a))).slice(0, n);
+  const latestDate = (t) =>
+    (companyResearch(t)[0] || { date: t.datePublished }).date;
+  return [...publishedTheses]
+    .sort((a, b) => new Date(latestDate(b)) - new Date(latestDate(a)))
+    .slice(0, n);
 }
 
 /* ═══ INSIGHTS PAGE: FEATURED + ARCHIVE ═══
@@ -2580,7 +2652,9 @@ function recentlyResearched(n = 3) {
        it is then labelled "Featured research", never presented as the latest;
      • the next two by date sit beside it; everything else goes to Explore Insights. */
 function insightPublications() {
-  return allPublications().filter((p) => p.kind === "insight" && isPublishable(p));
+  return allPublications().filter(
+    (p) => p.kind === "insight" && isPublishable(p),
+  );
 }
 function insightsFeatured(nSecondary = 2) {
   const list = insightPublications();

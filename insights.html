@@ -1911,6 +1911,14 @@
       align-items: start
     }
 
+    /* Series grouping uses the existing article grid and editorial typography. */
+    .ins-grid.series-view { display: block }
+    .ins-season + .ins-season { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line) }
+    .ins-season-head { margin-bottom: 24px }
+    .ins-season-head .season-kicker { color: var(--ember); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase }
+    .ins-season-head h3 { font-family: var(--serif); font-size: clamp(24px, 3vw, 36px); font-weight: 300; margin: 8px 0 }
+    .ins-season-head .season-count { color: var(--muted); font-size: 13px }
+
     .ins-empty {
       padding: 40px 0 10px;
       color: var(--text-2)
@@ -2194,13 +2202,13 @@
     const ALL = F.all;
     const coName = (tk) => (publishedTheses.find((t) => t.ticker === tk) || {}).company || "";
     // what the search box looks through: title, description, tag, category, tickers and company names
-    const hay = new Map(ALL.map((p) => [p, [p.title, p.description, p.tag, INSIGHT_CATEGORIES[p.category], ...p.companies, ...p.companies.map(coName)].join(" ").toLowerCase()]));
-    const CATS = [["all", "All"], ["research", INSIGHT_CATEGORIES.research], ["business", INSIGHT_CATEGORIES.business]];
+    const hay = new Map(ALL.map((p) => [p, [p.title, p.description, insightLabel(p), INSIGHT_CATEGORIES[p.category], p.episodeTitle, ...p.companies, ...p.companies.map(coName)].join(" ").toLowerCase()]));
+    const CATS = [["all", "All"], ...Object.entries(INSIGHT_CATEGORIES)];
     const PAGE = Infinity; // when the archive grows: show this many, then a "Load more" button
 
     const fit = (p) => p.imageFit === "contain" || p.heroVariant === "research";
     function piece(p, o) {
-      const label = o.kicker ? `<span class="k">${o.kicker}</span><span>${esc(p.tag || INSIGHT_CATEGORIES[p.category])}</span>` : `<span class="k">${esc(p.tag || INSIGHT_CATEGORIES[p.category])}</span>`;
+      const label = o.kicker ? `<span class="k">${o.kicker}</span><span>${esc(insightLabel(p))}</span>` : `<span class="k">${esc(insightLabel(p))}</span>`;
       return `<article class="ip${o.cls ? " " + o.cls : ""}">
         ${p.image ? `<span class="ip-media${fit(p) ? " fit" : p.imageFocus === "left" ? " left" : ""}"><img${!fit(p) && (imageOf(p) || {}).focus ? ` style="object-position:${esc(imageOf(p).focus)}"` : ""} ${imgAttrs(p.image, o.sizes, o.max)} width="1600" height="${o.h}" ${o.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${esc(p.imageAlt || "")}"></span>` : ""}
         <p class="ip-meta">${label}<span>${fmt(p.date)}</span></p>
@@ -2221,7 +2229,9 @@
 
     // ── filters, search, archive ──
     const st = new URLSearchParams(location.search);
-    let cat = CATS.some(([k]) => k === st.get("category")) ? st.get("category") : "all";
+    // Old shared URLs used "business" for the original Inside the Business filter.
+    const requestedCategory = st.get("category") === "business" ? "inside-the-business" : st.get("category");
+    let cat = CATS.some(([k]) => k === requestedCategory) ? requestedCategory : "all";
     let q = st.get("q") || "";
     const qBox = document.getElementById("q"), qClear = document.getElementById("qClear");
     qBox.value = q;
@@ -2230,6 +2240,25 @@
       document.getElementById("filters").innerHTML = CATS.map(([k, l]) => {
         const n = k === "all" ? ALL.length : ALL.filter((p) => p.category === k).length;
         return `<button type="button" data-cat="${k}" aria-pressed="${cat === k}">${esc(l)}<sup>${n}</sup></button>`;
+      }).join("");
+    }
+    const gridPiece = (p, i, browsing = false, tag = "h3") => piece(p, { tag, h: 1000, pos: i + 1, area: browsing ? "archive" : "results", sizes: "(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 380px", max: 1200 });
+    function renderSeries(list) {
+      const groups = new Map();
+      list.forEach((p) => {
+        const key = JSON.stringify([p.series, p.season, p.companies[0] || null]);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(p);
+      });
+      return [...groups.values()].map((items) => {
+        items.sort((a, b) => (a.episode ?? Infinity) - (b.episode ?? Infinity) || new Date(a.date) - new Date(b.date));
+        const first = items[0];
+        const subject = first.companies.map(coName).filter(Boolean).join(" / ") || first.series || INSIGHT_CATEGORIES[first.category];
+        const total = first.episodeTotal;
+        // Count only public episodes, not drafts or imagined future links.
+        const publishedCount = ALL.filter((p) => p.category === first.category && p.series === first.series && p.season === first.season && p.companies[0] === first.companies[0]).length;
+        const countLabel = total ? `${publishedCount} of ${total} episodes published` : `${publishedCount} ${publishedCount === 1 ? "episode" : "episodes"} published`;
+        return `<section class="ins-season"><header class="ins-season-head">${first.season != null ? `<p class="season-kicker">Season ${esc(String(first.season).padStart(2, "0"))}</p>` : ""}<h3>${esc(subject)}</h3><p class="season-count">${esc(countLabel)}</p></header><div class="ins-grid">${items.map((p, i) => gridPiece(p, i, false, "h4")).join("")}</div></section>`;
       }).join("");
     }
     function render() {
@@ -2244,9 +2273,10 @@
         : `${list.length} ${list.length === 1 ? "article" : "articles"}${cat !== "all" ? " in " + INSIGHT_CATEGORIES[cat] : ""}${term ? ` for “${q.trim()}”` : ""}`;
       document.getElementById("count").textContent = browsing ? `${ALL.length} articles` : `${list.length} of ${ALL.length}`;
       const grid = document.getElementById("grid");
-      grid.innerHTML = list.length
-        ? list.slice(0, PAGE).map((p, i) => piece(p, { tag: "h3", h: 1000, pos: i + 1, area: browsing ? "archive" : "results", sizes: "(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 380px", max: 1200 })).join("")
-        : "";
+      const seriesView = cat === "inside-the-business";
+      grid.classList.toggle("series-view", seriesView);
+      grid.innerHTML = seriesView ? renderSeries(list)
+        : list.slice(0, PAGE).map((p, i) => gridPiece(p, i, browsing)).join("");
       document.querySelector(".ins-empty")?.remove();
       if (!list.length) grid.insertAdjacentHTML("afterend", `<p class="ins-empty">No articles match your search.<button type="button" id="reset">Clear search and filters</button></p>`);
       if (browsing && !list.length) ex.hidden = true; else ex.hidden = false;

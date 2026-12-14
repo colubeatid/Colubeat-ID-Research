@@ -2628,8 +2628,8 @@
        pinned in homeLead), the next three go below. One list, so nothing appears twice. */
     const KIND_LABEL = { thesis: "Thesis", update: "Update", accounting: "Accounting Required", notebook: "Notebook", insight: "Insight" };
     function pubLabel(p) {
+      if (p.kind === "insight" && p.category) return insightLabel(p);
       if (p.tag) return p.tag;
-      if (p.kind === "insight" && p.category) return INSIGHT_CATEGORIES[p.category];
       if ((p.kind === "thesis" || p.kind === "update") && p.companies[0]) return `${p.companies[0]} · ${KIND_LABEL[p.kind]}`;
       return KIND_LABEL[p.kind] || "";
     }

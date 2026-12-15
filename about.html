@@ -520,15 +520,18 @@
       position: relative;
       border-radius: var(--r);
       overflow: hidden;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 16 / 9;
+      align-self: center;
       background: var(--surface);
-      box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9)
+      box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9);
     }
 
     .asset-fig img {
+      display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover
+      object-fit: cover;
+      object-position: center bottom;
     }
 
     .asset-fig figcaption {
@@ -536,10 +539,12 @@
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 60px 22px 20px;
+      padding: 40px 22px 18px;
       font-size: 13px;
       color: var(--text-2);
-      background: linear-gradient(180deg, transparent, rgba(13, 9, 7, .85))
+      background: linear-gradient(180deg,
+          transparent,
+          rgba(13, 9, 7, .65));
     }
 
     .asset-fig figcaption a {
@@ -1228,8 +1233,10 @@
               have my attention.
             </p>
             <p>I invest in real estate outside the stock market too, so I guess that's where some of this comes from. I
-              remember going
-              through Veris Residential's properties and thinking I'd quite happily live in some of those apartments.
+              remember
+              looking through Veris Residential's properties and thinking I'd happily live in some of those apartments.
+              Just look at
+              those views.
             </p>
           </div>
           <blockquote class="pull">It's not unusual for me to end up on Google Street View looking at buildings in some
@@ -1419,9 +1426,16 @@
 
     /* 2. real assets: Veris as the photo, then every real-asset company I've covered */
     const vre = T.find((t) => t.ticker === "VRE");
-    if (vre && vre.image) document.getElementById("assetFig").innerHTML =
-      `<img ${imgAttrs(vre.image, "(max-width: 980px) 100vw, 560px", 1600)} alt="${esc(vre.company)}" loading="lazy" decoding="async"><figcaption><a href="${companyUrl(vre)}">${esc(vre.company)}</a></figcaption>`;
-    const realAssets = T.filter((t) => /REIT|RE Developer/.test(t.sector) && t.image);
+    const aboutVreImage = "images/vre/veris-terrace.webp";
+
+    if (vre) document.getElementById("assetFig").innerHTML =
+      `<img ${imgAttrs(aboutVreImage, "(max-width: 980px) 100vw, 560px", 1600)}
+    alt="Veris Residential terrace with waterfront views"
+    loading="lazy"
+    decoding="async">
+    <figcaption>
+      <a href="${companyUrl(vre)}">${esc(vre.company)}</a>
+    </figcaption>`;
     document.getElementById("shelf").innerHTML = realAssets.map((t) =>
       `<a href="${companyUrl(t)}"><span class="tile"><img ${imgAttrs(t.image, "200px", 480)} alt="" loading="lazy" decoding="async"><span>${esc(t.ticker)}</span></span><small>${esc(short(t))}</small></a>`).join("");
 

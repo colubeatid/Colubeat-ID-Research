@@ -742,6 +742,18 @@ const watchlist = [
      access                   → "free" or "paid", only when you want it shown */
 const insights = [
   {
+    title: "What Google Found in a Dead Airline",
+    tag: "Business Discovery",
+    date: "2026-12-15",
+    excerpt:
+      "Why Google is paying $10 million for Spirit Airlines' internal files and how businesses are making money from the data they produce at work.",
+    url: "https://colubeatid.substack.com/p/what-google-found-in-a-dead-airline?r=392fuc",
+    image: "images/insights/google-spirit.webp",
+    relatedTicker: "GOOGL",
+    category: "business-discovery",
+    heroVariant: "cinematic",
+  },
+  {
     title: "The $486 Barrel of Bourbon",
     tag: "Business Discovery",
     date: "2026-12-11",

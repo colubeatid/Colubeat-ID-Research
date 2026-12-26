@@ -992,7 +992,7 @@
       letter-spacing: .02em
     }
 
-    /* ── LATEST RESEARCH: the next three pieces, straight on the page ── */
+    /* ── LATEST RESEARCH: the three newest pieces, straight on the page ── */
     .lr {
       padding: 64px 0 8px
     }
@@ -2480,7 +2480,7 @@
       <div class="wrap" id="heroStats"></div>
     </div>
 
-    <!-- ── LATEST RESEARCH: the next pieces after the lead ── -->
+    <!-- ── LATEST RESEARCH: the three newest pieces, the hero's included ── -->
     <!-- old links to index.html#archive (the former "All research" block) land here: the newest pieces,
          and a way into every kind of publication that archive held -->
     <section class="lr" id="archive" aria-labelledby="lr-title">
@@ -2618,14 +2618,14 @@
     const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const aj = (o) => esc(JSON.stringify(o));
-    const shortDate = (d) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    const shortDate = (d) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
     // shared with companies.html and insights.html: catalogue, feeds, analytics, reveal (research.js)
     const R = ColubeatResearch;
 
     /* ── HERO LEAD + LATEST RESEARCH ──
        Both come from homeResearch() in data.js: the newest published piece leads (or the one
-       pinned in homeLead), the next three go below. One list, so nothing appears twice. */
+       pinned in homeLead) and the three newest go below, so the latest piece is always in the list. */
     const KIND_LABEL = { thesis: "Thesis", update: "Update", accounting: "Accounting Required", notebook: "Notebook", insight: "Insight" };
     function pubLabel(p) {
       if (p.kind === "insight" && p.category) return insightLabel(p);

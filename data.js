@@ -781,7 +781,6 @@ const insights = [
     episodeTotal: 3,
     episodeTitle: "The Journey of the Box",
     heroVariant: "cinematic",
-    imageFit: "contain",
   },
   {
     title: "Inside the Business: POOL - A Day on the Route",
@@ -799,7 +798,6 @@ const insights = [
     episodeTotal: 3,
     episodeTitle: "A Day on the Route",
     heroVariant: "cinematic",
-    imageFit: "contain",
   },
   {
     title: "How fast can TIC really grow?",
@@ -2323,6 +2321,7 @@ const startHere = [
     id: "inside-the-business-pool-the-journey",
     role: "Inside the Business",
     displayTitle: "The Journey of the Box",
+    focus: "100% 50%", // square frame: keeps the POOL CORP sign, the box and the worker
   },
 ];
 
@@ -2355,6 +2354,7 @@ const fmt = (d) => {
     month: "short",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC", // dates are typed as plain days: show the same day in every country
   });
 };
 const daysUntil = (d) => {
@@ -2530,7 +2530,7 @@ function allPublications() {
 /* ═══ HOMEPAGE: LEAD PIECE + LATEST RESEARCH ═══
    Both read from allPublications() above: nothing is typed twice.
    By default the hero shows the newest published piece, labelled "Latest publication",
-   and Latest Research shows the next three.
+   and Latest Research shows the three newest, including that one.
 
    pin   → to lead with an older piece instead, write its Substack slug here, e.g.
            "how-fast-can-tic-really-grow" (the part after /p/ in its link).
@@ -2586,7 +2586,8 @@ function homeResearch(n = 3) {
     lead,
     // only the true newest piece may be called "latest"
     isLatest: !!lead && lead.id === (list[0] && list[0].id),
-    rest: list.filter((p) => !lead || p.id !== lead.id).slice(0, n),
+    // the newest pieces, always: the newest one also appears here when it leads the hero
+    rest: list.slice(0, n),
   };
 }
 

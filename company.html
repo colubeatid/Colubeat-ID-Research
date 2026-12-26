@@ -2981,11 +2981,11 @@
         clock.classList.toggle("on", showClock);
         const tNow = rolling ?? pubDates[Math.max(0, cur)];
         const dt = new Date(tNow);
-        const label = dt.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        const label = dt.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
         if (label !== lastShown) {
           lastShown = label;
           clockD.textContent = label;
-          clockY.textContent = `${dt.getFullYear()} · day ${Math.round((tNow - tStart) / DAY) + 1}`;
+          clockY.textContent = `${dt.getUTCFullYear()} · day ${Math.round((tNow - tStart) / DAY) + 1}`;
         }
         clockN.textContent = pad2(Math.max(0, cur) + 1);
         clockFill.style.height = ((tNow - tStart) / (tEnd - tStart)) * 100 + "%";

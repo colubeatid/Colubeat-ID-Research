@@ -6,7 +6,7 @@ window.ColubeatResearch = (function () {
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const aj = (o) => esc(JSON.stringify(o));
-  const shortDate = (d) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const shortDate = (d) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
   /* ── analytics: fires gtag / plausible / dataLayer if present, otherwise does nothing ── */
   function track(event, props) {

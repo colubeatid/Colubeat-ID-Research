@@ -789,7 +789,7 @@ const insights = [
     date: "2026-12-17",
     excerpt:
       "Spending a day with a pool technician in Florida to understand why these guys buy from POOL and how the distributor fits into their daily work.",
-    url: "https://colubeatid.substack.com/p/inside-the-business-pool-a-day-on-the-route?r=392fuc",
+    url: "https://colubeatid.substack.com/p/inside-the-business-pool-a-day-on",
     image: "images/pool/POOLep2.webp",
     relatedTicker: "POOL",
     category: "inside-the-business",
